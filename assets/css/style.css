@@ -429,3 +429,24 @@ button { font: inherit; }
   .js .page-title .line > span, .js .page-lead { transform: none; opacity: 1; }
   .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
 }
+
+/* ---------- Soft blends between dark and light sections ---------- */
+.blend-top { --blend: 160px; position: relative; padding-top: calc(var(--blend) + 1.5rem) !important; }
+.blend-top:not(.is-dark) {
+  background: linear-gradient(180deg, #1A1611 0, #2A231B calc(var(--blend) * .18), #6B5D4C calc(var(--blend) * .45), #C9BBA6 calc(var(--blend) * .72), #F6F1E9 var(--blend));
+}
+.blend-top.is-dark {
+  background: linear-gradient(180deg, #F6F1E9 0, #C9BBA6 calc(var(--blend) * .28), #6B5D4C calc(var(--blend) * .55), #2A231B calc(var(--blend) * .82), #1A1611 var(--blend));
+}
+@media (max-width: 860px) { .blend-top { --blend: 120px; } }
+
+/* ---------- Selected works: equal, calmer cards ---------- */
+.marquee .work {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 10px 10px 18px;
+  gap: .85rem; box-shadow: 0 18px 40px -28px rgba(43, 34, 25, .45);
+}
+.marquee .work .video { border-radius: 14px; box-shadow: none; }
+.marquee .work > div { padding-inline: .5rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.marquee .work h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 1rem; }
+.marquee .work .tag { flex: none; font-size: .78rem; color: var(--caramel-ink); background: rgba(201, 162, 122, .16); padding: .2rem .7rem; border-radius: 999px; line-height: 1.6; }
+.marquee .video .play { width: 46px; height: 46px; }

@@ -17,7 +17,7 @@ NAV = [("index.html", "الرئيسية"), ("about.html", "قصتي"), ("works.h
 
 # Real videos from the YouTube channel (id, title, category)
 WORKS = [
-    ("CVwDsbOeKno", "صمود — Sumud, for peace and freedom", "homeland"),
+    ("CVwDsbOeKno", "صمود — Sumud", "homeland"),
     ("04SxpAon_rk", "علم اليمن يرفرف في سماء غزة", "nations"),
     ("uFkPhUFpXhg", "رسالة لليمن الحبيب", "nations"),
     ("XZURilQoD7A", "Ireland's Call", "world"),
@@ -93,7 +93,7 @@ def page(filename, title, description, body, active):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"محمد وائل البسيوني","alternateName":"Mohammad Albasyouny","jobTitle":"مغني","homeLocation":{{"@type":"Place","name":"غزة، فلسطين"}},"sameAs":["{YT}","{FB}"]}}</script>
 </head>
 <body>
@@ -113,7 +113,7 @@ def page(filename, title, description, body, active):
 <main id="main">
 {body}
 </main>
-<footer class="site-footer is-dark">
+<footer class="site-footer is-dark blend-top">
   <div class="wrap">
     <div class="footer-grid">
       <div>
@@ -138,7 +138,7 @@ def page(filename, title, description, body, active):
   </div>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/main.js?v=5"></script>
+<script src="assets/js/main.js?v=6"></script>
 </body>
 </html>
 '''
@@ -177,7 +177,7 @@ home = f'''
   </button>
 </section>
 
-<section class="section">
+<section class="section blend-top">
   <div class="wrap intro">
     <blockquote class="quote reveal">«١٧ عاماً من الحروب والحصار منذ ولادتي… لن تُثنينا عن إيماننا وطموحنا.»</blockquote>
     <div class="intro-copy reveal">
@@ -188,7 +188,7 @@ home = f'''
   </div>
 </section>
 
-<section class="section is-dark">
+<section class="section is-dark blend-top">
   <div class="wrap featured">
     <div class="reveal-img">{video_button("CVwDsbOeKno", "صمود — Sumud, for peace and freedom")}</div>
     <div class="featured-copy reveal">
@@ -199,7 +199,7 @@ home = f'''
   </div>
 </section>
 
-<section class="section">
+<section class="section blend-top">
   <div class="wrap">
     <div class="section-head reveal">
       <h2>أعمال مختارة</h2>
@@ -240,7 +240,7 @@ about = f'''
     <p class="page-lead">من برنامج سفر بالجزائر، لصوت بيحكي عن غزة للعالم.</p>
   </div>
 </section>
-<section class="section">
+<section class="section blend-top">
   <div class="wrap story">
     <div class="story-photo reveal-img"><img src="assets/img/mohammad-albasyouny.jpg" alt="محمد البسيوني" width="858" height="980" loading="lazy"></div>
     <div class="story-copy">
@@ -273,7 +273,7 @@ works_page = f'''
     <p class="page-lead">أغاني ورسائل ويوميات من غزة. اضغط على أي عمل ليشتغل هون.</p>
   </div>
 </section>
-<section class="section">
+<section class="section blend-top">
   <div class="wrap">
     <div class="filters reveal" role="group" aria-label="تصفية الأعمال">{filters}</div>
     <p class="sr-only filter-status" role="status" aria-live="polite"></p>
@@ -298,7 +298,7 @@ support = f'''
     <p class="page-lead">الحرب دمّرت بيت محمد والاستوديو اللي كان يسجّل فيه. تبرّعك بيساعده يبني حياة جديدة هو وعيلته، ويكمّل طريقه بالموسيقى.</p>
   </div>
 </section>
-<section class="section">
+<section class="section blend-top">
   <div class="wrap">
     <div class="section-head reveal"><h2>وين بيروح دعمك</h2></div>
     <div class="ways">
@@ -357,7 +357,7 @@ contact = f'''
     <p class="page-lead">للمقابلات الصحفية، والتعاون الفني، والفعاليات. الرسائل بتوصل لعائلة محمد مباشرة.</p>
   </div>
 </section>
-<section class="section">
+<section class="section blend-top">
   <div class="wrap contact">
     <form class="form" action="mailto:{EMAIL}" method="post" enctype="text/plain">
       <div class="field reveal" style="--d:0ms"><label for="f-name">الاسم</label><input id="f-name" name="الاسم" autocomplete="name" required></div>
