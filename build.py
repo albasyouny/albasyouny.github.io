@@ -36,8 +36,7 @@ WORKS = [
     ("wcA-QgQj-iU", "ياقمري — الحلقة 22: ولاية عنابة", "qamari"),
     ("zuO30sVUBHI", "ياقمري — الحلقة 21: زاوية الهامل بالمسيلة", "qamari"),
 ]
-ROW_A = [WORKS[i] for i in (1, 3, 4, 2, 7)]
-ROW_B = [WORKS[i] for i in (5, 0, 8, 6, 9)]
+SELECTED = [WORKS[i] for i in (1, 3, 4, 2, 7, 5, 0, 8, 6)]
 CATS = {"homeland": "أغاني الوطن", "nations": "رسائل للشعوب", "world": "بلغات العالم", "diary": "يوميات غزة", "qamari": "برنامج ياقمري"}
 
 
@@ -47,7 +46,7 @@ def esc(s):
 
 def video_button(vid, title, extra_class=""):
     return f'''<button class="video {extra_class}" type="button" data-video="{vid}" data-title="{esc(title)}" aria-label="شغّل: {esc(title)}">
-        <img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+        <img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">{esc(title)}</span>
         <span class="play">{PLAY}</span>
       </button>'''
@@ -94,7 +93,7 @@ def page(filename, title, description, body, active):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"محمد وائل البسيوني","alternateName":"Mohammad Albasyouny","jobTitle":"مغني","homeLocation":{{"@type":"Place","name":"غزة، فلسطين"}},"sameAs":["{YT}","{FB}"]}}</script>
 </head>
 <body>
@@ -144,7 +143,7 @@ def page(filename, title, description, body, active):
   </div>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/main.js?v=8"></script>
+<script src="assets/js/main.js?v=9"></script>
 </body>
 </html>
 '''
@@ -211,18 +210,10 @@ home = f'''
       <h2>أعمال مختارة</h2>
       <a class="link-more" href="works.html">كل الأعمال</a>
     </div>
-    <div class="marquee-rows reveal">
-      <div class="marquee">
-        <div class="marquee-track">
-          {"".join(work_item(*w) for w in ROW_A)}
-          {"".join(work_item(*w, hidden=True) for w in ROW_A)}
-        </div>
-      </div>
-      <div class="marquee reverse">
-        <div class="marquee-track">
-          {"".join(work_item(*w) for w in ROW_B)}
-          {"".join(work_item(*w, hidden=True) for w in ROW_B)}
-        </div>
+    <div class="marquee reveal" aria-label="أعمال مختارة">
+      <div class="marquee-track">
+        {"".join(work_item(*w) for w in SELECTED)}
+        {"".join(work_item(*w, hidden=True) for w in SELECTED)}
       </div>
     </div>
   </div>
@@ -335,7 +326,7 @@ support = f'''
   <div class="wrap">
     <div class="section-head reveal"><h2>مبادراته على الأرض</h2><p>حتى بعز الحرب، محمد وعيلته ما وقّفوا يساعدوا الناس حواليهم.</p></div>
     <div class="proof">
-      {"".join(f'<article class="work">{video_button(v, t)}<div><h3>{esc(t)}</h3></div></article>' for v, t in [("vtItf9l6WPs", "مبادرة البسيوني الخيرية"), ("0o773geRZkA", "مشروع سُقيا الماء"), ("0VXBQVonhCU", "توزيع سلة غذائية بتبرع يمني")])}
+      {"".join(f'<article class="work">{video_button(v, t)}<div><h3>{esc(t)}</h3><span class="tag">مبادرة</span></div></article>' for v, t in [("vtItf9l6WPs", "مبادرة البسيوني الخيرية"), ("0o773geRZkA", "مشروع سُقيا الماء"), ("0VXBQVonhCU", "توزيع سلة غذائية بتبرع يمني")])}
     </div>
   </div>
 </section>

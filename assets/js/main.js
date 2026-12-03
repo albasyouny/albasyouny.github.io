@@ -99,8 +99,14 @@
   /* Video thumbnails: fall back to a titled card if the image can't load */
   document.querySelectorAll('.video img').forEach(img => {
     const fail = () => img.closest('.video').classList.add('no-thumb');
-    img.addEventListener('error', fail, { once: true });
-    if (img.complete && img.naturalWidth === 0) fail();
+    const useFallback = () => {
+      if (img.dataset.fallback && img.src !== img.dataset.fallback) { img.src = img.dataset.fallback; return true; }
+      return false;
+    };
+    // maxresdefault is missing for some videos: YouTube then sends a tiny 120px placeholder or an error
+    img.addEventListener('load', () => { if (img.naturalWidth <= 120) useFallback() || fail(); });
+    img.addEventListener('error', () => { useFallback() || fail(); });
+    if (img.complete && img.naturalWidth === 0) useFallback() || fail();
   });
 
   /* Video modal (YouTube loads only after a click) */
