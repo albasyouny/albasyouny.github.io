@@ -36,6 +36,7 @@ WORKS = [
     ("wcA-QgQj-iU", "ياقمري — الحلقة 22: ولاية عنابة", "qamari"),
     ("zuO30sVUBHI", "ياقمري — الحلقة 21: زاوية الهامل بالمسيلة", "qamari"),
 ]
+SELECTED = [WORKS[i] for i in (1, 3, 4, 2, 7, 5, 0, 8)]
 CATS = {"homeland": "أغاني الوطن", "nations": "رسائل للشعوب", "world": "بلغات العالم", "diary": "يوميات غزة", "qamari": "برنامج ياقمري"}
 
 
@@ -51,9 +52,13 @@ def video_button(vid, title, extra_class=""):
       </button>'''
 
 
-def work_item(vid, title, cat):
-    return f'''<article class="work" data-cat="{cat}">
-      {video_button(vid, title)}
+def work_item(vid, title, cat, hidden=False):
+    attrs = ' aria-hidden="true"' if hidden else ''
+    btn = video_button(vid, title)
+    if hidden:
+        btn = btn.replace('<button ', '<button tabindex="-1" ', 1)
+    return f'''<article class="work" data-cat="{cat}"{attrs}>
+      {btn}
       <div><h3>{esc(title)}</h3><span class="tag">{CATS[cat]}</span></div>
     </article>'''
 
@@ -81,11 +86,11 @@ def page(filename, title, description, body, active):
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:image" content="assets/img/og.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1A1611">
+<meta name="theme-color" content="#F6F1E9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"محمد وائل البسيوني","alternateName":"Mohammad Albasyouny","jobTitle":"مغني","homeLocation":{{"@type":"Place","name":"غزة، فلسطين"}},"sameAs":["{YT}","{FB}"]}}</script>
 </head>
 <body>
@@ -130,7 +135,7 @@ def page(filename, title, description, body, active):
   </div>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/main.js?v=4"></script>
 </body>
 </html>
 '''
@@ -197,8 +202,11 @@ home = f'''
       <h2>أعمال مختارة</h2>
       <a class="link-more" href="works.html">كل الأعمال</a>
     </div>
-    <div class="works works-home">
-      {"".join(work_item(*w) for w in [WORKS[1], WORKS[2], WORKS[3], WORKS[4]])}
+    <div class="marquee reveal" aria-label="أعمال مختارة">
+      <div class="marquee-track">
+        {"".join(work_item(*w) for w in SELECTED)}
+        {"".join(work_item(*w, hidden=True) for w in SELECTED)}
+      </div>
     </div>
   </div>
 </section>
@@ -206,12 +214,15 @@ home = f'''
 <section class="section">
   <div class="wrap">
     <div class="support-band reveal">
-      {wave(18)}
-      <div>
+      <div class="support-band-copy">
         <h2>ادعم محمد</h2>
         <p>بيته والاستوديو تبعه تدمّروا بالحرب. تبرّعك بيساعده يكمّل دراسة الموسيقى ويبني استوديو جديد يعيل منه عيلته.</p>
       </div>
-      <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">تبرّع عبر GoFundMe</a>
+      <div class="support-band-actions">
+        <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">تبرّع الآن</a>
+        <a class="btn btn-ghost" href="support.html">وين بيروح تبرّعك</a>
+        <small>التبرع آمن عبر GoFundMe</small>
+      </div>
     </div>
   </div>
 </section>
@@ -289,12 +300,15 @@ support = f'''
       <div class="way reveal">{ICON_MIC}<h3>استوديو جديد</h3><p>بدل الاستوديو اللي تدمّر، مكان يسجّل فيه أغانيه ويشتغل منه.</p></div>
       <div class="way reveal">{ICON_HOME}<h3>حياة جديدة للعيلة</h3><p>دخل ثابت لمحمد وعيلته بعد ما خسروا بيتهم.</p></div>
     </div>
-    <div class="donate-box reveal">
-      <div>
-        <strong>الحملة الرسمية على GoFundMe</strong>
-        <p>«Gaza — Help Mohamad &amp; his Family to build a new life». الحملة باسم محمد البسيوني، والتبرع آمن عبر المنصة.</p>
+    <div class="support-band donate-box reveal">
+      <div class="support-band-copy">
+        <h2>الحملة الرسمية</h2>
+        <p>«Gaza — Help Mohamad &amp; his Family to build a new life». الحملة باسم محمد البسيوني نفسه على GoFundMe.</p>
       </div>
-      <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">تبرّع الآن</a>
+      <div class="support-band-actions">
+        <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">تبرّع الآن</a>
+        <small>التبرع آمن عبر GoFundMe</small>
+      </div>
     </div>
   </div>
 </section>
@@ -353,13 +367,6 @@ contact = f'''
         <button class="btn btn-ghost copy-btn" type="button" data-copy="bio-ar">انسخ النبذة بالعربي</button>
         <p id="bio-en" class="bio-en" lang="en">Mohammad Wael Albasyouny is a Palestinian singer from Gaza. He started on YouTube with “Ya Qamari,” a travel show filmed in Algeria. Since the war began, his songs and videos have documented life in displacement and thanked the peoples who stood with Gaza. His channel, Albasyouny TV, has over 100,000 subscribers; his best-known works include “The Flag of Yemen Over Gaza,” “Ireland's Call” and “Sumud.”</p>
         <button class="btn btn-ghost copy-btn" type="button" data-copy="bio-en">Copy English bio</button>
-      </div>
-      <div class="press-card reveal">
-        <h3>صور للتحميل</h3>
-        <div class="press-photos">
-          <a href="assets/img/mohammad-albasyouny.jpg" download aria-label="تحميل صورة محمد البسيوني"><img src="assets/img/mohammad-albasyouny.jpg" alt="" loading="lazy"></a>
-          <a class="cut" href="assets/img/mohammad-albasyouny-cutout.png" download aria-label="تحميل صورة محمد بدون خلفية"><img src="assets/img/mohammad-albasyouny-cutout.png" alt="" loading="lazy"></a>
-        </div>
       </div>
       <div class="socials reveal">
         <a class="btn btn-ghost" href="{YT}" target="_blank" rel="noopener">{ICON_YT}يوتيوب</a>
