@@ -14,8 +14,9 @@ EMAIL = "waelsrs@hotmail.com"
 PHONE_DISPLAY = "+972 59-985-3985"
 PHONE_TEL = "+972599853985"
 WHATSAPP = "https://wa.me/972599853985"
+GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "13"  # bump to make browsers fetch the new CSS/JS
+V = "14"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -472,20 +473,25 @@ def contact(L):
 </section>
 <section class="section">
   <div class="wrap contact">
-    <form class="form" action="mailto:{EMAIL}" method="post" enctype="text/plain">
+    <div class="form-card reveal">
+    <div class="form-card-head"><h2>{L.t("ابعتلنا رسالة", "Send us a message")}</h2><p>{L.t("بتنفتح الرسالة جاهزة بـ Gmail، بس اضغط إرسال.", "Your message opens ready in Gmail. Just press send.")}</p></div>
+    <form class="form" action="mailto:{EMAIL}" method="post" enctype="text/plain" data-gmail="{EMAIL}">
       <div class="field reveal" style="--d:0ms"><label for="f-name">{L.t("الاسم", "Name")}</label><input id="f-name" name="{L.t('الاسم', 'Name')}" autocomplete="name" required></div>
       <div class="field reveal" style="--d:90ms"><label for="f-email">{L.t("الإيميل", "Email")}</label><input id="f-email" name="{L.t('الإيميل', 'Email')}" type="email" autocomplete="email" dir="ltr" required><span class="hint">{L.t("بنرد عليك على هاد الإيميل.", "We'll reply to this email.")}</span></div>
       <div class="field reveal" style="--d:180ms"><label for="f-type">{L.t("نوع الطلب", "Request type")}</label>
         <select id="f-type" name="{L.t('نوع الطلب', 'Request type')}">{"".join(f"<option>{o}</option>" for o in types)}</select></div>
       <div class="field reveal" style="--d:270ms"><label for="f-msg">{L.t("الرسالة", "Message")}</label><textarea id="f-msg" name="{L.t('الرسالة', 'Message')}" required></textarea></div>
-      <div class="reveal" style="--d:360ms"><button class="btn btn-primary" type="submit">{L.t("ابعت الرسالة", "Send message")}</button></div>
+      <div class="reveal" style="--d:360ms"><button class="btn btn-primary" type="submit">{ICON_MAIL}{L.t("افتح الرسالة بـ Gmail", "Open in Gmail")}</button></div>
     </form>
+    </div>
     <div class="press">
-      <div class="press-card contact-card reveal" style="--d:120ms">
+      <div class="contact-card is-dark reveal" style="--d:120ms">
+        <span class="contact-band" aria-hidden="true"></span>
         <h3>{L.t("تواصل مباشر", "Reach us directly")}</h3>
-        <a class="contact-line" href="tel:{PHONE_TEL}">{ICON_PHONE}<span><small>{L.t("اتصال", "Call")}</small><b dir="ltr">{PHONE_DISPLAY}</b></span></a>
-        <a class="contact-line" href="{WHATSAPP}" target="_blank" rel="noopener">{ICON_WA}<span><small>{L.t("واتساب", "WhatsApp")}</small><b dir="ltr">{PHONE_DISPLAY}</b></span></a>
-        <a class="contact-line" href="mailto:{EMAIL}">{ICON_MAIL}<span><small>{L.t("إيميل", "Email")}</small><b dir="ltr">{EMAIL}</b></span></a>
+        <p>{L.t("أسرع طريقة توصلي فيها لعيلة محمد.", "The quickest way to reach Mohammad's family.")}</p>
+        <a class="contact-line" href="tel:{PHONE_TEL}"><i>{ICON_PHONE}</i><span><small>{L.t("اتصال", "Call")}</small><b dir="ltr">{PHONE_DISPLAY}</b></span></a>
+        <a class="contact-line" href="{WHATSAPP}" target="_blank" rel="noopener"><i>{ICON_WA}</i><span><small>{L.t("واتساب", "WhatsApp")}</small><b dir="ltr">{PHONE_DISPLAY}</b></span></a>
+        <a class="contact-line" href="{GMAIL}" target="_blank" rel="noopener"><i>{ICON_MAIL}</i><span><small>Gmail</small><b dir="ltr">{EMAIL}</b></span></a>
       </div>
       <div class="press-card reveal" style="--d:200ms">
         <h3>{L.t("نبذة جاهزة للإعلام", "Press bio")}</h3>

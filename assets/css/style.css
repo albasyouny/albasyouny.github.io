@@ -564,14 +564,24 @@ body.page-dark .site-footer { margin-top: 0; }
 .lang:hover { border-color: var(--caramel); color: var(--caramel); }
 .lang[lang="ar"] { font-family: var(--font-body); }
 
-/* ---------- Direct contact card ---------- */
-.contact-card { gap: .5rem; }
-.contact-line { display: flex; align-items: center; gap: .9rem; padding: .8rem .9rem; border-radius: 12px; text-decoration: none; color: var(--ink); transition: background-color .25s; }
-.contact-line:hover { background: rgba(201, 162, 122, .14); }
-.contact-line svg { flex: none; color: var(--caramel-ink); }
+/* ---------- Contact: a paper form card and a dark "letter" card hemmed with tatreez ---------- */
+.form-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.25rem); box-shadow: 0 24px 50px -36px rgba(43, 34, 25, .5); }
+.form-card-head { margin-bottom: 1.5rem; }
+.form-card-head h2 { font-size: 1.9rem; }
+.form-card-head p { color: var(--muted); font-size: .95rem; margin-top: .25rem; }
+.contact-card { position: relative; overflow: hidden; border-radius: 24px; padding: 2.6rem 1.75rem 1.5rem; display: flex; flex-direction: column; gap: .35rem; }
+.contact-band { position: absolute; inset-inline: 0; top: 0; height: 22px; background: url(../img/tatreez-band.svg) repeat-x center / auto 22px; }
+.contact-card h3 { font-size: 1.6rem; }
+.contact-card > p { color: var(--muted); font-size: .95rem; margin-bottom: .75rem; }
+.contact-line { display: flex; align-items: center; gap: 1rem; padding: .8rem .75rem; margin-inline: -.75rem; border-radius: 14px; text-decoration: none; color: var(--ink); transition: background-color .3s var(--ease); }
+.contact-line + .contact-line { border-top: 1px solid var(--line); border-radius: 0 0 14px 14px; }
+.contact-line:hover { background: rgba(241, 234, 219, .06); }
+.contact-line i { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--caramel); color: #1A1611; transition: transform .4s var(--ease-out); }
+.contact-line:hover i { transform: scale(1.08) rotate(-6deg); }
 .contact-line small { display: block; font-size: .8rem; color: var(--muted); line-height: 1.4; }
-.contact-line b { font-weight: 600; font-size: 1.02rem; }
-[dir="rtl"] .contact-line b { text-align: right; }
+.contact-line b { font-weight: 600; font-size: 1.05rem; color: #F6F0E4; }
+[dir="rtl"] .contact-line b { text-align: right; display: block; }
+.form .btn svg { width: 18px; height: 18px; }
 
 /* ---------- English (left-to-right) adjustments ---------- */
 [dir="ltr"] .hero-copy { margin-inline-start: 0; margin-inline-end: auto; }

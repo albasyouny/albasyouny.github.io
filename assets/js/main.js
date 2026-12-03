@@ -197,6 +197,21 @@
     if (toast) { toast.textContent = isEn ? 'Bio copied' : 'تم نسخ النبذة'; toast.classList.add('is-on'); setTimeout(() => toast.classList.remove('is-on'), 1800); }
   }));
 
+  /* Contact form: open the message ready in Gmail (the mailto action stays as a fallback without JS) */
+  const gform = document.querySelector('form[data-gmail]');
+  if (gform) {
+    gform.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = id => (gform.querySelector('#' + id) || {}).value || '';
+      const subject = `${v('f-type')} | ${v('f-name')}`;
+      const body = `${v('f-msg')}\n\n${v('f-name')}\n${v('f-email')}`;
+      const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(gform.dataset.gmail) +
+        '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      const win = window.open(url, '_blank', 'noopener');
+      if (!win) window.location.href = url;
+    });
+  }
+
   /* Footer year */
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
