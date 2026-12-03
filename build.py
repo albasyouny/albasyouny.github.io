@@ -1,73 +1,108 @@
-"""Builds the static pages of Mohammad Albasyouny's site next to this file."""
+"""Builds Mohammad Albasyouny's site in Arabic (root) and English (/en) next to this file.
+
+Edit the text or the WORKS list here, then run:  python3 build.py
+"""
 from pathlib import Path
 import html
+import math
 
-OUT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent
+SITE = "https://albasyouny.github.io/"
 YT = "https://www.youtube.com/@MALBASYOUNY"
 FB = "https://www.facebook.com/ALBASYOUNYM"
 EMAIL = "waelsrs@hotmail.com"
+PHONE_DISPLAY = "+972 59-985-3985"
+PHONE_TEL = "+972599853985"
+WHATSAPP = "https://wa.me/972599853985"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
+V = "13"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
 ICON_FB = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg>'
+ICON_PHONE = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
+ICON_WA = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>'
+ICON_MAIL = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
 CLOSE = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+ICON_MIC = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'
+ICON_CAP = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
+ICON_HOME = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg>'
 
-NAV = [("index.html", "الرئيسية"), ("about.html", "قصتي"), ("works.html", "أعمالي"), ("contact.html", "تواصل")]
-
-# Real videos from the YouTube channel (id, title, category)
+# Real videos from the YouTube channel: (id, Arabic title, English title, category)
 WORKS = [
-    ("CVwDsbOeKno", "صمود — Sumud", "homeland"),
-    ("04SxpAon_rk", "علم اليمن يرفرف في سماء غزة", "nations"),
-    ("uFkPhUFpXhg", "رسالة لليمن الحبيب", "nations"),
-    ("XZURilQoD7A", "Ireland's Call", "world"),
-    ("gzq7WMqZiDc", "جباليا.. أصمدي", "homeland"),
-    ("bvWDpSEGDt4", "علم الجزائر يرفرف في سماء غزة", "nations"),
-    ("p8JBPt8sw8M", "علم سلطنة عمان يرفرف في سماء غزة", "nations"),
-    ("L1uNAbseTtg", "Shosholoza", "world"),
-    ("e6ZRNXVrtzw", "كل ذكرياتي", "homeland"),
-    ("dAPa-AEI0z8", "اليمن.. من جديد", "nations"),
-    ("wEZ4g2xC6Ak", "Pakistan & Afghanistan", "world"),
-    ("bBbKYY7op60", "سامحوني أصدقائي", "homeland"),
-    ("JYf0v8ZSWKM", "هل غرقت خيمتنا؟", "diary"),
-    ("igAeY0v1eA4", "بسبب المجاعة تعلّمنا الزراعة", "diary"),
-    ("27XGbll17NQ", "البسباس اليمني في غزة", "diary"),
-    ("7mmJ8jzsDzQ", "ياقمري — الحلقة 24: زيارة واستقبال سرايدي", "qamari"),
-    ("wcA-QgQj-iU", "ياقمري — الحلقة 22: ولاية عنابة", "qamari"),
-    ("zuO30sVUBHI", "ياقمري — الحلقة 21: زاوية الهامل بالمسيلة", "qamari"),
+    ("CVwDsbOeKno", "صمود — Sumud", "Sumud", "homeland"),
+    ("04SxpAon_rk", "علم اليمن يرفرف في سماء غزة", "The Flag of Yemen Over Gaza", "nations"),
+    ("uFkPhUFpXhg", "رسالة لليمن الحبيب", "A Message to Beloved Yemen", "nations"),
+    ("XZURilQoD7A", "Ireland's Call", "Ireland's Call", "world"),
+    ("gzq7WMqZiDc", "جباليا.. أصمدي", "Jabalia, Hold On", "homeland"),
+    ("bvWDpSEGDt4", "علم الجزائر يرفرف في سماء غزة", "The Flag of Algeria Over Gaza", "nations"),
+    ("p8JBPt8sw8M", "علم سلطنة عمان يرفرف في سماء غزة", "The Flag of Oman Over Gaza", "nations"),
+    ("L1uNAbseTtg", "Shosholoza", "Shosholoza", "world"),
+    ("e6ZRNXVrtzw", "كل ذكرياتي", "All My Memories", "homeland"),
+    ("dAPa-AEI0z8", "اليمن.. من جديد", "Yemen, Once Again", "nations"),
+    ("wEZ4g2xC6Ak", "Pakistan & Afghanistan", "Pakistan & Afghanistan", "world"),
+    ("bBbKYY7op60", "سامحوني أصدقائي", "Forgive Me, My Friends", "homeland"),
+    ("JYf0v8ZSWKM", "هل غرقت خيمتنا؟", "Did Our Tent Flood?", "diary"),
+    ("igAeY0v1eA4", "بسبب المجاعة تعلّمنا الزراعة", "The Famine Taught Us to Farm", "diary"),
+    ("27XGbll17NQ", "البسباس اليمني في غزة", "Yemeni Basbas in Gaza", "diary"),
+    ("7mmJ8jzsDzQ", "ياقمري — الحلقة 24: زيارة واستقبال سرايدي", "Ya Qamari, Ep. 24: Seraïdi", "qamari"),
+    ("wcA-QgQj-iU", "ياقمري — الحلقة 22: ولاية عنابة", "Ya Qamari, Ep. 22: Annaba", "qamari"),
+    ("zuO30sVUBHI", "ياقمري — الحلقة 21: زاوية الهامل بالمسيلة", "Ya Qamari, Ep. 21: M'Sila", "qamari"),
 ]
 SELECTED = [WORKS[i] for i in (1, 3, 4, 2, 7, 5, 0, 8, 6)]
-CATS = {"homeland": "أغاني الوطن", "nations": "رسائل للشعوب", "world": "بلغات العالم", "diary": "يوميات غزة", "qamari": "برنامج ياقمري"}
+CATS = {
+    "ar": {"homeland": "أغاني الوطن", "nations": "رسائل للشعوب", "world": "بلغات العالم", "diary": "يوميات غزة", "qamari": "برنامج ياقمري"},
+    "en": {"homeland": "Songs of home", "nations": "Messages to nations", "world": "World languages", "diary": "Gaza diaries", "qamari": "Ya Qamari"},
+}
+PAGE_FILES = ["index.html", "about.html", "works.html", "support.html", "contact.html"]
 
 
 def esc(s):
     return html.escape(s, quote=True)
 
 
-def video_button(vid, title, extra_class=""):
-    return f'''<button class="video {extra_class}" type="button" data-video="{vid}" data-title="{esc(title)}" aria-label="شغّل: {esc(title)}">
+class Lang:
+    def __init__(self, code):
+        self.code = code
+        self.ar = code == "ar"
+        self.dir = "rtl" if self.ar else "ltr"
+        self.prefix = "" if self.ar else "../"       # path back to the site root (assets live there)
+        self.out = ROOT if self.ar else ROOT / "en"
+
+    def t(self, ar, en):
+        return ar if self.ar else en
+
+    def url(self, fn):
+        """Absolute URL of a page in this language."""
+        base = SITE if self.ar else SITE + "en/"
+        return base + ("" if fn == "index.html" else fn)
+
+
+def video_button(L, vid, title):
+    return f'''<button class="video" type="button" data-video="{vid}" data-title="{esc(title)}" aria-label="{L.t('شغّل', 'Play')}: {esc(title)}">
         <img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">{esc(title)}</span>
         <span class="play">{PLAY}</span>
       </button>'''
 
 
-def work_item(vid, title, cat, hidden=False, delay=None):
+def work_item(L, work, hidden=False, delay=None):
+    vid, ar, en, cat = work
+    title = L.t(ar, en)
     attrs = ' aria-hidden="true"' if hidden else ''
     if delay is not None:
         attrs += f' style="--d:{delay}ms"'
     cls = "work reveal" if delay is not None else "work"
-    btn = video_button(vid, title)
+    btn = video_button(L, vid, title)
     if hidden:
         btn = btn.replace('<button ', '<button tabindex="-1" ', 1)
     return f'''<article class="{cls}" data-cat="{cat}"{attrs}>
       {btn}
-      <div><h3>{esc(title)}</h3><span class="tag">{CATS[cat]}</span></div>
+      <div><h3>{esc(title)}</h3><span class="tag">{CATS[L.code][cat]}</span></div>
     </article>'''
 
 
 def wave(n=24, cls="wave"):
-    import math
     bars = []
     for i in range(n):
         h = 30 + int(70 * abs(math.sin(i * 1.7) * math.cos(i * .45)))
@@ -77,7 +112,6 @@ def wave(n=24, cls="wave"):
 
 def big_wave(n=100):
     """A wave of sound bars across the whole banner; the bars near the title are brighter."""
-    import math
     mid = (n - 1) / 2
     bars = []
     for i in range(n):
@@ -88,38 +122,66 @@ def big_wave(n=100):
     return f'<div class="ph-bars" aria-hidden="true">{"".join(bars)}</div>'
 
 
-def page(filename, title, description, body, active, body_class=""):
-    links = "\n".join(
-        f'<li><a href="{href}"{" aria-current=\"page\"" if href == active else ""}>{label}</a></li>' for href, label in NAV)
+def crumb(L, here):
+    return f'<span class="crumb page-lead"><a href="index.html">{L.t("الرئيسية", "Home")}</a> / {here}</span>'
+
+
+def page(L, fn, title, description, body, body_class="", preload_hero=False):
+    P = L.prefix
+    nav = [("index.html", L.t("الرئيسية", "Home")), ("about.html", L.t("قصتي", "My story")),
+           ("works.html", L.t("أعمالي", "My work")), ("contact.html", L.t("تواصل", "Contact"))]
+    links = "\n".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == fn else ""}>{lbl}</a></li>' for h, lbl in nav)
+    other = Lang("en" if L.ar else "ar")
+    switch_href = ("en/" if L.ar else "../") + fn
+    switch = (f'<a class="lang" href="{switch_href}" hreflang="en" lang="en">EN</a>' if L.ar
+              else f'<a class="lang" href="{switch_href}" hreflang="ar" lang="ar">عربي</a>')
+    preload = f'<link rel="preload" as="image" href="{P}assets/img/hero-desktop.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" href="{P}assets/img/hero-mobile.webp" media="(max-width: 860px)">\n' if preload_hero else ""
+    person = (f'{{"@context":"https://schema.org","@type":"Person","name":"{L.t("محمد وائل البسيوني", "Mohammad Wael Albasyouny")}",'
+              f'"alternateName":"{L.t("Mohammad Albasyouny", "محمد البسيوني")}","jobTitle":"{L.t("مغني", "Singer")}",'
+              f'"homeLocation":{{"@type":"Place","name":"{L.t("غزة، فلسطين", "Gaza, Palestine")}"}},"url":"{SITE}","sameAs":["{YT}","{FB}"]}}')
     return f'''<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="{L.code}" dir="{L.dir}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{L.url(fn)}">
+<link rel="alternate" hreflang="ar" href="{Lang('ar').url(fn)}">
+<link rel="alternate" hreflang="en" href="{Lang('en').url(fn)}">
+<link rel="alternate" hreflang="x-default" href="{Lang('ar').url(fn)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
-<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:url" content="{L.url(fn)}">
+<meta property="og:image" content="{SITE}assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#F6F1E9">
+<meta property="og:locale" content="{L.t('ar_AR', 'en_US')}">
+<meta property="og:locale:alternate" content="{other.t('ar_AR', 'en_US')}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1A1611">
+<link rel="icon" href="{P}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{P}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{P}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=12">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"محمد وائل البسيوني","alternateName":"Mohammad Albasyouny","jobTitle":"مغني","homeLocation":{{"@type":"Place","name":"غزة، فلسطين"}},"sameAs":["{YT}","{FB}"]}}</script>
+{preload}<link rel="stylesheet" href="{P}assets/css/style.css?v={V}">
+<script type="application/ld+json">{person}</script>
 </head>
 <body{f' class="{body_class}"' if body_class else ""}>
-<a class="skip" href="#main">انتقل للمحتوى</a>
+<a class="skip" href="#main">{L.t("انتقل للمحتوى", "Skip to content")}</a>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="index.html">البسيوني</a>
-    <nav aria-label="القائمة الرئيسية"><ul class="nav-links" id="menu">
+    <a class="brand" href="index.html">{L.t("البسيوني", "Albasyouny")}</a>
+    <nav aria-label="{L.t('القائمة الرئيسية', 'Main menu')}"><ul class="nav-links" id="menu">
 {links}
     </ul></nav>
     <div class="nav-actions">
-      <a class="btn btn-support" href="support.html"{" aria-current=\"page\"" if active == "support.html" else ""}>ادعم محمد</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="فتح القائمة"><span></span></button>
+      {switch}
+      <a class="btn btn-support" href="support.html"{" aria-current=\"page\"" if fn == "support.html" else ""}>{L.t("ادعم محمد", "Support Mohammad")}</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="{L.t('فتح القائمة', 'Open menu')}"><span></span></button>
     </div>
   </div>
 </header>
@@ -129,90 +191,95 @@ def page(filename, title, description, body, active, body_class=""):
 <footer class="site-footer is-dark">
   <div class="footer-ornament">
     <span class="footer-band" aria-hidden="true"></span>
-    <a class="footer-name" href="index.html"><b>محمد البسيوني</b><span>صوتٌ من غزة</span></a>
+    <a class="footer-name" href="index.html"><b>{L.t("محمد البسيوني", "Mohammad Albasyouny")}</b><span>{L.t("صوتٌ من غزة", "A voice from Gaza")}</span></a>
     <span class="footer-band" aria-hidden="true"></span>
   </div>
   <div class="wrap footer-body">
-    <nav aria-label="روابط التذييل"><ul class="footer-links">
-      <li><a href="index.html">الرئيسية</a></li><li><a href="about.html">قصتي</a></li><li><a href="works.html">أعمالي</a></li><li><a href="contact.html">تواصل</a></li>
+    <nav aria-label="{L.t('روابط التذييل', 'Footer links')}"><ul class="footer-links">
+      {"".join(f'<li><a href="{h}">{lbl}</a></li>' for h, lbl in nav)}
     </ul></nav>
     <div class="footer-actions">
       <ul class="social-links">
-        <li><a href="{YT}" target="_blank" rel="noopener" aria-label="قناة يوتيوب">{ICON_YT}</a></li>
-        <li><a href="{FB}" target="_blank" rel="noopener" aria-label="صفحة فيسبوك">{ICON_FB}</a></li>
+        <li><a href="{YT}" target="_blank" rel="noopener" aria-label="{L.t('قناة يوتيوب', 'YouTube channel')}">{ICON_YT}</a></li>
+        <li><a href="{FB}" target="_blank" rel="noopener" aria-label="{L.t('صفحة فيسبوك', 'Facebook page')}">{ICON_FB}</a></li>
       </ul>
-      <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">تبرّع عبر GoFundMe</a>
+      <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">{L.t("تبرّع عبر GoFundMe", "Donate via GoFundMe")}</a>
     </div>
   </div>
-  <p class="copyright">© <span data-year>2026</span> محمد وائل البسيوني</p>
+  <p class="copyright">© <span data-year>2026</span> {L.t("محمد وائل البسيوني", "Mohammad Wael Albasyouny")}</p>
 </footer>
-<div class="mobile-support"><span>ادعم محمد</span><a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">تبرّع الآن</a></div>
-<div class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="مشغّل الفيديو">
+<div class="mobile-support"><span>{L.t("ادعم محمد", "Support Mohammad")}</span><a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">{L.t("تبرّع الآن", "Donate now")}</a></div>
+<div class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="{L.t('مشغّل الفيديو', 'Video player')}">
   <div class="modal-backdrop"></div>
   <div class="modal-dialog">
-    <button class="modal-close" type="button" aria-label="إغلاق الفيديو">{CLOSE}</button>
+    <button class="modal-close" type="button" aria-label="{L.t('إغلاق الفيديو', 'Close video')}">{CLOSE}</button>
     <div class="modal-frame"></div>
     <p class="modal-title"></p>
   </div>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/main.js?v=12"></script>
+<script src="{P}assets/js/main.js?v={V}"></script>
 </body>
 </html>
 '''
 
 
-# ---------------- Home ----------------
-home = f'''
+# ---------------- Pages ----------------
+def home(L):
+    P = L.prefix
+    sumud = L.t("صمود — Sumud, for peace and freedom", "Sumud, for peace and freedom")
+    k = L.t(" ألف", "K")
+    return f'''
 <section class="hero is-dark" aria-labelledby="hero-name">
   <div class="hero-media">
     <picture>
-      <source media="(max-width: 860px)" srcset="assets/img/hero-mobile.webp">
-      <img src="assets/img/hero-desktop.webp" alt="محمد البسيوني مبتسماً" width="1742" height="980" fetchpriority="high">
+      <source media="(max-width: 860px)" srcset="{P}assets/img/hero-mobile.webp">
+      <img src="{P}assets/img/hero-desktop.webp" alt="{L.t('محمد البسيوني مبتسماً', 'Mohammad Albasyouny smiling')}" width="1742" height="980" fetchpriority="high">
     </picture>
   </div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <span class="hero-role">مغني فلسطيني من غزة</span>
-      <h1 class="hero-name" id="hero-name"><span class="line"><span>محمد</span></span><span class="line"><span>البسيوني</span></span></h1>
-      <p class="hero-tagline">صوتٌ من غزة</p>
+      <span class="hero-role">{L.t("مغني فلسطيني من غزة", "Palestinian singer from Gaza")}</span>
+      <h1 class="hero-name" id="hero-name"><span class="line"><span>{L.t("محمد", "Mohammad")}</span></span><span class="line"><span>{L.t("البسيوني", "Albasyouny")}</span></span></h1>
+      <p class="hero-tagline">{L.t("صوتٌ من غزة", "A voice from Gaza")}</p>
       {wave(22)}
-      <p class="hero-text">بغنّي للأرض والناس والأمل، ولكل شعب وقف مع غزة.</p>
+      <p class="hero-text">{L.t("بغنّي للأرض والناس والأمل، ولكل شعب وقف مع غزة.", "I sing for the land, its people and hope, and for every nation that stood with Gaza.")}</p>
       <div class="hero-actions">
-        <button class="btn btn-primary" type="button" data-video="CVwDsbOeKno" data-title="صمود — Sumud, for peace and freedom">{PLAY}اسمع آخر أغنية</button>
-        <a class="btn btn-ghost" href="{YT}" target="_blank" rel="noopener">شاهد القناة على يوتيوب</a>
+        <button class="btn btn-primary" type="button" data-video="CVwDsbOeKno" data-title="{esc(sumud)}">{PLAY}{L.t("اسمع آخر أغنية", "Play the latest song")}</button>
+        <a class="btn btn-ghost" href="{YT}" target="_blank" rel="noopener">{L.t("شاهد القناة على يوتيوب", "Watch on YouTube")}</a>
       </div>
       <div class="hero-stats">
-        <div class="stat"><strong data-count="107" data-prefix="+" data-suffix=" ألف">+107 ألف</strong><span>مشترك على يوتيوب</span></div>
-        <div class="stat"><strong data-count="90">90</strong><span>عمل منشور</span></div>
-        <div class="stat"><strong data-count="563" data-prefix="+" data-suffix=" ألف">+563 ألف</strong><span>مشاهدة لـ«علم اليمن»</span></div>
+        <div class="stat"><strong data-count="107" data-prefix="+" data-suffix="{k}">+107{k}</strong><span>{L.t("مشترك على يوتيوب", "YouTube subscribers")}</span></div>
+        <div class="stat"><strong data-count="90">90</strong><span>{L.t("عمل منشور", "published works")}</span></div>
+        <div class="stat"><strong data-count="563" data-prefix="+" data-suffix="{k}">+563{k}</strong><span>{L.t("مشاهدة لـ«علم اليمن»", "views of “The Flag of Yemen”")}</span></div>
       </div>
     </div>
   </div>
-  <button class="now-playing" type="button" data-video="CVwDsbOeKno" data-title="صمود — Sumud, for peace and freedom">
+  <button class="now-playing" type="button" data-video="CVwDsbOeKno" data-title="{esc(sumud)}">
     <span class="disc">{PLAY}</span>
-    <span><small>أحدث عمل</small><b dir="ltr">Sumud — for peace and freedom</b></span>
+    <span><small>{L.t("أحدث عمل", "Latest work")}</small><b dir="ltr">Sumud — for peace and freedom</b></span>
   </button>
 </section>
 
 <section class="section">
   <div class="wrap intro">
-    <blockquote class="quote reveal">«١٧ عاماً من الحروب والحصار منذ ولادتي… لن تُثنينا عن إيماننا وطموحنا.»</blockquote>
+    <blockquote class="quote reveal">{L.t("«١٧ عاماً من الحروب والحصار منذ ولادتي… لن تُثنينا عن إيماننا وطموحنا.»", "“17 years of wars and siege since I was born… they won't turn us away from our faith and our dreams.”")}</blockquote>
     <div class="intro-copy reveal">
-      <h2>مين أنا</h2>
-      <p>أنا محمد البسيوني، من غزة. بدأت على يوتيوب ببرنامج سفر اسمه «ياقمري» صوّرته بالجزائر. لما بلشت الحرب صرت أوثّق حياتنا بالنزوح، وأغنّي لكل شعب وقف معنا، وأشتغل مع عيلتي بمبادرات للناس حوالينا.</p>
-      <a class="link-more" href="about.html">اقرأ قصتي كاملة</a>
+      <h2>{L.t("مين أنا", "Who I am")}</h2>
+      <p>{L.t("أنا محمد البسيوني، من غزة. بدأت على يوتيوب ببرنامج سفر اسمه «ياقمري» صوّرته بالجزائر. لما بلشت الحرب صرت أوثّق حياتنا بالنزوح، وأغنّي لكل شعب وقف معنا، وأشتغل مع عيلتي بمبادرات للناس حوالينا.",
+               "I'm Mohammad Albasyouny, from Gaza. I started on YouTube with a travel show called Ya Qamari, filmed in Algeria. When the war began, I started documenting our life in displacement, singing for every nation that stood with us, and working with my family on initiatives for the people around us.")}</p>
+      <a class="link-more" href="about.html">{L.t("اقرأ قصتي كاملة", "Read my full story")}</a>
     </div>
   </div>
 </section>
 
 <section class="section is-dark">
   <div class="wrap featured">
-    <div class="reveal-img">{video_button("CVwDsbOeKno", "صمود — Sumud, for peace and freedom")}</div>
+    <div class="reveal-img">{video_button(L, "CVwDsbOeKno", sumud)}</div>
     <div class="featured-copy reveal">
-      <h2>أحدث أعمالي: صمود</h2>
-      <p>أغنية لأسطول الصمود العالمي، رسالة سلام وحرية من غزة للعالم.</p>
-      <div><button class="btn btn-primary" type="button" data-video="CVwDsbOeKno" data-title="صمود — Sumud, for peace and freedom">{PLAY}شغّل الأغنية</button></div>
+      <h2>{L.t("أحدث أعمالي: صمود", "Latest work: Sumud")}</h2>
+      <p>{L.t("أغنية لأسطول الصمود العالمي، رسالة سلام وحرية من غزة للعالم.", "A song for the Global Sumud Flotilla, a message of peace and freedom from Gaza to the world.")}</p>
+      <div><button class="btn btn-primary" type="button" data-video="CVwDsbOeKno" data-title="{esc(sumud)}">{PLAY}{L.t("شغّل الأغنية", "Play the song")}</button></div>
     </div>
   </div>
 </section>
@@ -220,13 +287,13 @@ home = f'''
 <section class="section">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2>أعمال مختارة</h2>
-      <a class="link-more" href="works.html">كل الأعمال</a>
+      <h2>{L.t("أعمال مختارة", "Selected works")}</h2>
+      <a class="link-more" href="works.html">{L.t("كل الأعمال", "All works")}</a>
     </div>
-    <div class="marquee reveal" aria-label="أعمال مختارة">
+    <div class="marquee reveal" aria-label="{L.t('أعمال مختارة', 'Selected works')}">
       <div class="marquee-track">
-        {"".join(work_item(*w) for w in SELECTED)}
-        {"".join(work_item(*w, hidden=True) for w in SELECTED)}
+        {"".join(work_item(L, w) for w in SELECTED)}
+        {"".join(work_item(L, w, hidden=True) for w in SELECTED)}
       </div>
     </div>
   </div>
@@ -236,184 +303,276 @@ home = f'''
   <div class="wrap">
     <div class="support-band reveal">
       <div class="support-band-copy">
-        <h2>ادعم محمد</h2>
-        <p>بيته والاستوديو تبعه تدمّروا بالحرب. تبرّعك بيساعده يكمّل دراسة الموسيقى ويبني استوديو جديد يعيل منه عيلته.</p>
+        <h2>{L.t("ادعم محمد", "Support Mohammad")}</h2>
+        <p>{L.t("بيته والاستوديو تبعه تدمّروا بالحرب. تبرّعك بيساعده يكمّل دراسة الموسيقى ويبني استوديو جديد يعيل منه عيلته.", "His home and his studio were destroyed in the war. Your donation helps him finish his music studies and build a new studio to support his family.")}</p>
       </div>
       <div class="support-band-actions">
-        <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">تبرّع الآن</a>
-        <small>التبرع آمن عبر GoFundMe</small>
+        <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">{L.t("تبرّع الآن", "Donate now")}</a>
+        <small>{L.t("التبرع آمن عبر GoFundMe", "Secure donation through GoFundMe")}</small>
       </div>
     </div>
   </div>
 </section>
 '''
 
-# ---------------- About ----------------
-about = f'''
+
+def about(L):
+    P = L.prefix
+    items = [
+        (L.t("قبل الحرب", "Before the war"), L.t("برنامج «ياقمري»", "Ya Qamari"),
+         L.t("برنامج سفر قدّمته على القناة، زرت فيه ولايات جزائرية متل عنابة والمسيلة، وتعرّفت على ناسها وتراثها. وصل لأكثر من ٢٤ حلقة.",
+             "A travel show on my channel. I visited Algerian provinces like Annaba and M'Sila and got to know their people and heritage. It ran for more than 24 episodes.")),
+        (L.t("أكتوبر ٢٠٢٣", "October 2023"), L.t("الحرب والنزوح", "War and displacement"),
+         L.t("تغيّر كل إشي. انقطعت عن النشر فترة، وبعدها رجعت أوثّق حياتنا بالخيمة: من غرق الخيمة بالشتا، للزراعة اللي تعلّمناها بسبب المجاعة.",
+             "Everything changed. I stopped posting for a while, then came back to document life in the tent, from the tent flooding in winter to the farming we learned because of the famine.")),
+        (L.t("٢٠٢٤", "2024"), L.t("رسائل للشعوب", "Messages to nations"),
+         L.t("غنّيت لليمن والجزائر وعُمان وباكستان وأفغانستان، شكراً لكل شعب وقف معنا. أغنية «علم اليمن يرفرف في سماء غزة» وصلت لأكثر من نص مليون مشاهدة.",
+             "I sang for Yemen, Algeria, Oman, Pakistan and Afghanistan, to thank every nation that stood with us. “The Flag of Yemen Over Gaza” passed half a million views.")),
+        (L.t("٢٠٢٥", "2025"), L.t("١٠٠ ألف مشترك", "100,000 subscribers"),
+         L.t("وصلت القناة لـ١٠٠ ألف مشترك، وغنّيت بلغات وتراث شعوب ثانية، متل Ireland's Call وShosholoza، و«صمود» لأسطول الصمود العالمي.",
+             "The channel reached 100,000 subscribers, and I sang in other languages and traditions, like Ireland's Call, Shosholoza, and Sumud for the Global Sumud Flotilla.")),
+        (L.t("اليوم", "Today"), L.t("بكمّل", "Still going"),
+         L.t("بكمّل الغنا والتوثيق، ومع عيلتي بنشتغل بمبادرات سقيا المي وتوزيع الأكل للعائلات النازحة.",
+             "I keep singing and documenting, and with my family we run water and food initiatives for displaced families.")),
+    ]
+    li = "\n".join(f'<li class="reveal"><time>{a}</time><h3>{b}</h3><p>{c}</p></li>' for a, b, c in items)
+    return f'''
 <section class="page-hero is-dark">
   <div class="wrap">
-    <h1 class="page-title"><span class="line"><span>قصتي</span></span></h1>
+    {crumb(L, L.t("قصتي", "My story"))}
+    <h1 class="page-title"><span class="line"><span>{L.t("قصتي", "My story")}</span></span></h1>
     {wave(18)}
-    <p class="page-lead">من برنامج سفر بالجزائر، لصوت بيحكي عن غزة للعالم.</p>
+    <p class="page-lead">{L.t("من برنامج سفر بالجزائر، لصوت بيحكي عن غزة للعالم.", "From a travel show in Algeria to a voice telling the world about Gaza.")}</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap story">
-    <div class="story-photo reveal-img"><img src="assets/img/mohammad-albasyouny.jpg" alt="محمد البسيوني" width="858" height="980" loading="lazy"></div>
+    <div class="story-photo reveal-img"><img src="{P}assets/img/mohammad-albasyouny.jpg" alt="{L.t('محمد البسيوني', 'Mohammad Albasyouny')}" width="858" height="980" loading="lazy"></div>
     <div class="story-copy">
-      <p class="reveal">أنا محمد وائل البسيوني، مغني فلسطيني من غزة. من صغري بحب الغنا والكاميرا، وبلّشت أنشر على يوتيوب مع عيلتي.</p>
-      <p class="reveal">كتبت مرة: «١٧ عاماً من الحروب المتقطّعة والحصار منذ ولادتي… لن تُثنينا عن إيماننا، طموحنا». وهاد اللي بحاول أعمله بكل أغنية.</p>
+      <p class="reveal">{L.t("أنا محمد وائل البسيوني، مغني فلسطيني من غزة. من صغري بحب الغنا والكاميرا، وبلّشت أنشر على يوتيوب مع عيلتي.", "I'm Mohammad Wael Albasyouny, a Palestinian singer from Gaza. I've loved singing and the camera since I was little, and I started posting on YouTube with my family.")}</p>
+      <p class="reveal">{L.t("كتبت مرة: «١٧ عاماً من الحروب المتقطّعة والحصار منذ ولادتي… لن تُثنينا عن إيماننا، طموحنا». وهاد اللي بحاول أعمله بكل أغنية.", "I once wrote: “17 years of on-and-off wars and siege since I was born… they won't turn us away from our faith, our dreams.” That's what I try to do with every song.")}</p>
       <div class="timeline"><span class="line-fill" aria-hidden="true"></span><ol>
-        <li class="reveal"><time>قبل الحرب</time><h3>برنامج «ياقمري»</h3><p>برنامج سفر قدّمته على القناة، زرت فيه ولايات جزائرية متل عنابة والمسيلة، وتعرّفت على ناسها وتراثها. وصل لأكثر من ٢٤ حلقة.</p></li>
-        <li class="reveal"><time>أكتوبر ٢٠٢٣</time><h3>الحرب والنزوح</h3><p>تغيّر كل إشي. انقطعت عن النشر فترة، وبعدها رجعت أوثّق حياتنا بالخيمة: من غرق الخيمة بالشتا، للزراعة اللي تعلّمناها بسبب المجاعة.</p></li>
-        <li class="reveal"><time>٢٠٢٤</time><h3>رسائل للشعوب</h3><p>غنّيت لليمن والجزائر وعُمان وباكستان وأفغانستان، شكراً لكل شعب وقف معنا. أغنية «علم اليمن يرفرف في سماء غزة» وصلت لأكثر من نص مليون مشاهدة.</p></li>
-        <li class="reveal"><time>٢٠٢٥</time><h3>١٠٠ ألف مشترك</h3><p>وصلت القناة لـ١٠٠ ألف مشترك، وغنّيت بلغات وتراث شعوب ثانية، متل Ireland's Call وShosholoza، و«صمود» لأسطول الصمود العالمي.</p></li>
-        <li class="reveal"><time>اليوم</time><h3>بكمّل</h3><p>بكمّل الغنا والتوثيق، ومع عيلتي بنشتغل بمبادرات سقيا المي وتوزيع الأكل للعائلات النازحة.</p></li>
+        {li}
       </ol></div>
       <div class="hero-actions" style="margin-top:3rem">
-        <a class="btn btn-primary" href="works.html">شاهد أعمالي</a>
-        <a class="btn btn-ghost" href="support.html">ادعمني</a>
+        <a class="btn btn-primary" href="works.html">{L.t("شاهد أعمالي", "Watch my work")}</a>
+        <a class="btn btn-ghost" href="support.html">{L.t("ادعمني", "Support me")}</a>
       </div>
     </div>
   </div>
 </section>
 '''
 
-# ---------------- Works ----------------
-filters = '<button class="filter" type="button" data-filter="all" aria-pressed="true">الكل</button>' + "".join(
-    f'<button class="filter" type="button" data-filter="{k}" aria-pressed="false">{v}</button>' for k, v in CATS.items())
-works_page = f'''
+
+def works_page(L):
+    P = L.prefix
+    filters = f'<button class="filter" type="button" data-filter="all" aria-pressed="true">{L.t("الكل", "All")}</button>' + "".join(
+        f'<button class="filter" type="button" data-filter="{k}" aria-pressed="false">{v}</button>' for k, v in CATS[L.code].items())
+    return f'''
 <section class="page-hero is-dark ph-vinyl">
   <div class="ph-object" aria-hidden="true">
-    <div class="vinyl"><div class="vinyl-label"><b>البسيوني</b><span>صوتٌ من غزة</span></div></div>
-    <div class="sleeve"><img src="assets/img/hero-mobile.webp" alt="" width="858" height="980"><span>الألبوم الكامل</span></div>
+    <div class="vinyl"><div class="vinyl-label"><b>{L.t("البسيوني", "Albasyouny")}</b><span>{L.t("صوتٌ من غزة", "A voice from Gaza")}</span></div></div>
+    <div class="sleeve"><img src="{P}assets/img/hero-mobile.webp" alt="" width="858" height="980"><span>{L.t("الألبوم الكامل", "The full album")}</span></div>
   </div>
   <div class="wrap ph-copy">
-    <span class="crumb page-lead"><a href="index.html">الرئيسية</a> / أعمالي</span>
-    <h1 class="page-title"><span class="line"><span>أعمالي</span></span></h1>
-    <p class="page-lead">أغاني ورسائل ويوميات من غزة، كلها هون. اضغط على أي عمل ليشتغل.</p>
+    {crumb(L, L.t("أعمالي", "My work"))}
+    <h1 class="page-title"><span class="line"><span>{L.t("أعمالي", "My work")}</span></span></h1>
+    <p class="page-lead">{L.t("أغاني ورسائل ويوميات من غزة، كلها هون. اضغط على أي عمل ليشتغل.", "Songs, messages and diaries from Gaza, all in one place. Tap any work to play it.")}</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="filters tabs reveal" role="group" aria-label="تصفية الأعمال">{filters}</div>
+    <div class="filters tabs reveal" role="group" aria-label="{L.t('تصفية الأعمال', 'Filter works')}">{filters}</div>
     <p class="sr-only filter-status" role="status" aria-live="polite"></p>
     <div class="works">
-      {"".join(work_item(*w, delay=(i % 3) * 110) for i, w in enumerate(WORKS))}
+      {"".join(work_item(L, w, delay=(i % 3) * 110) for i, w in enumerate(WORKS))}
     </div>
-    <div class="works-more"><a class="btn btn-ghost" href="{YT}/videos" target="_blank" rel="noopener">كل الـ90 عمل على يوتيوب</a></div>
+    <div class="works-more"><a class="btn btn-ghost" href="{YT}/videos" target="_blank" rel="noopener">{L.t("كل الـ90 عمل على يوتيوب", "All 90 works on YouTube")}</a></div>
   </div>
 </section>
 '''
 
-# ---------------- Support ----------------
-ICON_MIC = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'
-ICON_DROP = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg>'
-ICON_CAP = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
-ICON_HOME = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg>'
-support = f'''
+
+def support(L):
+    proof = [("vtItf9l6WPs", L.t("مبادرة البسيوني الخيرية", "Albasyouny Charitable Initiative")),
+             ("0o773geRZkA", L.t("مشروع سُقيا الماء", "Water Supply Project")),
+             ("0VXBQVonhCU", L.t("توزيع سلة غذائية بتبرع يمني", "Food Baskets from a Yemeni Donor"))]
+    tag = L.t("مبادرة", "Initiative")
+    return f'''
 <section class="page-hero is-dark">
   <div class="wrap">
-    <h1 class="page-title"><span class="line"><span>ادعم محمد</span></span></h1>
+    {crumb(L, L.t("ادعم محمد", "Support Mohammad"))}
+    <h1 class="page-title"><span class="line"><span>{L.t("ادعم محمد", "Support Mohammad")}</span></span></h1>
     {wave(18)}
-    <p class="page-lead">الحرب دمّرت بيت محمد والاستوديو اللي كان يسجّل فيه. تبرّعك بيساعده يبني حياة جديدة هو وعيلته، ويكمّل طريقه بالموسيقى.</p>
+    <p class="page-lead">{L.t("الحرب دمّرت بيت محمد والاستوديو اللي كان يسجّل فيه. تبرّعك بيساعده يبني حياة جديدة هو وعيلته، ويكمّل طريقه بالموسيقى.", "The war destroyed Mohammad's home and the studio where he recorded. Your donation helps him and his family build a new life, and keep going with music.")}</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="section-head reveal"><h2>وين بيروح دعمك</h2></div>
+    <div class="section-head reveal"><h2>{L.t("وين بيروح دعمك", "Where your support goes")}</h2></div>
     <div class="ways">
-      <div class="way reveal">{ICON_CAP}<h3>دراسة الموسيقى</h3><p>يكمّل محمد دراسته الموسيقية برا، ويطوّر صوته وموهبته.</p></div>
-      <div class="way reveal">{ICON_MIC}<h3>استوديو جديد</h3><p>بدل الاستوديو اللي تدمّر، مكان يسجّل فيه أغانيه ويشتغل منه.</p></div>
-      <div class="way reveal">{ICON_HOME}<h3>حياة جديدة للعيلة</h3><p>دخل ثابت لمحمد وعيلته بعد ما خسروا بيتهم.</p></div>
+      <div class="way reveal">{ICON_CAP}<h3>{L.t("دراسة الموسيقى", "Music studies")}</h3><p>{L.t("يكمّل محمد دراسته الموسيقية برا، ويطوّر صوته وموهبته.", "Mohammad continues his music studies abroad and develops his voice.")}</p></div>
+      <div class="way reveal">{ICON_MIC}<h3>{L.t("استوديو جديد", "A new studio")}</h3><p>{L.t("بدل الاستوديو اللي تدمّر، مكان يسجّل فيه أغانيه ويشتغل منه.", "A place to record and work, to replace the one that was destroyed.")}</p></div>
+      <div class="way reveal">{ICON_HOME}<h3>{L.t("حياة جديدة للعيلة", "A new life for the family")}</h3><p>{L.t("دخل ثابت لمحمد وعيلته بعد ما خسروا بيتهم.", "A steady income for Mohammad and his family after losing their home.")}</p></div>
     </div>
     <div class="support-band donate-box reveal">
       <div class="support-band-copy">
-        <h2>الحملة الرسمية</h2>
-        <p>«Gaza — Help Mohamad &amp; his Family to build a new life». الحملة باسم محمد البسيوني نفسه على GoFundMe.</p>
+        <h2>{L.t("الحملة الرسمية", "The official campaign")}</h2>
+        <p>{L.t("«Gaza — Help Mohamad &amp; his Family to build a new life». الحملة باسم محمد البسيوني نفسه على GoFundMe.", "“Gaza — Help Mohamad &amp; his Family to build a new life”, a GoFundMe campaign in Mohammad Albasyouny's own name.")}</p>
       </div>
       <div class="support-band-actions">
-        <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">تبرّع الآن</a>
-        <small>التبرع آمن عبر GoFundMe</small>
+        <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">{L.t("تبرّع الآن", "Donate now")}</a>
+        <small>{L.t("التبرع آمن عبر GoFundMe", "Secure donation through GoFundMe")}</small>
       </div>
     </div>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="section-head reveal"><h2>مبادراته على الأرض</h2><p>حتى بعز الحرب، محمد وعيلته ما وقّفوا يساعدوا الناس حواليهم.</p></div>
+    <div class="section-head reveal"><h2>{L.t("مبادراته على الأرض", "His initiatives on the ground")}</h2><p>{L.t("حتى بعز الحرب، محمد وعيلته ما وقّفوا يساعدوا الناس حواليهم.", "Even at the height of the war, Mohammad and his family kept helping the people around them.")}</p></div>
     <div class="proof">
-      {"".join(f'<article class="work">{video_button(v, t)}<div><h3>{esc(t)}</h3><span class="tag">مبادرة</span></div></article>' for v, t in [("vtItf9l6WPs", "مبادرة البسيوني الخيرية"), ("0o773geRZkA", "مشروع سُقيا الماء"), ("0VXBQVonhCU", "توزيع سلة غذائية بتبرع يمني")])}
+      {"".join(f'<article class="work">{video_button(L, v, t)}<div><h3>{esc(t)}</h3><span class="tag">{tag}</span></div></article>' for v, t in proof)}
     </div>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="section-head reveal"><h2>خلّي صوته يوصل</h2><p>مشاركة وحدة ممكن توصّل أغنيته لناس جديدة.</p></div>
+    <div class="section-head reveal"><h2>{L.t("خلّي صوته يوصل", "Help his voice travel")}</h2><p>{L.t("مشاركة وحدة ممكن توصّل أغنيته لناس جديدة.", "One share can bring his song to new people.")}</p></div>
     <div class="free-ways">
-      <a href="{YT}?sub_confirmation=1" target="_blank" rel="noopener">{ICON_YT}<span><b>اشترك بالقناة</b><small>يوتيوب · Albasyouny TV</small></span></a>
-      <a href="{FB}" target="_blank" rel="noopener">{ICON_FB}<span><b>تابع الصفحة</b><small>فيسبوك</small></span></a>
-      <a href="https://www.youtube.com/watch?v=CVwDsbOeKno" target="_blank" rel="noopener">{PLAY}<span><b>شارك آخر أغنية</b><small>صمود — Sumud</small></span></a>
+      <a href="{YT}?sub_confirmation=1" target="_blank" rel="noopener">{ICON_YT}<span><b>{L.t("اشترك بالقناة", "Subscribe to the channel")}</b><small>{L.t("يوتيوب", "YouTube")}, Albasyouny TV</small></span></a>
+      <a href="{FB}" target="_blank" rel="noopener">{ICON_FB}<span><b>{L.t("تابع الصفحة", "Follow the page")}</b><small>{L.t("فيسبوك", "Facebook")}</small></span></a>
+      <a href="https://www.youtube.com/watch?v=CVwDsbOeKno" target="_blank" rel="noopener">{PLAY}<span><b>{L.t("شارك آخر أغنية", "Share the latest song")}</b><small>{L.t("صمود — Sumud", "Sumud")}</small></span></a>
     </div>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="section-head reveal"><h2>أسئلة شائعة</h2></div>
+    <div class="section-head reveal"><h2>{L.t("أسئلة شائعة", "Questions")}</h2></div>
     <div class="faq">
-      <details><summary>مين بيستلم التبرعات؟</summary><p class="answer">الحملة على GoFundMe باسم محمد البسيوني نفسه، والتبرعات بتروح له ولعيلته مباشرة.</p></details>
-      <details><summary>على شو بتنصرف التبرعات؟</summary><p class="answer">على دراسة محمد للموسيقى برا، واستوديو جديد بدل اللي تدمّر، ومصدر دخل للعيلة.</p></details>
-      <details><summary>كيف بعرف إنه المساعدات وصلت؟</summary><p class="answer">بننشر صور وفيديوهات من كل توزيع على قناة يوتيوب وصفحة فيسبوك، متل الفيديوهات اللي فوق.</p></details>
+      <details><summary>{L.t("مين بيستلم التبرعات؟", "Who receives the donations?")}</summary><p class="answer">{L.t("الحملة على GoFundMe باسم محمد البسيوني نفسه، والتبرعات بتروح له ولعيلته مباشرة.", "The GoFundMe campaign is in Mohammad Albasyouny's own name, and donations go directly to him and his family.")}</p></details>
+      <details><summary>{L.t("على شو بتنصرف التبرعات؟", "What are donations used for?")}</summary><p class="answer">{L.t("على دراسة محمد للموسيقى برا، واستوديو جديد بدل اللي تدمّر، ومصدر دخل للعيلة.", "Mohammad's music studies abroad, a new studio to replace the one that was destroyed, and an income for the family.")}</p></details>
+      <details><summary>{L.t("كيف بعرف إنه المساعدات وصلت؟", "How do I know the help arrives?")}</summary><p class="answer">{L.t("بننشر صور وفيديوهات من كل توزيع على قناة يوتيوب وصفحة فيسبوك، متل الفيديوهات اللي فوق.", "We post photos and videos of every distribution on the YouTube channel and the Facebook page, like the videos above.")}</p></details>
     </div>
   </div>
 </section>
 '''
 
-# ---------------- Contact / press ----------------
-contact = f'''
+
+def contact(L):
+    types = L.t(["مقابلة صحفية", "تعاون فني", "فعالية أو حفلة", "دعم وتبرع", "إشي ثاني"],
+                ["Interview", "Artistic collaboration", "Event or concert", "Support and donations", "Something else"])
+    return f'''
 <section class="page-hero is-dark ph-wave">
   {big_wave()}
   <div class="wrap ph-copy">
-    <span class="crumb page-lead"><a href="index.html">الرئيسية</a> / تواصل</span>
-    <h1 class="page-title"><span class="line"><span>تواصل</span></span></h1>
-    <p class="page-lead">للمقابلات الصحفية، والتعاون الفني، والفعاليات. الرسائل بتوصل لعائلة محمد مباشرة.</p>
+    {crumb(L, L.t("تواصل", "Contact"))}
+    <h1 class="page-title"><span class="line"><span>{L.t("تواصل", "Contact")}</span></span></h1>
+    <p class="page-lead">{L.t("للمقابلات الصحفية، والتعاون الفني، والفعاليات. الرسائل بتوصل لعائلة محمد مباشرة.", "For interviews, artistic collaborations and events. Messages go straight to Mohammad's family.")}</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap contact">
     <form class="form" action="mailto:{EMAIL}" method="post" enctype="text/plain">
-      <div class="field reveal" style="--d:0ms"><label for="f-name">الاسم</label><input id="f-name" name="الاسم" autocomplete="name" required></div>
-      <div class="field reveal" style="--d:90ms"><label for="f-email">الإيميل</label><input id="f-email" name="الإيميل" type="email" autocomplete="email" dir="ltr" required><span class="hint">بنرد عليك على هاد الإيميل.</span></div>
-      <div class="field reveal" style="--d:180ms"><label for="f-type">نوع الطلب</label>
-        <select id="f-type" name="نوع الطلب"><option>مقابلة صحفية</option><option>تعاون فني</option><option>فعالية أو حفلة</option><option>دعم وتبرع</option><option>إشي ثاني</option></select></div>
-      <div class="field reveal" style="--d:270ms"><label for="f-msg">الرسالة</label><textarea id="f-msg" name="الرسالة" required></textarea></div>
-      <div class="reveal" style="--d:360ms"><button class="btn btn-primary" type="submit">ابعت الرسالة</button></div>
+      <div class="field reveal" style="--d:0ms"><label for="f-name">{L.t("الاسم", "Name")}</label><input id="f-name" name="{L.t('الاسم', 'Name')}" autocomplete="name" required></div>
+      <div class="field reveal" style="--d:90ms"><label for="f-email">{L.t("الإيميل", "Email")}</label><input id="f-email" name="{L.t('الإيميل', 'Email')}" type="email" autocomplete="email" dir="ltr" required><span class="hint">{L.t("بنرد عليك على هاد الإيميل.", "We'll reply to this email.")}</span></div>
+      <div class="field reveal" style="--d:180ms"><label for="f-type">{L.t("نوع الطلب", "Request type")}</label>
+        <select id="f-type" name="{L.t('نوع الطلب', 'Request type')}">{"".join(f"<option>{o}</option>" for o in types)}</select></div>
+      <div class="field reveal" style="--d:270ms"><label for="f-msg">{L.t("الرسالة", "Message")}</label><textarea id="f-msg" name="{L.t('الرسالة', 'Message')}" required></textarea></div>
+      <div class="reveal" style="--d:360ms"><button class="btn btn-primary" type="submit">{L.t("ابعت الرسالة", "Send message")}</button></div>
     </form>
     <div class="press">
-      <div class="press-card reveal" style="--d:150ms">
-        <h3>نبذة جاهزة للإعلام</h3>
-        <p id="bio-ar">محمد وائل البسيوني مغني فلسطيني من غزة. بدأ على يوتيوب ببرنامج السفر «ياقمري» الذي صوّره في الجزائر، ومع الحرب صار صوته يوثّق حياة النزوح ويوجّه رسائل شكر لشعوب العالم التي وقفت مع غزة. لقناته Albasyouny TV أكثر من ١٠٠ ألف مشترك، ومن أشهر أعماله «علم اليمن يرفرف في سماء غزة» و«Ireland's Call» و«صمود».</p>
-        <button class="btn btn-ghost copy-btn" type="button" data-copy="bio-ar">انسخ النبذة بالعربي</button>
+      <div class="press-card contact-card reveal" style="--d:120ms">
+        <h3>{L.t("تواصل مباشر", "Reach us directly")}</h3>
+        <a class="contact-line" href="tel:{PHONE_TEL}">{ICON_PHONE}<span><small>{L.t("اتصال", "Call")}</small><b dir="ltr">{PHONE_DISPLAY}</b></span></a>
+        <a class="contact-line" href="{WHATSAPP}" target="_blank" rel="noopener">{ICON_WA}<span><small>{L.t("واتساب", "WhatsApp")}</small><b dir="ltr">{PHONE_DISPLAY}</b></span></a>
+        <a class="contact-line" href="mailto:{EMAIL}">{ICON_MAIL}<span><small>{L.t("إيميل", "Email")}</small><b dir="ltr">{EMAIL}</b></span></a>
+      </div>
+      <div class="press-card reveal" style="--d:200ms">
+        <h3>{L.t("نبذة جاهزة للإعلام", "Press bio")}</h3>
+        <p id="bio-ar" lang="ar" dir="rtl">محمد وائل البسيوني مغني فلسطيني من غزة. بدأ على يوتيوب ببرنامج السفر «ياقمري» الذي صوّره في الجزائر، ومع الحرب صار صوته يوثّق حياة النزوح ويوجّه رسائل شكر لشعوب العالم التي وقفت مع غزة. لقناته Albasyouny TV أكثر من ١٠٠ ألف مشترك، ومن أشهر أعماله «علم اليمن يرفرف في سماء غزة» و«Ireland's Call» و«صمود».</p>
+        <button class="btn btn-ghost copy-btn" type="button" data-copy="bio-ar">{L.t("انسخ النبذة بالعربي", "Copy Arabic bio")}</button>
         <p id="bio-en" class="bio-en" lang="en">Mohammad Wael Albasyouny is a Palestinian singer from Gaza. He started on YouTube with “Ya Qamari,” a travel show filmed in Algeria. Since the war began, his songs and videos have documented life in displacement and thanked the peoples who stood with Gaza. His channel, Albasyouny TV, has over 100,000 subscribers; his best-known works include “The Flag of Yemen Over Gaza,” “Ireland's Call” and “Sumud.”</p>
-        <button class="btn btn-ghost copy-btn" type="button" data-copy="bio-en">Copy English bio</button>
+        <button class="btn btn-ghost copy-btn" type="button" data-copy="bio-en">{L.t("انسخ النبذة بالإنجليزي", "Copy English bio")}</button>
       </div>
       <div class="socials reveal" style="--d:300ms">
-        <a class="btn btn-ghost" href="{YT}" target="_blank" rel="noopener">{ICON_YT}يوتيوب</a>
-        <a class="btn btn-ghost" href="{FB}" target="_blank" rel="noopener">{ICON_FB}فيسبوك</a>
+        <a class="btn btn-ghost" href="{YT}" target="_blank" rel="noopener">{ICON_YT}{L.t("يوتيوب", "YouTube")}</a>
+        <a class="btn btn-ghost" href="{FB}" target="_blank" rel="noopener">{ICON_FB}{L.t("فيسبوك", "Facebook")}</a>
       </div>
     </div>
   </div>
 </section>
 '''
 
-PAGES = [
-    ("index.html", "محمد البسيوني | مغني فلسطيني من غزة", "الموقع الرسمي لمحمد وائل البسيوني، مغني فلسطيني من غزة. أغاني ورسائل ويوميات، وطرق لدعم مبادراته.", home),
-    ("about.html", "قصتي | محمد البسيوني", "قصة محمد وائل البسيوني، من برنامج «ياقمري» بالجزائر لأغاني الصمود من غزة.", about),
-    ("works.html", "أعمالي | محمد البسيوني", "أغاني محمد البسيوني ورسائله للشعوب ويومياته من غزة.", works_page),
-    ("support.html", "ادعم محمد | محمد البسيوني", "طرق دعم محمد البسيوني ومبادراته الخيرية في غزة.", support),
-    ("contact.html", "تواصل | محمد البسيوني", "للمقابلات الصحفية والتعاون الفني والفعاليات مع محمد البسيوني.", contact),
-]
-DARK_PAGES = {"works.html"}
-for fn, title, desc, body in PAGES:
-    (OUT / fn).write_text(page(fn, title, desc, body, fn, "page-dark" if fn in DARK_PAGES else ""), encoding="utf-8")
-    print("wrote", fn)
+
+def not_found():
+    """One 404 page for both languages; root-absolute paths because it can be served at any URL."""
+    return f'''<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصفحة مش موجودة | محمد البسيوني</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v={V}">
+</head>
+<body class="page-dark">
+<main id="main" class="page-hero is-dark ph-wave" style="min-height:100svh">
+  {big_wave()}
+  <div class="wrap ph-copy">
+    <h1 class="page-title" style="font-size:clamp(4rem,14vw,9rem)">404</h1>
+    <p class="page-lead">الصفحة اللي بتدوّر عليها مش موجودة، أو انتقلت لمكان ثاني.</p>
+    <p class="page-lead" lang="en" dir="ltr">This page doesn't exist or has moved.</p>
+    <div class="hero-actions" style="justify-content:center;margin-top:1.5rem">
+      <a class="btn btn-primary" href="/">ارجع للرئيسية</a>
+      <a class="btn btn-ghost" href="/en/" lang="en">Go to the English home</a>
+    </div>
+  </div>
+</main>
+<script src="/assets/js/main.js?v={V}"></script>
+</body>
+</html>
+'''
+
+
+def build():
+    for code in ("ar", "en"):
+        L = Lang(code)
+        L.out.mkdir(exist_ok=True)
+        pages = [
+            ("index.html", L.t("محمد البسيوني | مغني فلسطيني من غزة", "Mohammad Albasyouny | Palestinian singer from Gaza"),
+             L.t("الموقع الرسمي لمحمد وائل البسيوني، مغني فلسطيني من غزة. أغاني ورسائل ويوميات، وطرق لدعمه.", "The official site of Mohammad Wael Albasyouny, a Palestinian singer from Gaza. Songs, messages, diaries, and ways to support him."),
+             home(L), "", True),
+            ("about.html", L.t("قصتي | محمد البسيوني", "My story | Mohammad Albasyouny"),
+             L.t("قصة محمد وائل البسيوني، من برنامج «ياقمري» بالجزائر لأغاني الصمود من غزة.", "Mohammad Wael Albasyouny's story, from the Ya Qamari travel show in Algeria to songs of steadfastness from Gaza."),
+             about(L), "", False),
+            ("works.html", L.t("أعمالي | محمد البسيوني", "My work | Mohammad Albasyouny"),
+             L.t("أغاني محمد البسيوني ورسائله للشعوب ويومياته من غزة.", "Mohammad Albasyouny's songs, messages to nations and diaries from Gaza."),
+             works_page(L), "page-dark", False),
+            ("support.html", L.t("ادعم محمد | محمد البسيوني", "Support Mohammad | Mohammad Albasyouny"),
+             L.t("كيف تدعم محمد البسيوني: دراسة الموسيقى، استوديو جديد، وحياة جديدة لعيلته.", "How to support Mohammad Albasyouny: music studies, a new studio, and a new life for his family."),
+             support(L), "", False),
+            ("contact.html", L.t("تواصل | محمد البسيوني", "Contact | Mohammad Albasyouny"),
+             L.t("للمقابلات الصحفية والتعاون الفني والفعاليات مع محمد البسيوني.", "Interviews, artistic collaborations and events with Mohammad Albasyouny."),
+             contact(L), "", False),
+        ]
+        for fn, title, desc, body, cls, pre in pages:
+            (L.out / fn).write_text(page(L, fn, title, desc, body, cls, pre), encoding="utf-8")
+            print("wrote", (L.out / fn).relative_to(ROOT))
+
+    (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
+    urls = "".join(
+        f"<url><loc>{Lang(c).url(fn)}</loc>"
+        f'<xhtml:link rel="alternate" hreflang="ar" href="{Lang("ar").url(fn)}"/>'
+        f'<xhtml:link rel="alternate" hreflang="en" href="{Lang("en").url(fn)}"/></url>\n'
+        for c in ("ar", "en") for fn in PAGE_FILES)
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+    print("wrote 404.html, sitemap.xml, robots.txt")
+
+
+if __name__ == "__main__":
+    build()

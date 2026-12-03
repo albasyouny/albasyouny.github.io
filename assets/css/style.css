@@ -555,3 +555,37 @@ body.page-dark .site-footer { margin-top: 0; }
 .works-more { margin-top: 3.5rem; }
 @media (max-width: 600px) { .tabs { gap: 0 1.25rem; overflow-x: auto; flex-wrap: nowrap; } .tabs .filter { flex: none; } }
 .work .video .play, .video .play { color: #1A1611; }
+
+/* ---------- Language switch ---------- */
+.lang {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 40px; padding: 0 .8rem;
+  border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink); text-decoration: none; font-size: .875rem; font-weight: 600;
+}
+.lang:hover { border-color: var(--caramel); color: var(--caramel); }
+.lang[lang="ar"] { font-family: var(--font-body); }
+
+/* ---------- Direct contact card ---------- */
+.contact-card { gap: .5rem; }
+.contact-line { display: flex; align-items: center; gap: .9rem; padding: .8rem .9rem; border-radius: 12px; text-decoration: none; color: var(--ink); transition: background-color .25s; }
+.contact-line:hover { background: rgba(201, 162, 122, .14); }
+.contact-line svg { flex: none; color: var(--caramel-ink); }
+.contact-line small { display: block; font-size: .8rem; color: var(--muted); line-height: 1.4; }
+.contact-line b { font-weight: 600; font-size: 1.02rem; }
+[dir="rtl"] .contact-line b { text-align: right; }
+
+/* ---------- English (left-to-right) adjustments ---------- */
+[dir="ltr"] .hero-copy { margin-inline-start: 0; margin-inline-end: auto; }
+[dir="ltr"] .now-playing { inset-inline-start: auto; inset-inline-end: var(--gutter); }
+[dir="ltr"] .marquee-track { animation-name: marquee-ltr; }
+@keyframes marquee-ltr { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+[dir="ltr"] .js .vinyl, .js [dir="ltr"] .vinyl { transform: translateX(calc(var(--sz) * .62)); }
+html.js[dir="ltr"]:not(.is-loaded) .vinyl { transform: translateX(calc(var(--sz) * .62)); }
+html.is-loaded[dir="ltr"] .vinyl { transform: none; }
+[dir="ltr"] .sleeve { box-shadow: -20px 0 40px -10px rgba(0, 0, 0, .6); }
+[dir="ltr"] .nav-links a::after { transform-origin: left; }
+@keyframes name-sweep-ltr { 0% { background-position: 100% 0; } 50% { background-position: 0% 0; } 100% { background-position: 0% 0; } }
+[dir="ltr"] .hero-name .line > span, [dir="ltr"] .page-title .line > span { background-position: 0% 0; }
+html.is-loaded[dir="ltr"] .is-live .hero-name .line > span, html.is-loaded[dir="ltr"] .is-live .page-title .line > span { animation-name: name-sweep-ltr; }
+[dir="ltr"] .hero-name { letter-spacing: -.01em; }
+[dir="ltr"] body, [dir="ltr"] .hero-text, [dir="ltr"] .page-lead { line-height: 1.7; }
+[dir="ltr"] .vinyl-label b { font-size: calc(var(--sz) * .042); }

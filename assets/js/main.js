@@ -79,7 +79,8 @@
 
   /* Count-up stats */
   const counters = document.querySelectorAll('[data-count]');
-  const fmt = n => n.toLocaleString('ar-EG');
+  const isEn = doc.lang === 'en';
+  const fmt = n => n.toLocaleString(isEn ? 'en-US' : 'ar-EG');
   const runCount = el => {
     const target = Number(el.dataset.count);
     const prefix = el.dataset.prefix || '';
@@ -182,7 +183,7 @@
         }
       }
     });
-    if (status) status.textContent = `${shown} عمل`;
+    if (status) status.textContent = isEn ? `${shown} works` : `${shown} عمل`;
   }));
 
   /* Copy bio (press kit) */
@@ -193,7 +194,7 @@
       const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
       document.execCommand('copy'); t.remove();
     }
-    if (toast) { toast.textContent = 'تم نسخ النبذة'; toast.classList.add('is-on'); setTimeout(() => toast.classList.remove('is-on'), 1800); }
+    if (toast) { toast.textContent = isEn ? 'Bio copied' : 'تم نسخ النبذة'; toast.classList.add('is-on'); setTimeout(() => toast.classList.remove('is-on'), 1800); }
   }));
 
   /* Footer year */
