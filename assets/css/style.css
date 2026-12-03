@@ -58,6 +58,11 @@
   --name-glint: #FFF6E6;
 }
 .is-dark { background-color: #1A1611; color: var(--ink-2); }
+/* Dark parts are soft rounded shapes on the paper, so light and dark meet calmly */
+.hero, .page-hero { border-radius: 0 0 var(--panel-r) var(--panel-r); }
+.section.is-dark { margin-inline: clamp(.75rem, 2vw, 1.5rem); border-radius: var(--panel-r); }
+:root { --panel-r: 40px; }
+@media (max-width: 860px) { :root { --panel-r: 26px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -255,16 +260,27 @@ button { font: inherit; }
 .work h3 { font-family: var(--font-body); font-size: 1.0625rem; font-weight: 600; line-height: 1.6; color: var(--ink); }
 .work .tag { font-size: .85rem; color: var(--muted); }
 
-/* Selected works: a slow, continuous strip */
+/* Selected works: two rows drifting in opposite directions, like a wall of posters */
+.marquee-rows { display: flex; flex-direction: column; gap: 2.25rem; }
 .marquee {
-  position: relative; overflow: hidden; padding-block: .5rem 1rem;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-          mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  position: relative; overflow: hidden; padding-block: .25rem .5rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
 }
-.marquee-track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
-.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
-.marquee .work { width: clamp(260px, 26vw, 340px); flex: none; margin-inline-end: 1.75rem; }
+.marquee-track { display: flex; width: max-content; animation: marquee 80s linear infinite; }
+.marquee.reverse .marquee-track { animation-name: marquee-rev; animation-duration: 95s; }
+.marquee-rows:hover .marquee-track, .marquee-rows:focus-within .marquee-track { animation-play-state: paused; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(50%); } }
+@keyframes marquee-rev { from { transform: translateX(50%); } to { transform: translateX(0); } }
+.marquee .work { width: clamp(270px, 24vw, 360px); flex: none; margin-inline-end: 1.75rem; gap: .9rem; }
+.marquee .work .video { border-radius: 16px; box-shadow: 0 22px 40px -26px rgba(43, 34, 25, .55); }
+.marquee .work .video::after { content: ""; position: absolute; inset: 0; background: rgba(26, 22, 17, 0); transition: background-color .4s var(--ease); }
+.marquee .work:hover .video::after { background: rgba(26, 22, 17, .18); }
+.marquee .video .play { inset: 50% auto auto 50%; transform: translate(-50%, -50%) scale(.8); opacity: 0; width: 58px; height: 58px; transition: opacity .35s var(--ease), transform .45s var(--ease-out); }
+.marquee .work:hover .video .play, .marquee .video:focus-visible .play { opacity: 1; transform: translate(-50%, -50%) scale(1); background: var(--caramel); }
+.marquee .work > div { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: .15rem; padding-inline: .25rem; }
+.marquee .work h3 { font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.marquee .work .tag { color: var(--caramel-ink); font-size: .8rem; font-weight: 600; }
 
 /* Support band (home) */
 .support-band {
@@ -335,11 +351,9 @@ button { font: inherit; }
 .socials { display: flex; flex-wrap: wrap; gap: .75rem; }
 
 /* ---------- Footer: the name stitched between two tatreez bands ---------- */
-.site-footer { padding-bottom: 0; margin-top: 2rem; text-align: center; overflow: hidden; }
+.site-footer { padding: 4rem 0 0; margin-top: 4rem; text-align: center; overflow: hidden; border-radius: var(--panel-r) var(--panel-r) 0 0; }
 .footer-ornament { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem); }
 .footer-band { flex: 1; min-width: 40px; height: 56px; background: url(../img/tatreez-band.svg) repeat-x center / auto 56px; }
-.footer-band:first-child { transform-origin: left center; }
-.footer-band:last-child { transform-origin: right center; }
 .footer-name { display: flex; flex-direction: column; text-decoration: none; }
 .footer-name b { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.25; color: var(--ink); white-space: nowrap; }
 .footer-name span { font-family: var(--font-display); font-size: 1.25rem; color: var(--caramel-ink); }
@@ -352,9 +366,6 @@ button { font: inherit; }
 .social-links a { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--ink); transition: color .25s, border-color .25s, background-color .25s; }
 .social-links a:hover { color: #1A1611; background: var(--caramel); border-color: var(--caramel); }
 .copyright { border-top: 1px solid var(--line); padding: 1.25rem var(--gutter) 1.6rem; color: var(--muted); font-size: .85rem; }
-/* the bands stitch outward from the name when the footer comes into view */
-.js .footer-ornament .footer-band { transform: scaleX(0); transition: transform 1.4s var(--ease-out); }
-.js .footer-ornament.is-visible .footer-band { transform: scaleX(1); }
 @media (max-width: 600px) { .footer-band { height: 36px; background-size: auto 36px; } }
 
 /* ---------- Video modal ---------- */
@@ -438,29 +449,8 @@ button { font: inherit; }
   .js .reveal, .js .hero-role, .js .hero-tagline, .js .hero-text, .js .hero-actions, .js .hero-stats, .js .now-playing { opacity: 1; transform: none; }
   .js .hero-name .line > span, .js .wave i, .js .hero-media img { transform: none; opacity: 1; }
   .js .reveal-img { clip-path: none; }
-  .js .footer-ornament .footer-band { transform: none; }
   .hero-name .line > span, .page-title .line > span, .wave i, .marquee-track { animation: none !important; }
   .js .page-title .line > span, .js .page-lead { transform: none; opacity: 1; }
   .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
 }
 
-/* ---------- Soft blends between dark and light sections ---------- */
-.blend-top { --blend: 160px; position: relative; padding-top: calc(var(--blend) + 1.5rem) !important; }
-.blend-top:not(.is-dark) {
-  background: linear-gradient(180deg, #1A1611 0, #2A231B calc(var(--blend) * .18), #6B5D4C calc(var(--blend) * .45), #C9BBA6 calc(var(--blend) * .72), #F6F1E9 var(--blend));
-}
-.blend-top.is-dark {
-  background: linear-gradient(180deg, #F6F1E9 0, #C9BBA6 calc(var(--blend) * .28), #6B5D4C calc(var(--blend) * .55), #2A231B calc(var(--blend) * .82), #1A1611 var(--blend));
-}
-@media (max-width: 860px) { .blend-top { --blend: 120px; } }
-
-/* ---------- Selected works: equal, calmer cards ---------- */
-.marquee .work {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 10px 10px 18px;
-  gap: .85rem; box-shadow: 0 18px 40px -28px rgba(43, 34, 25, .45);
-}
-.marquee .work .video { border-radius: 14px; box-shadow: none; }
-.marquee .work > div { padding-inline: .5rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
-.marquee .work h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 1rem; }
-.marquee .work .tag { flex: none; font-size: .78rem; color: var(--caramel-ink); background: rgba(201, 162, 122, .16); padding: .2rem .7rem; border-radius: 999px; line-height: 1.6; }
-.marquee .video .play { width: 46px; height: 46px; }

@@ -36,7 +36,8 @@ WORKS = [
     ("wcA-QgQj-iU", "ياقمري — الحلقة 22: ولاية عنابة", "qamari"),
     ("zuO30sVUBHI", "ياقمري — الحلقة 21: زاوية الهامل بالمسيلة", "qamari"),
 ]
-SELECTED = [WORKS[i] for i in (1, 3, 4, 2, 7, 5, 0, 8)]
+ROW_A = [WORKS[i] for i in (1, 3, 4, 2, 7)]
+ROW_B = [WORKS[i] for i in (5, 0, 8, 6, 9)]
 CATS = {"homeland": "أغاني الوطن", "nations": "رسائل للشعوب", "world": "بلغات العالم", "diary": "يوميات غزة", "qamari": "برنامج ياقمري"}
 
 
@@ -93,7 +94,7 @@ def page(filename, title, description, body, active):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"محمد وائل البسيوني","alternateName":"Mohammad Albasyouny","jobTitle":"مغني","homeLocation":{{"@type":"Place","name":"غزة، فلسطين"}},"sameAs":["{YT}","{FB}"]}}</script>
 </head>
 <body>
@@ -113,7 +114,7 @@ def page(filename, title, description, body, active):
 <main id="main">
 {body}
 </main>
-<footer class="site-footer is-dark blend-top">
+<footer class="site-footer is-dark">
   <div class="footer-ornament">
     <span class="footer-band" aria-hidden="true"></span>
     <a class="footer-name" href="index.html"><b>محمد البسيوني</b><span>صوتٌ من غزة</span></a>
@@ -143,7 +144,7 @@ def page(filename, title, description, body, active):
   </div>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/main.js?v=7"></script>
+<script src="assets/js/main.js?v=8"></script>
 </body>
 </html>
 '''
@@ -182,7 +183,7 @@ home = f'''
   </button>
 </section>
 
-<section class="section blend-top">
+<section class="section">
   <div class="wrap intro">
     <blockquote class="quote reveal">«١٧ عاماً من الحروب والحصار منذ ولادتي… لن تُثنينا عن إيماننا وطموحنا.»</blockquote>
     <div class="intro-copy reveal">
@@ -193,7 +194,7 @@ home = f'''
   </div>
 </section>
 
-<section class="section is-dark blend-top">
+<section class="section is-dark">
   <div class="wrap featured">
     <div class="reveal-img">{video_button("CVwDsbOeKno", "صمود — Sumud, for peace and freedom")}</div>
     <div class="featured-copy reveal">
@@ -204,16 +205,24 @@ home = f'''
   </div>
 </section>
 
-<section class="section blend-top">
+<section class="section">
   <div class="wrap">
     <div class="section-head reveal">
       <h2>أعمال مختارة</h2>
       <a class="link-more" href="works.html">كل الأعمال</a>
     </div>
-    <div class="marquee reveal" aria-label="أعمال مختارة">
-      <div class="marquee-track">
-        {"".join(work_item(*w) for w in SELECTED)}
-        {"".join(work_item(*w, hidden=True) for w in SELECTED)}
+    <div class="marquee-rows reveal">
+      <div class="marquee">
+        <div class="marquee-track">
+          {"".join(work_item(*w) for w in ROW_A)}
+          {"".join(work_item(*w, hidden=True) for w in ROW_A)}
+        </div>
+      </div>
+      <div class="marquee reverse">
+        <div class="marquee-track">
+          {"".join(work_item(*w) for w in ROW_B)}
+          {"".join(work_item(*w, hidden=True) for w in ROW_B)}
+        </div>
       </div>
     </div>
   </div>
@@ -244,7 +253,7 @@ about = f'''
     <p class="page-lead">من برنامج سفر بالجزائر، لصوت بيحكي عن غزة للعالم.</p>
   </div>
 </section>
-<section class="section blend-top">
+<section class="section">
   <div class="wrap story">
     <div class="story-photo reveal-img"><img src="assets/img/mohammad-albasyouny.jpg" alt="محمد البسيوني" width="858" height="980" loading="lazy"></div>
     <div class="story-copy">
@@ -277,7 +286,7 @@ works_page = f'''
     <p class="page-lead">أغاني ورسائل ويوميات من غزة. اضغط على أي عمل ليشتغل هون.</p>
   </div>
 </section>
-<section class="section blend-top">
+<section class="section">
   <div class="wrap">
     <div class="filters reveal" role="group" aria-label="تصفية الأعمال">{filters}</div>
     <p class="sr-only filter-status" role="status" aria-live="polite"></p>
@@ -302,7 +311,7 @@ support = f'''
     <p class="page-lead">الحرب دمّرت بيت محمد والاستوديو اللي كان يسجّل فيه. تبرّعك بيساعده يبني حياة جديدة هو وعيلته، ويكمّل طريقه بالموسيقى.</p>
   </div>
 </section>
-<section class="section blend-top">
+<section class="section">
   <div class="wrap">
     <div class="section-head reveal"><h2>وين بيروح دعمك</h2></div>
     <div class="ways">
@@ -361,7 +370,7 @@ contact = f'''
     <p class="page-lead">للمقابلات الصحفية، والتعاون الفني، والفعاليات. الرسائل بتوصل لعائلة محمد مباشرة.</p>
   </div>
 </section>
-<section class="section blend-top">
+<section class="section">
   <div class="wrap contact">
     <form class="form" action="mailto:{EMAIL}" method="post" enctype="text/plain">
       <div class="field reveal" style="--d:0ms"><label for="f-name">الاسم</label><input id="f-name" name="الاسم" autocomplete="name" required></div>
