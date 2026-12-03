@@ -93,7 +93,7 @@ def page(filename, title, description, body, active):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=6">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"محمد وائل البسيوني","alternateName":"Mohammad Albasyouny","jobTitle":"مغني","homeLocation":{{"@type":"Place","name":"غزة، فلسطين"}},"sameAs":["{YT}","{FB}"]}}</script>
 </head>
 <body>
@@ -114,19 +114,24 @@ def page(filename, title, description, body, active):
 {body}
 </main>
 <footer class="site-footer is-dark blend-top">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <a class="brand" href="index.html">محمد البسيوني</a>
-        <p>مغني فلسطيني من غزة. بغنّي للأرض والناس والأمل.</p>
-      </div>
+  <div class="footer-ornament">
+    <span class="footer-band" aria-hidden="true"></span>
+    <a class="footer-name" href="index.html"><b>محمد البسيوني</b><span>صوتٌ من غزة</span></a>
+    <span class="footer-band" aria-hidden="true"></span>
+  </div>
+  <div class="wrap footer-body">
+    <nav aria-label="روابط التذييل"><ul class="footer-links">
+      <li><a href="index.html">الرئيسية</a></li><li><a href="about.html">قصتي</a></li><li><a href="works.html">أعمالي</a></li><li><a href="contact.html">تواصل</a></li>
+    </ul></nav>
+    <div class="footer-actions">
       <ul class="social-links">
         <li><a href="{YT}" target="_blank" rel="noopener" aria-label="قناة يوتيوب">{ICON_YT}</a></li>
         <li><a href="{FB}" target="_blank" rel="noopener" aria-label="صفحة فيسبوك">{ICON_FB}</a></li>
       </ul>
+      <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">تبرّع عبر GoFundMe</a>
     </div>
-    <p class="copyright">© <span data-year>2026</span> محمد وائل البسيوني</p>
   </div>
+  <p class="copyright">© <span data-year>2026</span> محمد وائل البسيوني</p>
 </footer>
 <div class="mobile-support"><span>ادعم محمد</span><a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">تبرّع الآن</a></div>
 <div class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="مشغّل الفيديو">
@@ -138,7 +143,7 @@ def page(filename, title, description, body, active):
   </div>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/main.js?v=6"></script>
+<script src="assets/js/main.js?v=7"></script>
 </body>
 </html>
 '''
@@ -223,7 +228,6 @@ home = f'''
       </div>
       <div class="support-band-actions">
         <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">تبرّع الآن</a>
-        <a class="btn btn-ghost" href="support.html">وين بيروح تبرّعك</a>
         <small>التبرع آمن عبر GoFundMe</small>
       </div>
     </div>

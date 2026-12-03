@@ -334,15 +334,28 @@ button { font: inherit; }
 .copy-btn { align-self: flex-start; min-height: 44px; }
 .socials { display: flex; flex-wrap: wrap; gap: .75rem; }
 
-/* ---------- Footer ---------- */
-.site-footer { padding-block: 3.5rem 2.5rem; margin-top: 2rem; }
-.footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; align-items: flex-start; }
-.footer-grid p { color: var(--muted); font-size: .95rem; max-width: 26em; margin-top: .75rem; }
+/* ---------- Footer: the name stitched between two tatreez bands ---------- */
+.site-footer { padding-bottom: 0; margin-top: 2rem; text-align: center; overflow: hidden; }
+.footer-ornament { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem); }
+.footer-band { flex: 1; min-width: 40px; height: 56px; background: url(../img/tatreez-band.svg) repeat-x center / auto 56px; }
+.footer-band:first-child { transform-origin: left center; }
+.footer-band:last-child { transform-origin: right center; }
+.footer-name { display: flex; flex-direction: column; text-decoration: none; }
+.footer-name b { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.25; color: var(--ink); white-space: nowrap; }
+.footer-name span { font-family: var(--font-display); font-size: 1.25rem; color: var(--caramel-ink); }
+.footer-body { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding-block: 2.75rem 3rem; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2.25rem; list-style: none; margin: 0; padding: 0; }
+.footer-links a { color: var(--ink-2); text-decoration: none; transition: color .25s; }
+.footer-links a:hover { color: var(--caramel); }
+.footer-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem 1.25rem; }
 .social-links { display: flex; gap: .6rem; list-style: none; margin: 0; padding: 0; }
-.social-links a { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(43, 34, 25, .2); color: var(--ink); transition: color .25s, border-color .25s, background-color .25s; }
-.social-links a { border-color: var(--line-strong); }
+.social-links a { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--ink); transition: color .25s, border-color .25s, background-color .25s; }
 .social-links a:hover { color: #1A1611; background: var(--caramel); border-color: var(--caramel); }
-.copyright { margin-top: 2.5rem; color: var(--muted); font-size: .85rem; }
+.copyright { border-top: 1px solid var(--line); padding: 1.25rem var(--gutter) 1.6rem; color: var(--muted); font-size: .85rem; }
+/* the bands stitch outward from the name when the footer comes into view */
+.js .footer-ornament .footer-band { transform: scaleX(0); transition: transform 1.4s var(--ease-out); }
+.js .footer-ornament.is-visible .footer-band { transform: scaleX(1); }
+@media (max-width: 600px) { .footer-band { height: 36px; background-size: auto 36px; } }
 
 /* ---------- Video modal ---------- */
 .modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: var(--gutter); visibility: hidden; }
@@ -425,6 +438,7 @@ button { font: inherit; }
   .js .reveal, .js .hero-role, .js .hero-tagline, .js .hero-text, .js .hero-actions, .js .hero-stats, .js .now-playing { opacity: 1; transform: none; }
   .js .hero-name .line > span, .js .wave i, .js .hero-media img { transform: none; opacity: 1; }
   .js .reveal-img { clip-path: none; }
+  .js .footer-ornament .footer-band { transform: none; }
   .hero-name .line > span, .page-title .line > span, .wave i, .marquee-track { animation: none !important; }
   .js .page-title .line > span, .js .page-lead { transform: none; opacity: 1; }
   .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }

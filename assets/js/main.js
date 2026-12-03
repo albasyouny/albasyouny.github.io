@@ -49,7 +49,7 @@
   }
 
   /* Scroll reveal */
-  const revealables = document.querySelectorAll('.reveal, .reveal-img');
+  const revealables = document.querySelectorAll('.reveal, .reveal-img, .footer-ornament');
   if ('IntersectionObserver' in window && !reduceMotion) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
