@@ -75,6 +75,19 @@ def wave(n=24, cls="wave"):
     return f'<div class="{cls}" aria-hidden="true">{"".join(bars)}</div>'
 
 
+def big_wave(n=100):
+    """A wave of sound bars across the whole banner; the bars near the title are brighter."""
+    import math
+    mid = (n - 1) / 2
+    bars = []
+    for i in range(n):
+        h = 40 + int(190 * abs(math.sin(i * 0.37) * math.cos(i * 0.11)))
+        dist = abs(i - mid)
+        a = .9 if dist < 13 else (.5 if dist < 20 else .2)
+        bars.append(f'<i style="--h:{h}px;--a:{a};--d:{int(dist * 45)}"></i>')
+    return f'<div class="ph-bars" aria-hidden="true">{"".join(bars)}</div>'
+
+
 def page(filename, title, description, body, active):
     links = "\n".join(
         f'<li><a href="{href}"{" aria-current=\"page\"" if href == active else ""}>{label}</a></li>' for href, label in NAV)
@@ -93,7 +106,7 @@ def page(filename, title, description, body, active):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"محمد وائل البسيوني","alternateName":"Mohammad Albasyouny","jobTitle":"مغني","homeLocation":{{"@type":"Place","name":"غزة، فلسطين"}},"sameAs":["{YT}","{FB}"]}}</script>
 </head>
 <body>
@@ -143,7 +156,7 @@ def page(filename, title, description, body, active):
   </div>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/main.js?v=9"></script>
+<script src="assets/js/main.js?v=10"></script>
 </body>
 </html>
 '''
@@ -270,11 +283,15 @@ about = f'''
 filters = '<button class="filter" type="button" data-filter="all" aria-pressed="true">الكل</button>' + "".join(
     f'<button class="filter" type="button" data-filter="{k}" aria-pressed="false">{v}</button>' for k, v in CATS.items())
 works_page = f'''
-<section class="page-hero is-dark">
-  <div class="wrap">
+<section class="page-hero is-dark ph-vinyl">
+  <div class="ph-object" aria-hidden="true">
+    <div class="vinyl"><div class="vinyl-label"><b>البسيوني</b><span>صوتٌ من غزة</span></div></div>
+    <div class="sleeve"><img src="assets/img/hero-mobile.webp" alt="" width="858" height="980"><span>الألبوم الكامل</span></div>
+  </div>
+  <div class="wrap ph-copy">
+    <span class="crumb page-lead"><a href="index.html">الرئيسية</a> / أعمالي</span>
     <h1 class="page-title"><span class="line"><span>أعمالي</span></span></h1>
-    {wave(18)}
-    <p class="page-lead">أغاني ورسائل ويوميات من غزة. اضغط على أي عمل ليشتغل هون.</p>
+    <p class="page-lead">أغاني ورسائل ويوميات من غزة، كلها هون. اضغط على أي عمل ليشتغل.</p>
   </div>
 </section>
 <section class="section">
@@ -354,10 +371,11 @@ support = f'''
 
 # ---------------- Contact / press ----------------
 contact = f'''
-<section class="page-hero is-dark">
-  <div class="wrap">
+<section class="page-hero is-dark ph-wave">
+  {big_wave()}
+  <div class="wrap ph-copy">
+    <span class="crumb page-lead"><a href="index.html">الرئيسية</a> / تواصل</span>
     <h1 class="page-title"><span class="line"><span>تواصل</span></span></h1>
-    {wave(18)}
     <p class="page-lead">للمقابلات الصحفية، والتعاون الفني، والفعاليات. الرسائل بتوصل لعائلة محمد مباشرة.</p>
   </div>
 </section>
