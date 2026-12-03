@@ -28,12 +28,20 @@
   /* Header: solid background after scrolling */
   const header = document.querySelector('.site-header');
   const mobileSupport = document.querySelector('.mobile-support');
-  const onScroll = () => {
+  let ticking = false;
+  const paint = () => {
+    ticking = false;
     const y = window.scrollY;
-    header && header.classList.toggle('is-scrolled', y > 24);
+    if (header) {
+      const t = Math.min(1, Math.max(0, y / 140));
+      const p = t * t * (3 - 2 * t); // smoothstep, so the bar eases in and out of its new shape
+      header.style.setProperty('--p', p.toFixed(3));
+      header.classList.toggle('is-scrolled', p > .42);
+    }
     mobileSupport && mobileSupport.classList.toggle('is-on', y > window.innerHeight * 0.6);
   };
-  onScroll();
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
+  paint();
   window.addEventListener('scroll', onScroll, { passive: true });
 
   /* Mobile menu */

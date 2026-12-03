@@ -101,18 +101,24 @@ button { font: inherit; }
 .btn svg { flex-shrink: 0; }
 
 /* ---------- Header ---------- */
-.site-header { position: fixed; inset-inline: 0; top: 0; z-index: 50; padding-top: 0; transition: padding .45s var(--ease-out); }
-.site-header .nav { transition: height .45s var(--ease-out), background-color .45s var(--ease), box-shadow .45s var(--ease), padding .45s var(--ease-out), border-radius .45s var(--ease-out), width .45s var(--ease-out); border-radius: 0; }
+/* Navbar follows the scroll continuously: --p goes 0 → 1 over the first ~140px (set in main.js) */
+.site-header { --p: 0; position: fixed; inset-inline: 0; top: 0; z-index: 50; padding-top: calc(var(--p) * 10px); }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 84px; }
-.site-header.is-scrolled { padding-top: 10px; }
-.site-header.is-scrolled .nav {
-  height: 60px; width: min(100% - 2 * clamp(.75rem, 2vw, 1.5rem), 1120px); padding-inline: 1.25rem .6rem; border-radius: 999px;
-  background: rgba(246, 241, 233, .68); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 12px 30px -12px rgba(43, 34, 25, .28);
+.site-header .nav {
+  height: calc(84px - var(--p) * 22px);
+  padding-inline: calc(var(--p) * 1.25rem) calc(var(--p) * .6rem);
+  border-radius: calc(var(--p) * 40px);
+  background: rgba(246, 241, 233, calc(var(--p) * .72));
+  -webkit-backdrop-filter: blur(calc(var(--p) * 16px)) saturate(calc(1 + var(--p) * .2));
+          backdrop-filter: blur(calc(var(--p) * 16px)) saturate(calc(1 + var(--p) * .2));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, calc(var(--p) * .55)) inset, 0 14px 32px -14px rgba(43, 34, 25, calc(var(--p) * .3));
+  will-change: height, padding, border-radius;
 }
-.site-header.is-scrolled .brand { font-size: 1.3rem; }
+.site-header .brand { font-size: calc(1.6rem - var(--p) * .3rem); }
+.site-header .brand, .site-header .nav-links a, .site-header .lang, .site-header .menu-toggle { transition: color .4s var(--ease), background-color .4s var(--ease), border-color .4s var(--ease); }
+.brand { font-size: 1.3rem; }
 .site-header.is-scrolled .nav-actions .btn { min-height: 42px; }
-.brand { transition: font-size .45s var(--ease-out); font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; text-decoration: none; color: var(--ink); line-height: 1; }
+.brand { font-family: var(--font-display); font-weight: 700; text-decoration: none; color: var(--ink); line-height: 1; }
 .nav-links { display: flex; gap: 2.2rem; list-style: none; margin: 0; padding: 0; }
 .nav-links a { text-decoration: none; font-size: .975rem; color: var(--ink-2); position: relative; padding-block: .4rem; transition: color .25s var(--ease); }
 .nav-links a::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: var(--caramel-ink); transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease); }
