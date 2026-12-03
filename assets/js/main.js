@@ -28,19 +28,27 @@
   /* Header: solid background after scrolling */
   const header = document.querySelector('.site-header');
   const mobileSupport = document.querySelector('.mobile-support');
-  let ticking = false;
+  // The navbar eases toward its scrolled shape: each frame it moves part of the way to the target,
+  // so a big mouse-wheel jump still turns into a soft, continuous change.
+  let navP = 0, navTarget = 0, navRaf = 0;
+  const RANGE = 220;
+  const stepNav = () => {
+    navP += (navTarget - navP) * (reduceMotion ? 1 : 0.14);
+    if (Math.abs(navTarget - navP) < 0.002) navP = navTarget;
+    const e = navP * navP * (3 - 2 * navP);
+    header.style.setProperty('--p', e.toFixed(4));
+    header.classList.toggle('is-scrolled', e > .42);
+    navRaf = navP === navTarget ? 0 : requestAnimationFrame(stepNav);
+  };
   const paint = () => {
-    ticking = false;
     const y = window.scrollY;
     if (header) {
-      const t = Math.min(1, Math.max(0, y / 140));
-      const p = t * t * (3 - 2 * t); // smoothstep, so the bar eases in and out of its new shape
-      header.style.setProperty('--p', p.toFixed(3));
-      header.classList.toggle('is-scrolled', p > .42);
+      navTarget = Math.min(1, Math.max(0, y / RANGE));
+      if (!navRaf) navRaf = requestAnimationFrame(stepNav);
     }
     mobileSupport && mobileSupport.classList.toggle('is-on', y > window.innerHeight * 0.6);
   };
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
+  const onScroll = paint;
   paint();
   window.addEventListener('scroll', onScroll, { passive: true });
 

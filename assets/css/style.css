@@ -518,3 +518,40 @@ button { font: inherit; }
   .vinyl::before, .ph-bars i { animation: none !important; }
   .js .vinyl, .js .ph-bars i { transform: none; }
 }
+
+/* ---------- Works page: a dark gallery, each card lit by its category's colour ---------- */
+body.page-dark { background: #1A1611; }
+body.page-dark main {
+  --ink: #F6F0E4; --ink-2: #E3DACA; --muted: #B9AE9B; --line: rgba(241, 234, 219, .14); --line-strong: rgba(241, 234, 219, .4);
+  --caramel-ink: #C9A27A; --btn-bg: #C9A27A; --btn-bg-hover: #D8B48D; --btn-fg: #1A1611;
+  color: var(--ink-2);
+}
+body.page-dark .page-hero { border-radius: 0; }
+body.page-dark .site-footer { margin-top: 0; }
+.work[data-cat="homeland"] { --c: #C8553D; }
+.work[data-cat="nations"]  { --c: #8E9B5A; }
+.work[data-cat="world"]    { --c: #4F9AA5; }
+.work[data-cat="diary"]    { --c: #C99050; }
+.work[data-cat="qamari"]   { --c: #9483BE; }
+.page-dark .works { gap: 3rem 2rem; }
+.page-dark .work { position: relative; }
+.page-dark .work::before {
+  content: ""; position: absolute; z-index: 0; inset: 6% 10% 38%; border-radius: 30px;
+  background: var(--c, #C9A27A); filter: blur(44px); opacity: .38; transition: opacity .5s var(--ease), transform .6s var(--ease-out);
+}
+.page-dark .work:hover::before { opacity: .62; transform: scale(1.06); }
+.page-dark .work > * { position: relative; z-index: 1; }
+.page-dark .work .video { box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .9); background: linear-gradient(140deg, var(--c, #3A3027) 0%, #241E17 100%); }
+.page-dark .work .video .fallback-title { color: #F6F0E4; }
+.page-dark .work .tag { color: var(--c); filter: brightness(1.25); }
+
+/* filters as tabs with a brick underline that slides between them */
+.tabs { gap: 0 2rem; border-bottom: 1px solid var(--line); margin-bottom: 3rem; position: relative; }
+.tabs .filter { border: 0; border-radius: 0; background: transparent; padding: .6rem 0 1rem; min-height: 44px; color: var(--muted); position: relative; }
+.tabs .filter::after { content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: var(--brick); transform: scaleX(0); transition: transform .4s var(--ease-out); }
+.tabs .filter:hover { color: var(--ink); border: 0; }
+.tabs .filter[aria-pressed="true"] { background: transparent; color: var(--ink); }
+.tabs .filter[aria-pressed="true"]::after { transform: scaleX(1); }
+.works-more { margin-top: 3.5rem; }
+@media (max-width: 600px) { .tabs { gap: 0 1.25rem; overflow-x: auto; flex-wrap: nowrap; } .tabs .filter { flex: none; } }
+.work .video .play, .video .play { color: #1A1611; }

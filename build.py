@@ -88,7 +88,7 @@ def big_wave(n=100):
     return f'<div class="ph-bars" aria-hidden="true">{"".join(bars)}</div>'
 
 
-def page(filename, title, description, body, active):
+def page(filename, title, description, body, active, body_class=""):
     links = "\n".join(
         f'<li><a href="{href}"{" aria-current=\"page\"" if href == active else ""}>{label}</a></li>' for href, label in NAV)
     return f'''<!doctype html>
@@ -106,10 +106,10 @@ def page(filename, title, description, body, active):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=11">
+<link rel="stylesheet" href="assets/css/style.css?v=12">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"محمد وائل البسيوني","alternateName":"Mohammad Albasyouny","jobTitle":"مغني","homeLocation":{{"@type":"Place","name":"غزة، فلسطين"}},"sameAs":["{YT}","{FB}"]}}</script>
 </head>
-<body>
+<body{f' class="{body_class}"' if body_class else ""}>
 <a class="skip" href="#main">انتقل للمحتوى</a>
 <header class="site-header">
   <div class="wrap nav">
@@ -156,7 +156,7 @@ def page(filename, title, description, body, active):
   </div>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/main.js?v=11"></script>
+<script src="assets/js/main.js?v=12"></script>
 </body>
 </html>
 '''
@@ -296,12 +296,12 @@ works_page = f'''
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="filters reveal" role="group" aria-label="تصفية الأعمال">{filters}</div>
+    <div class="filters tabs reveal" role="group" aria-label="تصفية الأعمال">{filters}</div>
     <p class="sr-only filter-status" role="status" aria-live="polite"></p>
     <div class="works">
       {"".join(work_item(*w, delay=(i % 3) * 110) for i, w in enumerate(WORKS))}
     </div>
-    <div style="margin-top:3.5rem"><a class="btn btn-ghost" href="{YT}/videos" target="_blank" rel="noopener">كل الـ90 عمل على يوتيوب</a></div>
+    <div class="works-more"><a class="btn btn-ghost" href="{YT}/videos" target="_blank" rel="noopener">كل الـ90 عمل على يوتيوب</a></div>
   </div>
 </section>
 '''
@@ -413,6 +413,7 @@ PAGES = [
     ("support.html", "ادعم محمد | محمد البسيوني", "طرق دعم محمد البسيوني ومبادراته الخيرية في غزة.", support),
     ("contact.html", "تواصل | محمد البسيوني", "للمقابلات الصحفية والتعاون الفني والفعاليات مع محمد البسيوني.", contact),
 ]
+DARK_PAGES = {"works.html"}
 for fn, title, desc, body in PAGES:
-    (OUT / fn).write_text(page(fn, title, desc, body, fn), encoding="utf-8")
+    (OUT / fn).write_text(page(fn, title, desc, body, fn, "page-dark" if fn in DARK_PAGES else ""), encoding="utf-8")
     print("wrote", fn)
