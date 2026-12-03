@@ -52,12 +52,15 @@ def video_button(vid, title, extra_class=""):
       </button>'''
 
 
-def work_item(vid, title, cat, hidden=False):
+def work_item(vid, title, cat, hidden=False, delay=None):
     attrs = ' aria-hidden="true"' if hidden else ''
+    if delay is not None:
+        attrs += f' style="--d:{delay}ms"'
+    cls = "work reveal" if delay is not None else "work"
     btn = video_button(vid, title)
     if hidden:
         btn = btn.replace('<button ', '<button tabindex="-1" ', 1)
-    return f'''<article class="work" data-cat="{cat}"{attrs}>
+    return f'''<article class="{cls}" data-cat="{cat}"{attrs}>
       {btn}
       <div><h3>{esc(title)}</h3><span class="tag">{CATS[cat]}</span></div>
     </article>'''
@@ -90,7 +93,7 @@ def page(filename, title, description, body, active):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"محمد وائل البسيوني","alternateName":"Mohammad Albasyouny","jobTitle":"مغني","homeLocation":{{"@type":"Place","name":"غزة، فلسطين"}},"sameAs":["{YT}","{FB}"]}}</script>
 </head>
 <body>
@@ -110,7 +113,7 @@ def page(filename, title, description, body, active):
 <main id="main">
 {body}
 </main>
-<footer class="site-footer">
+<footer class="site-footer is-dark">
   <div class="wrap">
     <div class="footer-grid">
       <div>
@@ -135,7 +138,7 @@ def page(filename, title, description, body, active):
   </div>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/main.js?v=4"></script>
+<script src="assets/js/main.js?v=5"></script>
 </body>
 </html>
 '''
@@ -143,7 +146,7 @@ def page(filename, title, description, body, active):
 
 # ---------------- Home ----------------
 home = f'''
-<section class="hero" aria-labelledby="hero-name">
+<section class="hero is-dark" aria-labelledby="hero-name">
   <div class="hero-media">
     <picture>
       <source media="(max-width: 860px)" srcset="assets/img/hero-mobile.webp">
@@ -185,7 +188,7 @@ home = f'''
   </div>
 </section>
 
-<section class="section">
+<section class="section is-dark">
   <div class="wrap featured">
     <div class="reveal-img">{video_button("CVwDsbOeKno", "صمود — Sumud, for peace and freedom")}</div>
     <div class="featured-copy reveal">
@@ -230,10 +233,11 @@ home = f'''
 
 # ---------------- About ----------------
 about = f'''
-<section class="page-hero">
+<section class="page-hero is-dark">
   <div class="wrap">
-    <h1 class="reveal">قصتي</h1>
-    <p class="reveal">من برنامج سفر بالجزائر، لصوت بيحكي عن غزة للعالم.</p>
+    <h1 class="page-title"><span class="line"><span>قصتي</span></span></h1>
+    {wave(18)}
+    <p class="page-lead">من برنامج سفر بالجزائر، لصوت بيحكي عن غزة للعالم.</p>
   </div>
 </section>
 <section class="section">
@@ -262,18 +266,19 @@ about = f'''
 filters = '<button class="filter" type="button" data-filter="all" aria-pressed="true">الكل</button>' + "".join(
     f'<button class="filter" type="button" data-filter="{k}" aria-pressed="false">{v}</button>' for k, v in CATS.items())
 works_page = f'''
-<section class="page-hero">
+<section class="page-hero is-dark">
   <div class="wrap">
-    <h1 class="reveal">أعمالي</h1>
-    <p class="reveal">أغاني ورسائل ويوميات من غزة. اضغط على أي عمل ليشتغل هون.</p>
+    <h1 class="page-title"><span class="line"><span>أعمالي</span></span></h1>
+    {wave(18)}
+    <p class="page-lead">أغاني ورسائل ويوميات من غزة. اضغط على أي عمل ليشتغل هون.</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="filters" role="group" aria-label="تصفية الأعمال">{filters}</div>
+    <div class="filters reveal" role="group" aria-label="تصفية الأعمال">{filters}</div>
     <p class="sr-only filter-status" role="status" aria-live="polite"></p>
     <div class="works">
-      {"".join(work_item(*w) for w in WORKS)}
+      {"".join(work_item(*w, delay=(i % 3) * 110) for i, w in enumerate(WORKS))}
     </div>
     <div style="margin-top:3.5rem"><a class="btn btn-ghost" href="{YT}/videos" target="_blank" rel="noopener">كل الـ90 عمل على يوتيوب</a></div>
   </div>
@@ -286,10 +291,11 @@ ICON_DROP = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" 
 ICON_CAP = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
 ICON_HOME = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg>'
 support = f'''
-<section class="page-hero">
+<section class="page-hero is-dark">
   <div class="wrap">
-    <h1 class="reveal">ادعم محمد</h1>
-    <p class="reveal">الحرب دمّرت بيت محمد والاستوديو اللي كان يسجّل فيه. تبرّعك بيساعده يبني حياة جديدة هو وعيلته، ويكمّل طريقه بالموسيقى.</p>
+    <h1 class="page-title"><span class="line"><span>ادعم محمد</span></span></h1>
+    {wave(18)}
+    <p class="page-lead">الحرب دمّرت بيت محمد والاستوديو اللي كان يسجّل فيه. تبرّعك بيساعده يبني حياة جديدة هو وعيلته، ويكمّل طريقه بالموسيقى.</p>
   </div>
 </section>
 <section class="section">
@@ -344,31 +350,32 @@ support = f'''
 
 # ---------------- Contact / press ----------------
 contact = f'''
-<section class="page-hero">
+<section class="page-hero is-dark">
   <div class="wrap">
-    <h1 class="reveal">تواصل</h1>
-    <p class="reveal">للمقابلات الصحفية، والتعاون الفني، والفعاليات. الرسائل بتوصل لعائلة محمد مباشرة.</p>
+    <h1 class="page-title"><span class="line"><span>تواصل</span></span></h1>
+    {wave(18)}
+    <p class="page-lead">للمقابلات الصحفية، والتعاون الفني، والفعاليات. الرسائل بتوصل لعائلة محمد مباشرة.</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap contact">
-    <form class="form reveal" action="mailto:{EMAIL}" method="post" enctype="text/plain">
-      <div class="field"><label for="f-name">الاسم</label><input id="f-name" name="الاسم" autocomplete="name" required></div>
-      <div class="field"><label for="f-email">الإيميل</label><input id="f-email" name="الإيميل" type="email" autocomplete="email" dir="ltr" required><span class="hint">بنرد عليك على هاد الإيميل.</span></div>
-      <div class="field"><label for="f-type">نوع الطلب</label>
+    <form class="form" action="mailto:{EMAIL}" method="post" enctype="text/plain">
+      <div class="field reveal" style="--d:0ms"><label for="f-name">الاسم</label><input id="f-name" name="الاسم" autocomplete="name" required></div>
+      <div class="field reveal" style="--d:90ms"><label for="f-email">الإيميل</label><input id="f-email" name="الإيميل" type="email" autocomplete="email" dir="ltr" required><span class="hint">بنرد عليك على هاد الإيميل.</span></div>
+      <div class="field reveal" style="--d:180ms"><label for="f-type">نوع الطلب</label>
         <select id="f-type" name="نوع الطلب"><option>مقابلة صحفية</option><option>تعاون فني</option><option>فعالية أو حفلة</option><option>دعم وتبرع</option><option>إشي ثاني</option></select></div>
-      <div class="field"><label for="f-msg">الرسالة</label><textarea id="f-msg" name="الرسالة" required></textarea></div>
-      <div><button class="btn btn-primary" type="submit">ابعت الرسالة</button></div>
+      <div class="field reveal" style="--d:270ms"><label for="f-msg">الرسالة</label><textarea id="f-msg" name="الرسالة" required></textarea></div>
+      <div class="reveal" style="--d:360ms"><button class="btn btn-primary" type="submit">ابعت الرسالة</button></div>
     </form>
     <div class="press">
-      <div class="press-card reveal">
+      <div class="press-card reveal" style="--d:150ms">
         <h3>نبذة جاهزة للإعلام</h3>
         <p id="bio-ar">محمد وائل البسيوني مغني فلسطيني من غزة. بدأ على يوتيوب ببرنامج السفر «ياقمري» الذي صوّره في الجزائر، ومع الحرب صار صوته يوثّق حياة النزوح ويوجّه رسائل شكر لشعوب العالم التي وقفت مع غزة. لقناته Albasyouny TV أكثر من ١٠٠ ألف مشترك، ومن أشهر أعماله «علم اليمن يرفرف في سماء غزة» و«Ireland's Call» و«صمود».</p>
         <button class="btn btn-ghost copy-btn" type="button" data-copy="bio-ar">انسخ النبذة بالعربي</button>
         <p id="bio-en" class="bio-en" lang="en">Mohammad Wael Albasyouny is a Palestinian singer from Gaza. He started on YouTube with “Ya Qamari,” a travel show filmed in Algeria. Since the war began, his songs and videos have documented life in displacement and thanked the peoples who stood with Gaza. His channel, Albasyouny TV, has over 100,000 subscribers; his best-known works include “The Flag of Yemen Over Gaza,” “Ireland's Call” and “Sumud.”</p>
         <button class="btn btn-ghost copy-btn" type="button" data-copy="bio-en">Copy English bio</button>
       </div>
-      <div class="socials reveal">
+      <div class="socials reveal" style="--d:300ms">
         <a class="btn btn-ghost" href="{YT}" target="_blank" rel="noopener">{ICON_YT}يوتيوب</a>
         <a class="btn btn-ghost" href="{FB}" target="_blank" rel="noopener">{ICON_FB}فيسبوك</a>
       </div>

@@ -14,8 +14,8 @@
   }
 
   /* Hero idle loop runs only while the hero is on screen and the tab is visible */
-  const hero = document.querySelector('.hero');
-  if (hero && !reduceMotion) {
+  document.querySelectorAll('.hero, .page-hero').forEach(hero => {
+    if (reduceMotion) return;
     let onScreen = true;
     const sync = () => hero.classList.toggle('is-live', onScreen && !document.hidden);
     if ('IntersectionObserver' in window) {
@@ -23,7 +23,7 @@
     }
     document.addEventListener('visibilitychange', sync);
     sync();
-  }
+  });
 
   /* Header: solid background after scrolling */
   const header = document.querySelector('.site-header');
