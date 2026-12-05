@@ -16,7 +16,7 @@ PHONE_TEL = "+972599853985"
 WHATSAPP = "https://wa.me/972599853985"
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "24"  # bump to make browsers fetch the new CSS/JS
+V = "23"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -185,10 +185,7 @@ def page(L, fn, title, description, body, body_class="", preload_hero=False):
 <a class="skip" href="#main">{L.t("انتقل إلى المحتوى", "Skip to content")}</a>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="index.html" aria-label="{L.t("البسيوني، الصفحة الرئيسية", "Albasyouny, home")}">
-      <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1A1611"/><rect x="8.96" y="11.52" width="7.04" height="40.96" rx="3.52" fill="#C9A27A"/><rect x="18.72" y="27.08" width="7.04" height="25.40" rx="3.52" fill="#C9A27A"/><rect x="28.48" y="38.55" width="7.04" height="13.93" rx="3.52" fill="#A8432D"/><rect x="38.24" y="27.08" width="7.04" height="25.40" rx="3.52" fill="#C9A27A"/><rect x="48.00" y="11.52" width="7.04" height="40.96" rx="3.52" fill="#C9A27A"/></svg>
-      <span class="brand-text" lang="ar" dir="rtl"><b>البسيوني</b><svg class="brand-stitch" viewBox="0 0 98 6" aria-hidden="true"><path d="M3 1.5l3 3m0-3l-3 3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M11 1.5l3 3m0-3l-3 3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M19 1.5l3 3m0-3l-3 3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M27 1.5l3 3m0-3l-3 3" stroke="#A8432D" stroke-width="1.1" stroke-linecap="round"/><path d="M35 1.5l3 3m0-3l-3 3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M43 1.5l3 3m0-3l-3 3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M51 1.5l3 3m0-3l-3 3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M59 1.5l3 3m0-3l-3 3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M67 1.5l3 3m0-3l-3 3" stroke="#A8432D" stroke-width="1.1" stroke-linecap="round"/><path d="M75 1.5l3 3m0-3l-3 3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M83 1.5l3 3m0-3l-3 3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M91 1.5l3 3m0-3l-3 3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg><small dir="ltr">MALBASYOUNY</small></span>
-    </a>
+    <a class="brand" href="index.html">{L.t("البسيوني", "Albasyouny")}</a>
     <nav aria-label="{L.t('القائمة الرئيسية', 'Main menu')}"><ul class="nav-links" id="menu">
 {links}
     </ul></nav>
