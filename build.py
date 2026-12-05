@@ -16,7 +16,7 @@ PHONE_TEL = "+972599853985"
 WHATSAPP = "https://wa.me/972599853985"
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "19"  # bump to make browsers fetch the new CSS/JS
+V = "20"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -270,10 +270,13 @@ def home(L):
 <section class="section">
   <div class="wrap intro">
     <blockquote class="quote reveal">{L.t("«١٧ عاماً من الحروب والحصار منذ ولادتي… لن تُثنينا عن إيماننا وطموحنا.»", "“17 years of wars and siege since I was born… they won't turn us away from our faith and our dreams.”")}</blockquote>
-    <div class="intro-copy reveal">
+    <div class="intro-copy intro-long reveal">
       <h2>{L.t("من أنا", "Who I am")}</h2>
-      <p>{L.t("أنا محمد البسيوني، من غزة. بدأتُ على يوتيوب ببرنامج سفر اسمه «ياقمري» صوّرته في الجزائر. ومع بداية الحرب صرتُ أوثّق حياتنا في النزوح، وأُنشد لكل شعبٍ وقف معنا، وأعمل مع عائلتي في مبادرات خيرية لمساعدة الناس من حولنا.",
-               "I'm Mohammad Albasyouny, from Gaza. I started on YouTube with a travel show called Ya Qamari, filmed in Algeria. When the war began, I started documenting our life in displacement, singing for every nation that stood with us, and working with my family on initiatives for the people around us.")}</p>
+      <p>{L.t("أنا المنشد محمد وائل البسيوني. بدأت موهبتي ومسيرتي الفنية في الخامسة من عمري بكليب «على الحدود» عام 2014، الذي انتشر انتشارًا واسعًا محليًا وفي الوطن العربي والإسلامي.", "I'm the nasheed artist Mohammad Wael Albasyouny. My talent and my artistic journey began when I was five, with the clip “On the Border” in 2014, which spread widely in Palestine and across the Arab and Muslim world.")}</p>
+      <p>{L.t("ومنذ تلك الفترة حتى بداية الحرب على غزة عام 2023، أنتجتُ أكثر من 75 كليبًا وطنيًا فلسطينيًا وعربيًا وإسلاميًا؛ أنشدتُ فيها لفلسطين عشرات الكليبات، وكذلك للجزائر والأردن ومصر والعراق والسعودية والكويت وقطر وعُمان واليمن وتونس والمغرب وموريتانيا والصومال وباكستان وأفغانستان وإندونيسيا وجنوب أفريقيا وإيرلندا وغيرها.", "From then until the war on Gaza began in 2023, I produced more than 75 national clips, Palestinian, Arab and Islamic. I sang dozens of clips for Palestine, and for Algeria, Jordan, Egypt, Iraq, Saudi Arabia, Kuwait, Qatar, Oman, Yemen, Tunisia, Morocco, Mauritania, Somalia, Pakistan, Afghanistan, Indonesia, South Africa, Ireland and more.")}</p>
+      <p>{L.t("تُوِّجت مسيرتي بعدد من الجوائز المحلية، وبالمشاركة في احتفالات وفعاليات وطنية في غزة وخارجها، في قطر والجزائر ومصر. وتلقّيتُ دعوات كثيرة للمشاركة في احتفالات في الإمارات والأردن ولبنان والهند وغيرها، لكن الحصار المفروض على غزة وإغلاق المعبر حالا دون مغادرتي لها.", "My journey has been crowned with local awards and with performances at national celebrations and events in Gaza and abroad, in Qatar, Algeria and Egypt. I received many invitations to perform in the UAE, Jordan, Lebanon, India and elsewhere, but the siege on Gaza and the closed crossing kept me from leaving.")}</p>
+      <p>{L.t("ومع بداية الحرب على غزة عام 2023 أنجزتُ آخر كليباتي: «نزحنا على الحدود» و«غزاوي» و«كل ذكرياتي» و«جباليا اصمدي»، وكليبات كثيرة تضامنًا مع الشعوب العربية. ومع بلوغي السابعة عشرة بدأت مرحلة فنية جديدة من حياتي، بعد أن ودّعتُ الطفولة وأصبحتُ شابًا.", "When the war on Gaza began in 2023, I completed my latest clips: “We Were Displaced to the Border,” “Ghazzawi,” “All My Memories” and “Jabalia, Hold On,” along with many clips in solidarity with Arab nations. Now, at seventeen, a new artistic chapter of my life has begun, as I leave childhood behind and become a young man.")}</p>
+      <p>{L.t("يمكنكم متابعة قناتي على يوتيوب «البسيوني تي في» لمشاهدة أعمالي السابقة، والقادمة قريبًا بإذن الله.", "Follow my YouTube channel, Albasyouny TV, to watch my earlier work, and new work coming soon, God willing.")}</p>
       <a class="link-more" href="about.html">{L.t("اقرأ قصتي كاملة", "Read my full story")}</a>
     </div>
   </div>
@@ -325,21 +328,24 @@ def home(L):
 def about(L):
     P = L.prefix
     items = [
-        (L.t("قبل الحرب", "Before the war"), L.t("برنامج «ياقمري»", "Ya Qamari"),
-         L.t("برنامج سفر قدّمته على القناة، زرتُ فيه ولايات جزائرية مثل عنابة والمسيلة، وتعرّفت إلى أهلها وتراثها. تجاوز ٢٤ حلقة.",
-             "A travel show on my channel. I visited Algerian provinces like Annaba and M'Sila and got to know their people and heritage. It ran for more than 24 episodes.")),
-        (L.t("أكتوبر ٢٠٢٣", "October 2023"), L.t("الحرب والنزوح", "War and displacement"),
-         L.t("تغيّر كل شيء. انقطعتُ عن النشر فترة، ثم عدتُ أوثّق حياتنا في الخيمة: من غرق الخيمة في الشتاء، إلى الزراعة التي تعلّمناها بسبب المجاعة.",
-             "Everything changed. I stopped posting for a while, then came back to document life in the tent, from the tent flooding in winter to the farming we learned because of the famine.")),
-        (L.t("٢٠٢٤", "2024"), L.t("رسائل للشعوب", "Messages to nations"),
-         L.t("أنشدتُ لليمن والجزائر وعُمان وباكستان وأفغانستان، شكرًا لكل شعبٍ وقف معنا. وتجاوز كليب «علم اليمن يرفرف في سماء غزة» نصف مليون مشاهدة.",
-             "I sang for Yemen, Algeria, Oman, Pakistan and Afghanistan, to thank every nation that stood with us. “The Flag of Yemen Over Gaza” passed half a million views.")),
+        (L.t("٢٠١٤", "2014"), L.t("البداية: «على الحدود»", "The start: “On the Border”"),
+         L.t("بدأتُ مسيرتي الفنية في الخامسة من عمري بكليب «على الحدود»، الذي انتشر انتشارًا واسعًا محليًا وفي الوطن العربي والإسلامي.",
+             "I began my artistic journey at five with the clip “On the Border,” which spread widely in Palestine and across the Arab and Muslim world.")),
+        (L.t("٢٠١٤ – ٢٠٢٣", "2014 – 2023"), L.t("أكثر من ٧٥ كليبًا", "More than 75 clips"),
+         L.t("أنتجتُ أكثر من ٧٥ كليبًا وطنيًا فلسطينيًا وعربيًا وإسلاميًا؛ أنشدتُ لفلسطين عشرات الكليبات، وللجزائر والأردن ومصر والعراق والسعودية والكويت وقطر وعُمان واليمن وتونس والمغرب وموريتانيا والصومال وباكستان وأفغانستان وإندونيسيا وجنوب أفريقيا وإيرلندا وغيرها.",
+             "I produced more than 75 national clips, Palestinian, Arab and Islamic: dozens for Palestine, and others for Algeria, Jordan, Egypt, Iraq, Saudi Arabia, Kuwait, Qatar, Oman, Yemen, Tunisia, Morocco, Mauritania, Somalia, Pakistan, Afghanistan, Indonesia, South Africa, Ireland and more.")),
+        (L.t("جوائز ومشاركات", "Awards and stages"), L.t("من غزة إلى قطر والجزائر ومصر", "From Gaza to Qatar, Algeria and Egypt"),
+         L.t("تُوِّجت مسيرتي بعدد من الجوائز المحلية، وشاركتُ في احتفالات وفعاليات وطنية في غزة وخارجها، في قطر والجزائر ومصر. وتلقّيتُ دعوات من الإمارات والأردن ولبنان والهند وغيرها، لكن الحصار وإغلاق المعبر حالا دون سفري.",
+             "My journey was crowned with local awards and performances at national celebrations in Gaza and abroad, in Qatar, Algeria and Egypt. Invitations came from the UAE, Jordan, Lebanon, India and elsewhere, but the siege and the closed crossing kept me from travelling.")),
+        (L.t("أكتوبر ٢٠٢٣", "October 2023"), L.t("الحرب على غزة", "The war on Gaza"),
+         L.t("مع بداية الحرب أنجزتُ آخر كليباتي: «نزحنا على الحدود» و«غزاوي» و«كل ذكرياتي» و«جباليا اصمدي»، وكليبات كثيرة تضامنًا مع الشعوب العربية، ووثّقتُ حياتنا في الخيمة والنزوح.",
+             "When the war began I completed my latest clips, “We Were Displaced to the Border,” “Ghazzawi,” “All My Memories” and “Jabalia, Hold On,” with many clips in solidarity with Arab nations, and I documented our life in the tent and in displacement.")),
         (L.t("٢٠٢٥", "2025"), L.t("١٠٠ ألف مشترك", "100,000 subscribers"),
          L.t("تجاوزت القناة ١٠٠ ألف مشترك، وأنشدتُ بلغات شعوب أخرى وتراثها، مثل Ireland's Call وShosholoza، و«صمود» لأسطول الصمود العالمي.",
-             "The channel reached 100,000 subscribers, and I sang in other languages and traditions, like Ireland's Call, Shosholoza, and Sumud for the Global Sumud Flotilla.")),
-        (L.t("اليوم", "Today"), L.t("مستمر", "Still going"),
-         L.t("أواصل الإنشاد والتوثيق، وأعمل مع عائلتي في مبادرات سُقيا الماء وتوزيع الطعام على العائلات النازحة.",
-             "I keep singing and documenting, and with my family we run water and food initiatives for displaced families.")),
+             "The channel passed 100,000 subscribers, and I sang in other languages and traditions, like Ireland's Call, Shosholoza, and Sumud for the Global Sumud Flotilla.")),
+        (L.t("اليوم", "Today"), L.t("مرحلة فنية جديدة", "A new chapter"),
+         L.t("مع بلوغي السابعة عشرة بدأت مرحلة فنية جديدة من حياتي بعد أن ودّعتُ الطفولة. أواصل الإنشاد، وأعمل مع عائلتي في مبادرات سُقيا الماء وتوزيع الطعام على العائلات النازحة.",
+             "At seventeen, a new artistic chapter has begun as I leave childhood behind. I keep singing, and with my family I run water and food initiatives for displaced families.")),
     ]
     li = "\n".join(f'<li class="reveal"><time>{a}</time><h3>{b}</h3><p>{c}</p></li>' for a, b, c in items)
     return f'''
@@ -348,14 +354,14 @@ def about(L):
     {crumb(L, L.t("قصتي", "My story"))}
     <h1 class="page-title"><span class="line"><span>{L.t("قصتي", "My story")}</span></span></h1>
     {wave(18)}
-    <p class="page-lead">{L.t("من برنامج سفر في الجزائر، إلى صوتٍ يروي حكاية غزة للعالم.", "From a travel show in Algeria to a voice telling the world about Gaza.")}</p>
+    <p class="page-lead">{L.t("من كليب «على الحدود» في الخامسة من عمري، إلى صوتٍ يروي حكاية غزة للعالم.", "From the clip “On the Border” at age five to a voice telling the world about Gaza.")}</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap story">
     <div class="story-photo reveal-img"><img src="{P}assets/img/mohammad-albasyouny.jpg" alt="{L.t('محمد البسيوني', 'Mohammad Albasyouny')}" width="858" height="980" loading="lazy"></div>
     <div class="story-copy">
-      <p class="reveal">{L.t("أنا محمد وائل البسيوني، منشد فلسطيني من غزة. أحببتُ الإنشاد والكاميرا منذ صغري، وبدأتُ النشر على يوتيوب مع عائلتي.", "I'm Mohammad Wael Albasyouny, a Palestinian nasheed artist from Gaza. I've loved singing and the camera since I was little, and I started posting on YouTube with my family.")}</p>
+      <p class="reveal">{L.t("أنا محمد وائل البسيوني، منشد فلسطيني من غزة. بدأتُ الإنشاد في الخامسة من عمري، وأنشر أعمالي على قناتي «البسيوني تي في» على يوتيوب.", "I'm Mohammad Wael Albasyouny, a Palestinian nasheed artist from Gaza. I started singing at five, and I share my work on my YouTube channel, Albasyouny TV.")}</p>
       <p class="reveal">{L.t("كتبتُ ذات مرة: «١٧ عاماً من الحروب المتقطّعة والحصار منذ ولادتي… لن تُثنينا عن إيماننا، طموحنا». وهذا ما أحاول تحقيقه في كل كليب.", "I once wrote: “17 years of on-and-off wars and siege since I was born… they won't turn us away from our faith, our dreams.” That's what I try to do with every clip.")}</p>
       <div class="timeline"><span class="line-fill" aria-hidden="true"></span><ol>
         {li}
@@ -442,7 +448,26 @@ PLAYLISTS = [
      "about": ("برنامج سفر قدّمه محمد على قناته، وثّق فيه جولته الفنية في الجزائر بمناسبة الذكرى الستين للاستقلال عام 2022. تنقّل فيه بين الولايات، وأحيا حفلات، والتقى أهلها وتعرّف إلى تراثها.",
                "A travel show Mohammad hosted on his channel, documenting his artistic tour of Algeria for the 60th anniversary of independence in 2022. He travelled between provinces, gave concerts, and met the people and their heritage."),
      "eps": [
-        ("5GUJOtwjcV8", "16", ("حفلة مستغانم", "Concert in Mostaganem"), ("مستغانم", "Mostaganem"), ("حفلة أحياها محمد في مدينة مستغانم ضمن جولته.", "A concert Mohammad gave in Mostaganem during the tour.")),
+        ("", "1", ("إلى القاهرة", "On to Cairo"), ("القاهرة", "Cairo"), ("بداية الرحلة، والمحطة الأولى القاهرة.", "The start of the journey, with Cairo as the first stop.")),
+        ("", "2", ("إلى الجزائر", "On to Algeria"), ("الجزائر", "Algeria"), ("الوصول إلى الجزائر.", "Arriving in Algeria.")),
+        ("", "3", ("في الجزائر", "In Algeria"), ("الجزائر العاصمة", "Algiers"), ("جولة في الجزائر العاصمة.", "Around Algiers.")),
+        ("", "4", ("تكريم وزارة المجاهدين", "Honoured by the Ministry of Mujahideen"), ("قسنطينة، زيغود يوسف", "Constantine, Zighoud Youcef"), ("تكريم من وزارة المجاهدين في قسنطينة.", "An honour from the Ministry of Mujahideen in Constantine.")),
+        ("", "5", ("تكريم وزارة الثقافة والفنون", "Honoured by the Ministry of Culture and Arts"), ("الجزائر العاصمة", "Algiers"), ("تكريم من وزارة الثقافة والفنون الجزائرية.", "An honour from Algeria's Ministry of Culture and Arts.")),
+        ("", "6", ("استقبالات وتكريمات", "Receptions and honours"), ("الجزائر العاصمة", "Algiers"), ("استقبالات وتكريمات في سفارة فلسطين وجبهة التحرير الوطني.", "Receptions and honours at the Palestinian embassy and the National Liberation Front.")),
+        ("", "7", ("أول رحلة سياحية", "The first sightseeing trip"), ("الجزائر العاصمة", "Algiers"), ("أول جولة سياحية في الجزائر.", "The first sightseeing tour in Algeria.")),
+        ("", "8", ("تكريم الجزائر العاصمة", "Honoured in Algiers"), ("الجزائر العاصمة", "Algiers"), ("زيارة وتكريم في الجزائر العاصمة.", "A visit and an honour in Algiers.")),
+        ("", "9", ("حديقة الحامة", "The Hamma Garden"), ("الجزائر العاصمة", "Algiers"), ("جولة في حديقة التجارب بالحامة.", "A walk through the Hamma botanical garden.")),
+        ("", "10", ("تيبازة كما لم تروها من قبل (1)", "Tipaza as never seen before (1)"), ("تيبازة", "Tipaza"), ("الجزء الأول من الرحلة إلى تيبازة على الساحل.", "Part one of the trip to coastal Tipaza.")),
+        ("", "11", ("تيبازة كما لم تروها من قبل (2)", "Tipaza as never seen before (2)"), ("تيبازة", "Tipaza"), ("الجزء الثاني من الرحلة إلى تيبازة.", "Part two of the Tipaza trip.")),
+        ("", "12", ("رحلة شرشال", "A trip to Cherchell"), ("شرشال", "Cherchell"), ("زيارة إلى مدينة شرشال الساحلية.", "A visit to the coastal town of Cherchell.")),
+        ("", "13", ("الحلقة 13", "Episode 13"), ("الجزائر", "Algeria"), ("", "")),
+        ("", "14", ("حفل أوبرا الجزائر", "Concert at the Algiers Opera"), ("الجزائر العاصمة", "Algiers"), ("حفل في دار أوبرا الجزائر.", "A concert at the Algiers Opera House.")),
+        ("", "15", ("مستغانم", "Mostaganem"), ("مستغانم", "Mostaganem"), ("زيارة إلى مدينة مستغانم.", "A visit to Mostaganem.")),
+        ("5GUJOtwjcV8", "16", ("حفلة مستغانم", "Concert in Mostaganem"), ("مستغانم", "Mostaganem"), ("حفلة أحياها محمد في مدينة مستغانم.", "A concert Mohammad gave in Mostaganem.")),
+        ("", "17", ("غليزان", "Relizane"), ("غليزان", "Relizane"), ("زيارة إلى ولاية غليزان.", "A visit to Relizane province.")),
+        ("", "18", ("حفلة غليزان", "Concert in Relizane"), ("غليزان", "Relizane"), ("حفلة أحياها محمد في غليزان.", "A concert Mohammad gave in Relizane.")),
+        ("", "19", ("المسيلة (1)", "M'Sila (1)"), ("المسيلة", "M'Sila"), ("الجزء الأول من الرحلة إلى المسيلة.", "Part one of the trip to M'Sila.")),
+        ("", "20", ("المسيلة (2)", "M'Sila (2)"), ("المسيلة", "M'Sila"), ("رحلة مع أصدقائه في المسيلة.", "A trip with friends in M'Sila.")),
         ("zuO30sVUBHI", "21", ("زاوية الهامل", "Zawiya El Hamel"), ("المسيلة", "M'Sila"), ("زيارة إلى زاوية الهامل في ولاية المسيلة.", "A visit to Zawiya El Hamel in M'Sila province.")),
         ("wcA-QgQj-iU", "22", ("ولاية عنابة", "Annaba"), ("عنابة", "Annaba"), ("جولة في ولاية عنابة على الساحل الشرقي.", "A tour of Annaba province on the eastern coast.")),
         ("7mmJ8jzsDzQ", "24", ("زيارة واستقبال سرايدي", "A welcome in Seraïdi"), ("سرايدي، عنابة", "Seraïdi, Annaba"), ("زيارة إلى سرايدي واستقبال أهلها له.", "A visit to Seraïdi and the welcome its people gave him.")),
@@ -478,16 +503,24 @@ def playlists(L):
       </button>''')
         eps = ""
         for j, (vid, num, t, place, blurb) in enumerate(pl["eps"]):
+            idx = (int(num) - 1) if num else j
             label = num if num else str(j + 1)
             et = L.t(*t)
-            eps += f'''<li><button class="ep" type="button" data-video="{vid}" data-title="{esc(title + ' — ' + et)}" style="--i:{j}">
-            <span class="ep-thumb"><img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="ep-play">{PLAY}</span></span>
-            <span class="ep-text"><span class="ep-meta"><b class="ep-num">{(L.t("الحلقة ", "Ep. ") + label) if num else label}</b><span class="ep-place">{ICON_PIN}{L.t(*place)}</span></span><b class="ep-title">{et}</b><small>{L.t(*blurb)}</small></span>
+            if vid:
+                attrs = f'data-video="{vid}"'
+                thumb = f'<img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">'
+            else:
+                attrs = f'data-video="" data-list="{pl["list"]}" data-index="{idx}"'
+                thumb = f'<span class="ep-tile" aria-hidden="true"><b>{label}</b></span>'
+            small = f'<small>{L.t(*blurb)}</small>' if blurb[0] else ""
+            eps += f'''<li><button class="ep" type="button" {attrs} data-title="{esc(title + ' — ' + et)}" style="--i:{j}">
+            <span class="ep-thumb">{thumb}<span class="ep-play">{PLAY}</span></span>
+            <span class="ep-text"><span class="ep-meta"><b class="ep-num">{(L.t("الحلقة ", "Ep. ") + label) if num else label}</b><span class="ep-place">{ICON_PIN}{L.t(*place)}</span></span><b class="ep-title">{et}</b>{small}</span>
           </button></li>'''
         if not eps:
             eps_html = ""
         else:
-            eps_html = f'<h4 class="sheet-sub">{L.t("من حلقات القائمة", "From this list") if k == "qamari" else L.t("من كليبات القائمة", "From this list")}</h4><ol class="eps">{eps}</ol>'
+            eps_html = f'<h4 class="sheet-sub">{L.t("حلقات البرنامج", "Episodes") if k == "qamari" else L.t("من كليبات القائمة", "From this list")}</h4><ol class="eps">{eps}</ol>'
         sheets.append(f'''<div class="sheet" id="sheet-{k}" role="dialog" aria-modal="true" aria-labelledby="sheet-{k}-t" aria-hidden="true">
   <div class="sheet-backdrop" data-close></div>
   <div class="sheet-panel">
@@ -614,9 +647,9 @@ def contact(L):
       </div>
       <div class="press-card reveal" style="--d:200ms">
         <h3>{L.t("نبذة جاهزة للإعلام", "Press bio")}</h3>
-        <p id="bio-ar" lang="ar" dir="rtl">محمد وائل البسيوني منشد فلسطيني من غزة. بدأ على يوتيوب ببرنامج السفر «ياقمري» الذي صوّره في الجزائر، ومع الحرب صار صوته يوثّق حياة النزوح ويوجّه رسائل شكر لشعوب العالم التي وقفت مع غزة. لقناته Albasyouny TV أكثر من ١٠٠ ألف مشترك، ومن أشهر كليباته «يحياو أولاد بلادي» الذي تجاوز مليوني مشاهدة، و«اليمن خير أمة»، و«علم اليمن يرفرف في سماء غزة».</p>
+        <p id="bio-ar" lang="ar" dir="rtl">محمد وائل البسيوني منشد فلسطيني من غزة. بدأ مسيرته الفنية في الخامسة من عمره بكليب «على الحدود» عام 2014، وأنتج حتى عام 2023 أكثر من 75 كليبًا وطنيًا فلسطينيًا وعربيًا وإسلاميًا. شارك في احتفالات وطنية في غزة وقطر والجزائر ومصر، ونال عددًا من الجوائز المحلية. لقناته Albasyouny TV أكثر من 100 ألف مشترك، ومن أشهر كليباته «يحياو أولاد بلادي» الذي تجاوز مليوني مشاهدة، و«اليمن خير أمة».</p>
         <button class="btn btn-ghost copy-btn" type="button" data-copy="bio-ar">{L.t("انسخ النبذة بالعربي", "Copy Arabic bio")}</button>
-        <p id="bio-en" class="bio-en" lang="en">Mohammad Wael Albasyouny is a Palestinian nasheed artist from Gaza. He started on YouTube with “Ya Qamari,” a travel show filmed in Algeria. Since the war began, his songs and videos have documented life in displacement and thanked the peoples who stood with Gaza. His channel, Albasyouny TV, has over 100,000 subscribers; his best-known clips include “Yahyaw Ouled Bladi,” with over two million views, “Yemen, the Best of Nations” and “The Flag of Yemen Over Gaza.”</p>
+        <p id="bio-en" class="bio-en" lang="en">Mohammad Wael Albasyouny is a Palestinian nasheed artist from Gaza. He began at age five with the clip “On the Border” in 2014, and by 2023 had produced more than 75 Palestinian, Arab and Islamic national clips. He has performed at national celebrations in Gaza, Qatar, Algeria and Egypt, and won several local awards. His channel, Albasyouny TV, has over 100,000 subscribers; his best-known clips include “Yahyaw Ouled Bladi,” with over two million views, and “Yemen, the Best of Nations.”</p>
         <button class="btn btn-ghost copy-btn" type="button" data-copy="bio-en">{L.t("انسخ النبذة بالإنجليزي", "Copy English bio")}</button>
       </div>
       <div class="socials reveal" style="--d:300ms">

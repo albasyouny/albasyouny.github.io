@@ -699,3 +699,10 @@ body.sheet-open { overflow: hidden; }
 .sheet-body .btn-ghost { color: #F6F1E9; border-color: rgba(246,241,233,.3); }
 @media (max-width: 900px) { .top-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .top-row { grid-template-columns: auto 96px 1fr; gap: .75rem; } .top-feat .top-rank { font-size: 2.6rem; } }
+.ep-tile { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(135deg, #3A2E22, #2B2219); }
+.ep-tile b { font-family: var(--font-display); font-size: 2rem; color: #C9A27A; line-height: 1; }
+.ep-tile ~ .ep-play { background: transparent; opacity: 0; }
+.ep:hover .ep-tile ~ .ep-play { opacity: 1; background: rgba(26,22,17,.55); }
+.modal-frame .yt-slot, .modal-frame iframe { width: 100%; height: 100%; display: block; border: 0; }
+.intro-long { gap: 1rem; }
+@media (min-width: 901px) { .intro .quote, blockquote.quote { align-self: start; position: sticky; top: 9rem; } }

@@ -129,11 +129,31 @@
   /* Video modal (YouTube loads only after a click) */
   const modal = document.querySelector('.modal');
   let lastFocus = null;
-  const openVideo = (id, title, list) => {
+  let ytApi = null;
+  const loadYT = () => ytApi || (ytApi = new Promise(res => {
+    if (window.YT && window.YT.Player) return res(window.YT);
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { prev && prev(); res(window.YT); };
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  }));
+  const openVideo = (id, title, list, index) => {
     if (!modal) { window.open(list ? 'https://www.youtube.com/playlist?list=' + list : 'https://www.youtube.com/watch?v=' + id, '_blank', 'noopener'); return; }
     lastFocus = document.activeElement;
-    modal.querySelector('.modal-frame').innerHTML =
-      `<iframe src="https://www.youtube-nocookie.com/embed/${list ? 'videoseries?list=' + list + '&' : id + '?'}autoplay=1&rel=0" title="${title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    const frame = modal.querySelector('.modal-frame');
+    if (list && index != null && index !== '') {
+      // Start a playlist at a given item: the IFrame API takes a zero-based index
+      frame.innerHTML = '<div class="yt-slot"></div>';
+      loadYT().then(YT => {
+        new YT.Player(frame.querySelector('.yt-slot'), {
+          host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%',
+          playerVars: { rel: 0, playsinline: 1 },
+          events: { onReady: e => e.target.loadPlaylist({ listType: 'playlist', list, index: Number(index) }) }
+        });
+      });
+    } else {
+      frame.innerHTML =
+        `<iframe src="https://www.youtube-nocookie.com/embed/${list ? 'videoseries?list=' + list + '&' : id + '?'}autoplay=1&rel=0" title="${title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    }
     modal.querySelector('.modal-title').textContent = title;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
@@ -150,7 +170,7 @@
   };
   document.addEventListener('click', e => {
     const trigger = e.target.closest('[data-video]');
-    if (trigger) { e.preventDefault(); openVideo(trigger.dataset.video, trigger.dataset.title || '', trigger.dataset.list); }
+    if (trigger) { e.preventDefault(); openVideo(trigger.dataset.video, trigger.dataset.title || '', trigger.dataset.list, trigger.dataset.index); }
     if (e.target.closest('.modal-close, .modal-backdrop')) closeVideo();
   });
   document.addEventListener('keydown', e => {
