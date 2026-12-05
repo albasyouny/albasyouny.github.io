@@ -80,22 +80,28 @@
   /* Count-up stats */
   const counters = document.querySelectorAll('[data-count]');
   const isEn = doc.lang === 'en';
-  const fmt = n => n.toLocaleString(isEn ? 'en-US' : 'ar-EG');
+  const fmt = (n, latin) => n.toLocaleString(isEn || latin ? 'en-US' : 'ar-EG');
   const runCount = el => {
     const target = Number(el.dataset.count);
     const prefix = el.dataset.prefix || '';
     const suffix = el.dataset.suffix || '';
-    if (reduceMotion) { el.textContent = prefix + fmt(target) + suffix; return; }
+    if (reduceMotion) { el.textContent = prefix + fmt(target, el.dataset.latin) + suffix; return; }
     const t0 = performance.now(), dur = 1600;
     const tick = now => {
       const p = Math.min(1, (now - t0) / dur);
       const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = prefix + fmt(Math.round(target * eased)) + suffix;
+      el.textContent = prefix + fmt(Math.round(target * eased), el.dataset.latin) + suffix;
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   };
-  counters.forEach(el => setTimeout(() => runCount(el), el.closest('.hero') ? 900 : 0));
+  counters.forEach(el => {
+    if (el.hasAttribute('data-observe') && 'IntersectionObserver' in window && !reduceMotion) {
+      el.textContent = (el.dataset.prefix || '') + fmt(0, el.dataset.latin);
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); setTimeout(() => runCount(el), 250); } }, { threshold: .6 });
+      io.observe(el);
+    } else setTimeout(() => runCount(el), el.closest('.hero') ? 900 : 0);
+  });
 
   /* Timeline line fills as you scroll */
   const timeline = document.querySelector('.timeline');

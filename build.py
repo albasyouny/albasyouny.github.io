@@ -16,7 +16,7 @@ PHONE_TEL = "+972599853985"
 WHATSAPP = "https://wa.me/972599853985"
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "21"  # bump to make browsers fetch the new CSS/JS
+V = "22"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -321,6 +321,37 @@ def home(L):
 '''
 
 
+STORY_COUNTRIES = [('فلسطين', 'Palestine'), ('الجزائر', 'Algeria'), ('الأردن', 'Jordan'), ('مصر', 'Egypt'), ('العراق', 'Iraq'), ('السعودية', 'Saudi Arabia'), ('الكويت', 'Kuwait'), ('قطر', 'Qatar'), ('عُمان', 'Oman'), ('اليمن', 'Yemen'), ('تونس', 'Tunisia'), ('المغرب', 'Morocco'), ('موريتانيا', 'Mauritania'), ('الصومال', 'Somalia'), ('باكستان', 'Pakistan'), ('أفغانستان', 'Afghanistan'), ('إندونيسيا', 'Indonesia'), ('جنوب أفريقيا', 'South Africa'), ('إيرلندا', 'Ireland')]
+STORY_P = [('أنا المنشد محمد وائل البسيوني. بدأت موهبتي ومسيرتي الفنية في الخامسة من عمري بكليب «على الحدود» عام 2014، الذي انتشر انتشارًا واسعًا محليًا وفي الوطن العربي والإسلامي.', "I'm the nasheed artist Mohammad Wael Albasyouny. My talent and my artistic journey began when I was five, with the clip “On the Border” in 2014, which spread widely in Palestine and across the Arab and Muslim world."), ('ومنذ تلك الفترة حتى بداية الحرب على غزة عام 2023، أنتجتُ أكثر من 75 كليبًا وطنيًا فلسطينيًا وعربيًا وإسلاميًا؛ أنشدتُ فيها لفلسطين عشرات الكليبات، وكذلك للجزائر والأردن ومصر والعراق والسعودية والكويت وقطر وعُمان واليمن وتونس والمغرب وموريتانيا والصومال وباكستان وأفغانستان وإندونيسيا وجنوب أفريقيا وإيرلندا وغيرها.', 'From then until the war on Gaza began in 2023, I produced more than 75 national clips, Palestinian, Arab and Islamic. I sang dozens of clips for Palestine, and for Algeria, Jordan, Egypt, Iraq, Saudi Arabia, Kuwait, Qatar, Oman, Yemen, Tunisia, Morocco, Mauritania, Somalia, Pakistan, Afghanistan, Indonesia, South Africa, Ireland and more.'), ('تُوِّجت مسيرتي بعدد من الجوائز المحلية، وبالمشاركة في احتفالات وفعاليات وطنية في غزة وخارجها، في قطر والجزائر ومصر. وتلقّيتُ دعوات كثيرة للمشاركة في احتفالات في الإمارات والأردن ولبنان والهند وغيرها، لكن الحصار المفروض على غزة وإغلاق المعبر حالا دون مغادرتي لها.', 'My journey has been crowned with local awards and with performances at national celebrations and events in Gaza and abroad, in Qatar, Algeria and Egypt. I received many invitations to perform in the UAE, Jordan, Lebanon, India and elsewhere, but the siege on Gaza and the closed crossing kept me from leaving.'), ('ومع بداية الحرب على غزة عام 2023 أنجزتُ آخر كليباتي: «نزحنا على الحدود» و«غزاوي» و«كل ذكرياتي» و«جباليا اصمدي»، وكليبات كثيرة تضامنًا مع الشعوب العربية. ومع بلوغي السابعة عشرة بدأت مرحلة فنية جديدة من حياتي، بعد أن ودّعتُ الطفولة وأصبحتُ شابًا.', 'When the war on Gaza began in 2023, I completed my latest clips: “We Were Displaced to the Border,” “Ghazzawi,” “All My Memories” and “Jabalia, Hold On,” along with many clips in solidarity with Arab nations. Now, at seventeen, a new artistic chapter of my life has begun, as I leave childhood behind and become a young man.'), ('يمكنكم متابعة قناتي على يوتيوب «البسيوني تي في» لمشاهدة أعمالي السابقة، والقادمة قريبًا بإذن الله.', 'Follow my YouTube channel, Albasyouny TV, to watch my earlier work, and new work coming soon, God willing.')]
+
+
+def story_b(L):
+    p1, p2, p3, p4, _ = [L.t(a, b) for a, b in STORY_P]
+    chips = "".join(f'<li class="chip{" chip-home" if i == 0 else ""}" style="--i:{i}">{L.t(a, b)}</li>' for i, (a, b) in enumerate(STORY_COUNTRIES))
+    bars = "".join(f'<span style="--h:{h};--d:{(i % 9) * 0.37:.2f}s"></span>' for i, h in enumerate([.3, .5, .8, .45, .95, .6, .35, .7, .5, .85, .4, .65, .3, .75, .55, .9, .45, .6, .35, .8, .5, .7, .4, .95, .55, .3, .65, .85, .45, .6]))
+    return f'''<section class="section is-dark story-b">
+  <div class="story-b-bars" aria-hidden="true">{bars}</div>
+  <div class="wrap">
+    <div class="story-b-grid">
+      <div class="story-b-copy">
+        <p class="reveal">{p1}</p>
+        <p class="reveal" style="--d:120ms">{p3}</p>
+      </div>
+      <div class="story-b-count">
+        <div class="big-count reveal"><strong data-count="75" data-prefix="+" data-observe data-latin="1" dir="ltr">+75</strong><span>{L.t("كليبًا", "clips")}</span></div>
+        <p class="reveal" style="--d:120ms">{L.t("من 2014 حتى 2023، أنشدتُ فيها لـ:", "From 2014 to 2023, sung for:")}</p>
+        <ul class="chips reveal" style="--d:200ms" aria-label="{L.t("الدول التي أنشد لها", "Countries he has sung for")}">{chips}</ul>
+      </div>
+    </div>
+    <div class="story-b-war reveal">
+      <span class="story-b-year">2023</span>
+      <p>{p4}</p>
+    </div>
+  </div>
+  <span class="story-b-band" aria-hidden="true"></span>
+</section>'''
+
+
 def about(L):
     P = L.prefix
     items = [
@@ -353,14 +384,11 @@ def about(L):
     <p class="page-lead">{L.t("من كليب «على الحدود» في الخامسة من عمري، إلى صوتٍ يروي حكاية غزة للعالم.", "From the clip “On the Border” at age five to a voice telling the world about Gaza.")}</p>
   </div>
 </section>
+{story_b(L)}
 <section class="section">
   <div class="wrap story">
     <div class="story-photo reveal-img"><img src="{P}assets/img/mohammad-albasyouny.jpg" alt="{L.t('محمد البسيوني', 'Mohammad Albasyouny')}" width="858" height="980" loading="lazy"></div>
     <div class="story-copy">
-      <p class="reveal">{L.t("أنا المنشد محمد وائل البسيوني. بدأت موهبتي ومسيرتي الفنية في الخامسة من عمري بكليب «على الحدود» عام 2014، الذي انتشر انتشارًا واسعًا محليًا وفي الوطن العربي والإسلامي.", "I'm the nasheed artist Mohammad Wael Albasyouny. My talent and my artistic journey began when I was five, with the clip “On the Border” in 2014, which spread widely in Palestine and across the Arab and Muslim world.")}</p>
-      <p class="reveal">{L.t("ومنذ تلك الفترة حتى بداية الحرب على غزة عام 2023، أنتجتُ أكثر من 75 كليبًا وطنيًا فلسطينيًا وعربيًا وإسلاميًا؛ أنشدتُ فيها لفلسطين عشرات الكليبات، وكذلك للجزائر والأردن ومصر والعراق والسعودية والكويت وقطر وعُمان واليمن وتونس والمغرب وموريتانيا والصومال وباكستان وأفغانستان وإندونيسيا وجنوب أفريقيا وإيرلندا وغيرها.", "From then until the war on Gaza began in 2023, I produced more than 75 national clips, Palestinian, Arab and Islamic. I sang dozens of clips for Palestine, and for Algeria, Jordan, Egypt, Iraq, Saudi Arabia, Kuwait, Qatar, Oman, Yemen, Tunisia, Morocco, Mauritania, Somalia, Pakistan, Afghanistan, Indonesia, South Africa, Ireland and more.")}</p>
-      <p class="reveal">{L.t("تُوِّجت مسيرتي بعدد من الجوائز المحلية، وبالمشاركة في احتفالات وفعاليات وطنية في غزة وخارجها، في قطر والجزائر ومصر. وتلقّيتُ دعوات كثيرة للمشاركة في احتفالات في الإمارات والأردن ولبنان والهند وغيرها، لكن الحصار المفروض على غزة وإغلاق المعبر حالا دون مغادرتي لها.", "My journey has been crowned with local awards and with performances at national celebrations and events in Gaza and abroad, in Qatar, Algeria and Egypt. I received many invitations to perform in the UAE, Jordan, Lebanon, India and elsewhere, but the siege on Gaza and the closed crossing kept me from leaving.")}</p>
-      <p class="reveal">{L.t("ومع بداية الحرب على غزة عام 2023 أنجزتُ آخر كليباتي: «نزحنا على الحدود» و«غزاوي» و«كل ذكرياتي» و«جباليا اصمدي»، وكليبات كثيرة تضامنًا مع الشعوب العربية. ومع بلوغي السابعة عشرة بدأت مرحلة فنية جديدة من حياتي، بعد أن ودّعتُ الطفولة وأصبحتُ شابًا.", "When the war on Gaza began in 2023, I completed my latest clips: “We Were Displaced to the Border,” “Ghazzawi,” “All My Memories” and “Jabalia, Hold On,” along with many clips in solidarity with Arab nations. Now, at seventeen, a new artistic chapter of my life has begun, as I leave childhood behind and become a young man.")}</p>
       <p class="reveal">{L.t("يمكنكم متابعة قناتي على يوتيوب «البسيوني تي في» لمشاهدة أعمالي السابقة، والقادمة قريبًا بإذن الله.", "Follow my YouTube channel, Albasyouny TV, to watch my earlier work, and new work coming soon, God willing.")}</p>
       <div class="timeline"><span class="line-fill" aria-hidden="true"></span><ol>
         {li}
