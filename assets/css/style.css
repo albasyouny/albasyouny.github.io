@@ -815,3 +815,4 @@ body.sheet-open { overflow: hidden; }
 }
 .tl-follow { margin-top: 2.5rem; }
 @media (min-width: 761px) { .tl-center li:last-child { padding-bottom: 1rem; } }
+.brand-kashida { font-family: 'Reem Kufi', var(--font-display); white-space: nowrap; letter-spacing: 0; }
