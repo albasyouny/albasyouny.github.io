@@ -191,6 +191,7 @@ def page(L, fn, title, description, body, body_class="", preload_hero=False):
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
 {preload}<link rel="stylesheet" href="{P}assets/css/style.css?v={V}">
 <script type="application/ld+json">{person}</script>
+<script data-goatcounter="https://albasyouny.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body{f' class="{body_class}"' if body_class else ""}>
 <a class="skip" href="#main">{L.t("انتقل إلى المحتوى", "Skip to content")}</a>
@@ -771,6 +772,7 @@ def not_found():
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css?v={V}">
+<script data-goatcounter="https://albasyouny.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="page-dark">
 <main id="main" class="page-hero is-dark ph-wave" style="min-height:100svh">
