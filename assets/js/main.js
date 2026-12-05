@@ -114,8 +114,8 @@
   }
 
   /* Video thumbnails: fall back to a titled card if the image can't load */
-  document.querySelectorAll('.video img').forEach(img => {
-    const fail = () => img.closest('.video').classList.add('no-thumb');
+  document.querySelectorAll('.video img, .top-feat-img img').forEach(img => {
+    const fail = () => { const v = img.closest('.video'); if (v) v.classList.add('no-thumb'); };
     const useFallback = () => {
       if (img.dataset.fallback && img.src !== img.dataset.fallback) { img.src = img.dataset.fallback; return true; }
       return false;
@@ -129,11 +129,11 @@
   /* Video modal (YouTube loads only after a click) */
   const modal = document.querySelector('.modal');
   let lastFocus = null;
-  const openVideo = (id, title) => {
-    if (!modal) { window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener'); return; }
+  const openVideo = (id, title, list) => {
+    if (!modal) { window.open(list ? 'https://www.youtube.com/playlist?list=' + list : 'https://www.youtube.com/watch?v=' + id, '_blank', 'noopener'); return; }
     lastFocus = document.activeElement;
     modal.querySelector('.modal-frame').innerHTML =
-      `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      `<iframe src="https://www.youtube-nocookie.com/embed/${list ? 'videoseries?list=' + list + '&' : id + '?'}autoplay=1&rel=0" title="${title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     modal.querySelector('.modal-title').textContent = title;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
@@ -150,7 +150,7 @@
   };
   document.addEventListener('click', e => {
     const trigger = e.target.closest('[data-video]');
-    if (trigger) { e.preventDefault(); openVideo(trigger.dataset.video, trigger.dataset.title || ''); }
+    if (trigger) { e.preventDefault(); openVideo(trigger.dataset.video, trigger.dataset.title || '', trigger.dataset.list); }
     if (e.target.closest('.modal-close, .modal-backdrop')) closeVideo();
   });
   document.addEventListener('keydown', e => {

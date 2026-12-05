@@ -16,7 +16,7 @@ PHONE_TEL = "+972599853985"
 WHATSAPP = "https://wa.me/972599853985"
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "18"  # bump to make browsers fetch the new CSS/JS
+V = "19"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -109,7 +109,7 @@ def work_item(L, work, hidden=False, delay=None):
         btn = btn.replace('<button ', '<button tabindex="-1" ', 1)
     return f'''<article class="{cls}" data-cat="{cat}"{attrs}>
       {btn}
-      <div><h3>{esc(title)}</h3><span class="tag">{CATS[L.code][cat]}</span></div>
+      <div><h3>{esc(title)}</h3><span class="tag">{CATS[L.code][cat]}{(" <i>" + views_label(L, vid) + "</i>") if vid in VIEWS else ""}</span></div>
     </article>'''
 
 
@@ -373,7 +373,7 @@ def about(L):
 def works_page(L):
     P = L.prefix
     filters = f'<button class="filter" type="button" data-filter="all" aria-pressed="true">{L.t("الكل", "All")}</button>' + "".join(
-        f'<button class="filter" type="button" data-filter="{k}" aria-pressed="false">{v}</button>' for k, v in CATS[L.code].items())
+        f'<button class="filter" type="button" data-filter="{k}" aria-pressed="false">{v}</button>' for k, v in CATS[L.code].items() if k != "qamari")
     return f'''
 <section class="page-hero is-dark ph-vinyl">
   <div class="ph-object" aria-hidden="true">
@@ -383,17 +383,18 @@ def works_page(L):
   <div class="wrap ph-copy">
     {crumb(L, L.t("أعمالي", "My work"))}
     <h1 class="page-title"><span class="line"><span>{L.t("أعمالي", "My work")}</span></span></h1>
-    <p class="page-lead">{L.t("كليبات ورسائل ويوميات من غزة، كلها هنا. اضغط على أي عمل لتشغيله.", "Songs, messages and diaries from Gaza, all in one place. Tap any work to play it.")}</p>
+    <p class="page-lead">{L.t("الأكثر مشاهدة أولًا، ثم البرامج، ثم كل الكليبات مصنّفة. اضغط على أي عمل لتشغيله.", "The most watched first, then the shows, then every clip by category. Tap any work to play it.")}</p>
   </div>
 </section>
+{top_watched(L)}
 {playlists(L)}
 <section class="section">
   <div class="wrap">
-    <div class="section-head reveal"><h2>{L.t("كل الأعمال", "All works")}</h2></div>
+    <div class="section-head reveal"><h2>{L.t("كل الكليبات", "All clips")}</h2><p>{L.t("اختر تصنيفًا لتصفية الكليبات.", "Pick a category to filter the clips.")}</p></div>
     <div class="filters tabs reveal" role="group" aria-label="{L.t('تصفية الأعمال', 'Filter works')}">{filters}</div>
     <p class="sr-only filter-status" role="status" aria-live="polite"></p>
     <div class="works">
-      {"".join(work_item(L, w, delay=(i % 3) * 110) for i, w in enumerate(WORKS))}
+      {"".join(work_item(L, w, delay=(i % 3) * 110) for i, w in enumerate(x for x in WORKS if x[3] != "qamari"))}
     </div>
     <div class="works-more"><a class="btn btn-ghost" href="{YT}/videos" target="_blank" rel="noopener">{L.t("كل الأعمال على يوتيوب", "All works on YouTube")}</a></div>
   </div>
@@ -401,8 +402,42 @@ def works_page(L):
 '''
 
 
+VIEWS = {"saAKzWj0V5M": 2300, "o8I-kRB8aUA": 1100, "WVrwzSr_N1Q": 899, "04SxpAon_rk": 563,
+         "UNnqyDgEvlY": 432, "uFkPhUFpXhg": 340, "cGuALYrugpU": 248, "bvWDpSEGDt4": 215}
+
+
+def views_label(L, vid):
+    v = VIEWS.get(vid)
+    if not v:
+        return ""
+    if v >= 1000:
+        n = f"{v/1000:.1f}".rstrip("0").rstrip(".")
+        return L.t(f"{n} مليون مشاهدة", f"{n}M views")
+    return L.t(f"{v} ألف مشاهدة", f"{v}K views")
+
+
+def top_watched(L):
+    ranked = sorted(VIEWS, key=VIEWS.get, reverse=True)
+    first, rest = ranked[0], ranked[1:]
+    w = BY_ID[first]; t = L.t(w[1], w[2])
+    feat = f'''<button class="top-feat reveal" type="button" data-video="{first}" data-title="{esc(t)}">
+      <span class="top-feat-img"><img src="https://i.ytimg.com/vi/{first}/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/{first}/hqdefault.jpg" alt="" width="1280" height="720" loading="lazy"><span class="top-play">{PLAY}</span></span>
+      <span class="top-feat-text"><span class="top-rank">1</span><span><b>{esc(t)}</b><small>{views_label(L, first)}</small></span></span>
+    </button>'''
+    rows = "".join(f'''<li><button class="top-row reveal" type="button" style="--d:{i*60}ms" data-video="{vid}" data-title="{esc(L.t(BY_ID[vid][1], BY_ID[vid][2]))}">
+        <span class="top-rank">{i+2}</span>
+        <span class="top-thumb"><img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"></span>
+        <span class="top-row-text"><b>{esc(L.t(BY_ID[vid][1], BY_ID[vid][2]))}</b><small>{views_label(L, vid)}</small></span>
+      </button></li>''' for i, vid in enumerate(rest))
+    return f'''<section class="section top-section">
+  <div class="wrap">
+    <div class="section-head reveal"><h2>{L.t("الأكثر مشاهدة", "Most watched")}</h2><p>{L.t("الكليبات التي وصلت إلى أكبر عدد من الناس على يوتيوب.", "The clips that reached the most people on YouTube.")}</p></div>
+    <div class="top-grid">{feat}<ol class="top-list">{rows}</ol></div>
+  </div>
+</section>'''
+
 PLAYLISTS = [
-    {"key": "qamari", "ar": "برنامج ياقمري", "en": "The Ya Qamari show", "n": 27, "unit": ("حلقة", "episodes"),
+    {"key": "qamari", "list": "PL3pIek3l5CZDy55R6wGoxfhVJJsc23x_W", "ar": "برنامج ياقمري", "en": "The Ya Qamari show", "n": 27, "unit": ("حلقة", "episodes"),
      "short": ("جولة فنية في ولايات الجزائر بمناسبة ستينية الاستقلال.", "An artistic tour of Algeria's provinces for the 60th anniversary of independence."),
      "about": ("برنامج سفر قدّمه محمد على قناته، وثّق فيه جولته الفنية في الجزائر بمناسبة الذكرى الستين للاستقلال عام 2022. تنقّل فيه بين الولايات، وأحيا حفلات، والتقى أهلها وتعرّف إلى تراثها.",
                "A travel show Mohammad hosted on his channel, documenting his artistic tour of Algeria for the 60th anniversary of independence in 2022. He travelled between provinces, gave concerts, and met the people and their heritage."),
@@ -412,7 +447,7 @@ PLAYLISTS = [
         ("wcA-QgQj-iU", "22", ("ولاية عنابة", "Annaba"), ("عنابة", "Annaba"), ("جولة في ولاية عنابة على الساحل الشرقي.", "A tour of Annaba province on the eastern coast.")),
         ("7mmJ8jzsDzQ", "24", ("زيارة واستقبال سرايدي", "A welcome in Seraïdi"), ("سرايدي، عنابة", "Seraïdi, Annaba"), ("زيارة إلى سرايدي واستقبال أهلها له.", "A visit to Seraïdi and the welcome its people gave him.")),
      ]},
-    {"key": "algeria", "ar": "البسيوني يُنشد للجزائر", "en": "Albasyouny sings for Algeria", "n": 10, "unit": ("كليبات", "clips"),
+    {"key": "algeria", "list": "PL3pIek3l5CZC74C9yuNRNrRnC5OQQ3JbW", "ar": "البسيوني يُنشد للجزائر", "en": "Albasyouny sings for Algeria", "n": 10, "unit": ("كليبات", "clips"),
      "short": ("كليبات للجزائر وشعبها وجيشها.", "Clips for Algeria, its people and its army."),
      "about": ("كليبات أنشدها محمد للجزائر بصوت فلسطيني، ومنها أكثر أعماله مشاهدة على القناة.",
                "Clips Mohammad sang for Algeria in a Palestinian voice, including the most watched work on his channel."),
@@ -421,7 +456,7 @@ PLAYLISTS = [
         ("WVrwzSr_N1Q", "", ("جيشنا الجزائري", "Jayshona Aljazaery"), ("تحية للجيش", "A salute to the army"), ("كليب يحيّي فيه الجيش الوطني الشعبي الجزائري.", "A clip saluting Algeria's People's National Army.")),
         ("bvWDpSEGDt4", "", ("علم الجزائر يرفرف في سماء غزة", "The Flag of Algeria Over Gaza"), ("من غزة", "From Gaza"), ("رسالة شكر من غزة إلى الجزائر وشعبها.", "A thank-you from Gaza to Algeria and its people.")),
      ]},
-    {"key": "qatar", "ar": "البسيوني يُنشد لقطر", "en": "Albasyouny sings for Qatar", "n": 2, "unit": ("كليبان", "clips"),
+    {"key": "qatar", "list": "PL3pIek3l5CZC9QJrTnTPXiRbmqqmhR9qn", "ar": "البسيوني يُنشد لقطر", "en": "Albasyouny sings for Qatar", "n": 2, "unit": ("كليبان", "clips"),
      "short": ("كليبان بمناسبة كأس العالم قطر 2022.", "Two clips for the 2022 World Cup in Qatar."),
      "about": ("كليبان أنشدهما محمد احتفاءً باستضافة قطر لكأس العالم 2022، ومنهما «يا حبيبة يا قطر».",
                "Two clips Mohammad sang to celebrate Qatar hosting the 2022 World Cup, including “Ya Habiba Ya Qatar.”"),
@@ -450,7 +485,7 @@ def playlists(L):
             <span class="ep-text"><span class="ep-meta"><b class="ep-num">{(L.t("الحلقة ", "Ep. ") + label) if num else label}</b><span class="ep-place">{ICON_PIN}{L.t(*place)}</span></span><b class="ep-title">{et}</b><small>{L.t(*blurb)}</small></span>
           </button></li>'''
         if not eps:
-            eps_html = f'<p class="sheet-empty">{L.t("كليبات هذه القائمة متاحة على يوتيوب.", "The clips in this list are on YouTube.")}</p>'
+            eps_html = ""
         else:
             eps_html = f'<h4 class="sheet-sub">{L.t("من حلقات القائمة", "From this list") if k == "qamari" else L.t("من كليبات القائمة", "From this list")}</h4><ol class="eps">{eps}</ol>'
         sheets.append(f'''<div class="sheet" id="sheet-{k}" role="dialog" aria-modal="true" aria-labelledby="sheet-{k}-t" aria-hidden="true">
@@ -462,8 +497,11 @@ def playlists(L):
       <span class="sheet-kicker">{ICON_LIST}{pl["n"]} {unit}</span>
       <h3 id="sheet-{k}-t">{title}</h3>
       <p class="sheet-about">{L.t(*pl["about"])}</p>
+      <div class="sheet-actions">
+        <button class="btn btn-primary" type="button" data-video="" data-list="{pl["list"]}" data-title="{esc(title)}">{PLAY}{L.t("شغّل القائمة كاملة", "Play the whole list")}</button>
+        <a class="btn btn-ghost" href="https://www.youtube.com/playlist?list={pl["list"]}" target="_blank" rel="noopener">{ICON_YT}{L.t("افتحها على يوتيوب", "Open on YouTube")}</a>
+      </div>
       {eps_html}
-      <a class="btn btn-primary sheet-yt" href="{YT}/playlists" target="_blank" rel="noopener">{ICON_YT}{L.t("القائمة كاملة على يوتيوب", "The full list on YouTube")}</a>
     </div>
   </div>
 </div>''')
