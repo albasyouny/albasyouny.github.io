@@ -17,7 +17,7 @@ WHATSAPP = "https://wa.me/972599853985"
 JOIN = "https://www.youtube.com/channel/UCNi_lhW-pNnd6ahJK6YgCfQ/join"
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "27"  # bump to make browsers fetch the new CSS/JS
+V = "28"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -35,6 +35,7 @@ ICON_HOME = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" 
 
 # Real videos from the YouTube channel: (id, Arabic title, English title, category)
 WORKS = [
+    ("OHZc86pmZgs", "رجال الفجر", "Men of the Dawn", "homeland"),
     ("saAKzWj0V5M", "يحياو أولاد بلادي", "Yahyaw Ouled Bladi", "nations"),
     ("o8I-kRB8aUA", "اليمن خير أمة", "Yemen, the Best of Nations", "nations"),
     ("WVrwzSr_N1Q", "جيشنا الجزائري", "Jayshona Aljazaery", "nations"),
@@ -70,7 +71,7 @@ WORKS = [
     ("zuO30sVUBHI", "ياقمري — الحلقة 21: زاوية الهامل بالمسيلة", "Ya Qamari, Ep. 21: M'Sila", "qamari"),
 ]
 BY_ID = {w[0]: w for w in WORKS}
-SELECTED = [BY_ID[i] for i in ("saAKzWj0V5M", "o8I-kRB8aUA", "WVrwzSr_N1Q", "04SxpAon_rk", "UNnqyDgEvlY", "uFkPhUFpXhg", "cGuALYrugpU", "bvWDpSEGDt4", "CVwDsbOeKno")]
+SELECTED = [BY_ID[i] for i in ("saAKzWj0V5M", "o8I-kRB8aUA", "WVrwzSr_N1Q", "04SxpAon_rk", "UNnqyDgEvlY", "uFkPhUFpXhg", "cGuALYrugpU", "bvWDpSEGDt4", "OHZc86pmZgs")]
 CATS = {
     "ar": {"homeland": "كليبات الوطن", "nations": "رسائل للشعوب", "world": "بلغات العالم", "diary": "يوميات غزة", "qamari": "برنامج ياقمري"},
     "en": {"homeland": "Songs of home", "nations": "Messages to nations", "world": "World languages", "diary": "Gaza diaries", "qamari": "Ya Qamari"},
@@ -248,7 +249,7 @@ def page(L, fn, title, description, body, body_class="", preload_hero=False):
 # ---------------- Pages ----------------
 def home(L):
     P = L.prefix
-    sumud = L.t("صمود — Sumud, for peace and freedom", "Sumud, for peace and freedom")
+    sumud = L.t("رجال الفجر", "Men of the Dawn")
     k = L.t(" ألف", "K")
     return f'''
 <section class="hero is-dark" aria-labelledby="hero-name">
@@ -266,14 +267,14 @@ def home(L):
       {wave(22)}
       <p class="hero-text">{L.t("أُنشد للأرض والناس والأمل، ولكل شعبٍ وقف مع غزة.", "I sing for the land, its people and hope, and for every nation that stood with Gaza.")}</p>
       <div class="hero-actions">
-        <button class="btn btn-primary" type="button" data-video="CVwDsbOeKno" data-title="{esc(sumud)}">{PLAY}{L.t("شاهد أحدث كليب", "Watch the latest clip")}</button>
+        <button class="btn btn-primary" type="button" data-video="OHZc86pmZgs" data-title="{esc(sumud)}">{PLAY}{L.t("شاهد أحدث كليب", "Watch the latest clip")}</button>
         <a class="btn btn-ghost" href="{YT}?sub_confirmation=1" target="_blank" rel="noopener">{L.t("اشترك في قناتي على يوتيوب", "Subscribe to my YouTube channel")}</a>
       </div>
     </div>
   </div>
-  <button class="now-playing" type="button" data-video="CVwDsbOeKno" data-title="{esc(sumud)}">
+  <button class="now-playing" type="button" data-video="OHZc86pmZgs" data-title="{esc(sumud)}">
     <span class="disc">{PLAY}</span>
-    <span><small>{L.t("أحدث كليب", "Latest clip")}</small><b dir="ltr">Sumud — for peace and freedom</b></span>
+    <span><small>{L.t("أحدث كليب", "Latest clip")}</small><b>{L.t("رجال الفجر", "Men of the Dawn")}</b></span>
   </button>
 </section>
 
@@ -290,11 +291,11 @@ def home(L):
 
 <section class="section is-dark">
   <div class="wrap featured">
-    <div class="reveal-img">{video_button(L, "CVwDsbOeKno", sumud)}</div>
+    <div class="reveal-img">{video_button(L, "OHZc86pmZgs", sumud)}</div>
     <div class="featured-copy reveal">
-      <h2>{L.t("أحدث كليباتي: صمود", "Latest clip: Sumud")}</h2>
-      <p>{L.t("كليب لأسطول الصمود العالمي، رسالة سلام وحرية من غزة إلى العالم.", "A clip for the Global Sumud Flotilla, a message of peace and freedom from Gaza to the world.")}</p>
-      <div><button class="btn btn-primary" type="button" data-video="CVwDsbOeKno" data-title="{esc(sumud)}">{PLAY}{L.t("شاهد الكليب", "Watch the clip")}</button></div>
+      <h2>{L.t("أحدث كليباتي: رجال الفجر", "Latest clip: Men of the Dawn")}</h2>
+      <p>{L.t("كليبي الجديد من غزة، صدر الآن على قناتي في يوتيوب.", "My new clip from Gaza, out now on my YouTube channel.")}</p>
+      <div><button class="btn btn-primary" type="button" data-video="OHZc86pmZgs" data-title="{esc(sumud)}">{PLAY}{L.t("شاهد الكليب", "Watch the clip")}</button></div>
     </div>
   </div>
 </section>
@@ -337,7 +338,7 @@ STORY_P = [('أنا المنشد محمد وائل البسيوني. بدأت م
 
 
 COUNTRY_CLIPS = {
-    "فلسطين": ["gzq7WMqZiDc", "e6ZRNXVrtzw", "UNnqyDgEvlY", "CVwDsbOeKno"],
+    "فلسطين": ["OHZc86pmZgs", "gzq7WMqZiDc", "e6ZRNXVrtzw", "UNnqyDgEvlY", "CVwDsbOeKno"],
     "الجزائر": ["saAKzWj0V5M", "WVrwzSr_N1Q", "XgaL_tqAaDs", "4E38KQyj830", "EghL_e1bZ7w", "0j2M_FbtZfg", "3_2Fza7dNZ8", "sYAGLTPjP6k", "bvWDpSEGDt4"],
     "قطر": ["4epORCkMnuU", "9ZV5N1ZPRTg"],
     "عُمان": ["p8JBPt8sw8M"],
