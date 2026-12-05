@@ -16,7 +16,7 @@ PHONE_TEL = "+972599853985"
 WHATSAPP = "https://wa.me/972599853985"
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "22"  # bump to make browsers fetch the new CSS/JS
+V = "23"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -327,6 +327,7 @@ STORY_P = [('أنا المنشد محمد وائل البسيوني. بدأت م
 
 def story_b(L):
     p1, p2, p3, p4, _ = [L.t(a, b) for a, b in STORY_P]
+    p1_rest = p1.split(". ", 1)[1]
     chips = "".join(f'<li class="chip{" chip-home" if i == 0 else ""}" style="--i:{i}">{L.t(a, b)}</li>' for i, (a, b) in enumerate(STORY_COUNTRIES))
     bars = "".join(f'<span style="--h:{h};--d:{(i % 9) * 0.37:.2f}s"></span>' for i, h in enumerate([.3, .5, .8, .45, .95, .6, .35, .7, .5, .85, .4, .65, .3, .75, .55, .9, .45, .6, .35, .8, .5, .7, .4, .95, .55, .3, .65, .85, .45, .6]))
     return f'''<section class="section is-dark story-b">
@@ -334,8 +335,9 @@ def story_b(L):
   <div class="wrap">
     <div class="story-b-grid">
       <div class="story-b-copy">
-        <p class="reveal">{p1}</p>
-        <p class="reveal" style="--d:120ms">{p3}</p>
+        <h2 class="sb-name reveal"><span class="sb-kicker">{L.t("أنا المنشد", "I'm the nasheed artist")}</span><span class="line"><span>{L.t("محمد وائل", "Mohammad Wael")}</span></span><span class="line"><span>{L.t("البسيوني", "Albasyouny")}</span></span></h2>
+        <p class="reveal" style="--d:200ms">{p1_rest}</p>
+        <p class="reveal" style="--d:280ms">{p3}</p>
       </div>
       <div class="story-b-count">
         <div class="big-count reveal"><strong data-count="75" data-prefix="+" data-observe data-latin="1" dir="ltr">+75</strong><span>{L.t("كليبًا", "clips")}</span></div>
@@ -376,7 +378,7 @@ def about(L):
     ]
     li = "\n".join(f'<li class="reveal"><time>{a}</time><h3>{b}</h3><p>{c}</p></li>' for a, b, c in items)
     return f'''
-<section class="page-hero is-dark">
+<section class="page-hero is-dark ph-joined">
   <div class="wrap">
     {crumb(L, L.t("قصتي", "My story"))}
     <h1 class="page-title"><span class="line"><span>{L.t("قصتي", "My story")}</span></span></h1>
@@ -385,18 +387,16 @@ def about(L):
   </div>
 </section>
 {story_b(L)}
-<section class="section">
-  <div class="wrap story">
-    <div class="story-photo reveal-img"><img src="{P}assets/img/mohammad-albasyouny.jpg" alt="{L.t('محمد البسيوني', 'Mohammad Albasyouny')}" width="858" height="980" loading="lazy"></div>
-    <div class="story-copy">
-      <p class="reveal">{L.t("يمكنكم متابعة قناتي على يوتيوب «البسيوني تي في» لمشاهدة أعمالي السابقة، والقادمة قريبًا بإذن الله.", "Follow my YouTube channel, Albasyouny TV, to watch my earlier work, and new work coming soon, God willing.")}</p>
-      <div class="timeline"><span class="line-fill" aria-hidden="true"></span><ol>
+<section class="section story-tl">
+  <div class="wrap">
+    <figure class="tl-photo reveal-img"><img src="{P}assets/img/mohammad-albasyouny.jpg" alt="{L.t('محمد البسيوني', 'Mohammad Albasyouny')}" width="858" height="980" loading="lazy"><span class="story-photo-band" aria-hidden="true"></span></figure>
+    <div class="timeline tl-center"><span class="line-fill" aria-hidden="true"></span><ol>
         {li}
-      </ol></div>
-      <div class="hero-actions" style="margin-top:3rem">
-        <a class="btn btn-primary" href="works.html">{L.t("شاهد أعمالي", "Watch my work")}</a>
-        <a class="btn btn-ghost" href="support.html">{L.t("ادعمني", "Support me")}</a>
-      </div>
+    </ol></div>
+    <p class="tl-follow reveal">{L.t("يمكنكم متابعة قناتي على يوتيوب «البسيوني تي في» لمشاهدة أعمالي السابقة، والقادمة قريبًا بإذن الله.", "Follow my YouTube channel, Albasyouny TV, to watch my earlier work, and new work coming soon, God willing.")}</p>
+    <div class="hero-actions tl-actions reveal">
+      <a class="btn btn-primary" href="works.html">{L.t("شاهد أعمالي", "Watch my work")}</a>
+      <a class="btn btn-ghost" href="support.html">{L.t("ادعمني", "Support me")}</a>
     </div>
   </div>
 </section>
