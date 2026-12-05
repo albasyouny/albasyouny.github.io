@@ -16,7 +16,7 @@ PHONE_TEL = "+972599853985"
 WHATSAPP = "https://wa.me/972599853985"
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "16"  # bump to make browsers fetch the new CSS/JS
+V = "17"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -28,6 +28,7 @@ CLOSE = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><pat
 ICON_MIC = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'
 ICON_CAP = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
 ICON_HEART = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'
+ICON_LIST = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h10"/><path d="M17 14.5v5l4-2.5z" fill="currentColor" stroke="none"/></svg>'
 ICON_HOME = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg>'
 
 # Real videos from the YouTube channel: (id, Arabic title, English title, category)
@@ -250,11 +251,6 @@ def home(L):
         <button class="btn btn-primary" type="button" data-video="CVwDsbOeKno" data-title="{esc(sumud)}">{PLAY}{L.t("شاهد أحدث كليب", "Watch the latest clip")}</button>
         <a class="btn btn-ghost" href="{YT}?sub_confirmation=1" target="_blank" rel="noopener">{L.t("اشترك في قناتي على يوتيوب", "Subscribe to my YouTube channel")}</a>
       </div>
-      <div class="hero-stats">
-        <div class="stat"><strong data-count="107" data-prefix="+" data-suffix="{k}">+107{k}</strong><span>{L.t("مشترك على يوتيوب", "YouTube subscribers")}</span></div>
-        <div class="stat"><strong data-count="90">90</strong><span>{L.t("عملًا منشورًا", "published works")}</span></div>
-        <div class="stat"><strong class="stat-word">{L.t("علم الجزائر", "Flag of Algeria")}</strong><span>{L.t("الكليب الأكثر مشاهدة على القناة", "the most watched clip on the channel")}</span></div>
-      </div>
     </div>
   </div>
   <button class="now-playing" type="button" data-video="CVwDsbOeKno" data-title="{esc(sumud)}">
@@ -328,7 +324,7 @@ def about(L):
          L.t("تغيّر كل شيء. انقطعتُ عن النشر فترة، ثم عدتُ أوثّق حياتنا في الخيمة: من غرق الخيمة في الشتاء، إلى الزراعة التي تعلّمناها بسبب المجاعة.",
              "Everything changed. I stopped posting for a while, then came back to document life in the tent, from the tent flooding in winter to the farming we learned because of the famine.")),
         (L.t("٢٠٢٤", "2024"), L.t("رسائل للشعوب", "Messages to nations"),
-         L.t("أنشدتُ لليمن والجزائر وعُمان وباكستان وأفغانستان، شكرًا لكل شعبٍ وقف معنا. وصار كليب «علم الجزائر يرفرف في سماء غزة» الأكثر مشاهدة على القناة.",
+         L.t("أنشدتُ لليمن والجزائر وعُمان وباكستان وأفغانستان، شكرًا لكل شعبٍ وقف معنا. وتجاوز كليب «علم اليمن يرفرف في سماء غزة» نصف مليون مشاهدة.",
              "I sang for Yemen, Algeria, Oman, Pakistan and Afghanistan, to thank every nation that stood with us. “The Flag of Yemen Over Gaza” passed half a million views.")),
         (L.t("٢٠٢٥", "2025"), L.t("١٠٠ ألف مشترك", "100,000 subscribers"),
          L.t("تجاوزت القناة ١٠٠ ألف مشترك، وأنشدتُ بلغات شعوب أخرى وتراثها، مثل Ireland's Call وShosholoza، و«صمود» لأسطول الصمود العالمي.",
@@ -382,17 +378,42 @@ def works_page(L):
     <p class="page-lead">{L.t("كليبات ورسائل ويوميات من غزة، كلها هنا. اضغط على أي عمل لتشغيله.", "Songs, messages and diaries from Gaza, all in one place. Tap any work to play it.")}</p>
   </div>
 </section>
+{playlists(L)}
 <section class="section">
   <div class="wrap">
+    <div class="section-head reveal"><h2>{L.t("كل الأعمال", "All works")}</h2></div>
     <div class="filters tabs reveal" role="group" aria-label="{L.t('تصفية الأعمال', 'Filter works')}">{filters}</div>
     <p class="sr-only filter-status" role="status" aria-live="polite"></p>
     <div class="works">
       {"".join(work_item(L, w, delay=(i % 3) * 110) for i, w in enumerate(WORKS))}
     </div>
-    <div class="works-more"><a class="btn btn-ghost" href="{YT}/videos" target="_blank" rel="noopener">{L.t("الأعمال التسعون كلها على يوتيوب", "All 90 works on YouTube")}</a></div>
+    <div class="works-more"><a class="btn btn-ghost" href="{YT}/videos" target="_blank" rel="noopener">{L.t("كل الأعمال على يوتيوب", "All works on YouTube")}</a></div>
   </div>
 </section>
 '''
+
+
+PLAYLISTS = [
+    ("qamari", "برنامج ياقمري", "The Ya Qamari show", 27, "حلقة", "episodes",
+     "جولة فنية في ولايات الجزائر بمناسبة ستينية الاستقلال.", "An artistic tour of Algeria's provinces for the 60th anniversary of independence."),
+    ("algeria", "البسيوني يُنشد للجزائر", "Albasyouny sings for Algeria", 10, "كليبات", "clips",
+     "أناشيد للجزائر وشعبها ومنتخبها.", "Clips for Algeria, its people and its national team."),
+    ("qatar", "البسيوني يُنشد لقطر", "Albasyouny sings for Qatar", 2, "كليبان", "clips",
+     "كليبان بمناسبة كأس العالم قطر 2022.", "Two clips for the 2022 World Cup in Qatar."),
+]
+
+
+def playlists(L):
+    cards = "".join(f'''<a class="pl reveal" style="--d:{i*110}ms" href="{YT}/playlists" target="_blank" rel="noopener">
+        <span class="pl-thumb"><img src="{L.prefix}assets/img/pl-{key}.webp" alt="" width="316" height="168" loading="lazy"><span class="pl-count">{ICON_LIST}<b>{n}</b> {L.t(unit_ar, unit_en)}</span></span>
+        <span class="pl-body"><b>{L.t(ar, en)}</b><small>{L.t(d_ar, d_en)}</small><span class="pl-open">{L.t("افتح قائمة التشغيل", "Open the playlist")}</span></span>
+      </a>''' for i, (key, ar, en, n, unit_ar, unit_en, d_ar, d_en) in enumerate(PLAYLISTS))
+    return f'''<section class="section pl-section">
+  <div class="wrap">
+    <div class="section-head reveal"><h2>{L.t("البرامج وقوائم التشغيل", "Shows and playlists")}</h2><p>{L.t("أعمال متصلة في مكان واحد، لمشاهدتها بالترتيب.", "Connected works in one place, to watch in order.")}</p></div>
+    <div class="pls">{cards}</div>
+  </div>
+</section>'''
 
 
 def support(L):
@@ -495,9 +516,9 @@ def contact(L):
       </div>
       <div class="press-card reveal" style="--d:200ms">
         <h3>{L.t("نبذة جاهزة للإعلام", "Press bio")}</h3>
-        <p id="bio-ar" lang="ar" dir="rtl">محمد وائل البسيوني منشد فلسطيني من غزة. بدأ على يوتيوب ببرنامج السفر «ياقمري» الذي صوّره في الجزائر، ومع الحرب صار صوته يوثّق حياة النزوح ويوجّه رسائل شكر لشعوب العالم التي وقفت مع غزة. لقناته Albasyouny TV أكثر من ١٠٠ ألف مشترك، ومن أشهر كليباته «علم الجزائر يرفرف في سماء غزة» و«علم اليمن يرفرف في سماء غزة» و«صمود».</p>
+        <p id="bio-ar" lang="ar" dir="rtl">محمد وائل البسيوني منشد فلسطيني من غزة. بدأ على يوتيوب ببرنامج السفر «ياقمري» الذي صوّره في الجزائر، ومع الحرب صار صوته يوثّق حياة النزوح ويوجّه رسائل شكر لشعوب العالم التي وقفت مع غزة. لقناته Albasyouny TV أكثر من ١٠٠ ألف مشترك، ومن أشهر كليباته «يحياو أولاد بلادي» الذي تجاوز مليوني مشاهدة، و«اليمن خير أمة»، و«علم اليمن يرفرف في سماء غزة».</p>
         <button class="btn btn-ghost copy-btn" type="button" data-copy="bio-ar">{L.t("انسخ النبذة بالعربي", "Copy Arabic bio")}</button>
-        <p id="bio-en" class="bio-en" lang="en">Mohammad Wael Albasyouny is a Palestinian nasheed artist from Gaza. He started on YouTube with “Ya Qamari,” a travel show filmed in Algeria. Since the war began, his songs and videos have documented life in displacement and thanked the peoples who stood with Gaza. His channel, Albasyouny TV, has over 100,000 subscribers; his best-known clips include “The Flag of Algeria Over Gaza,” “The Flag of Yemen Over Gaza” and “Sumud.”</p>
+        <p id="bio-en" class="bio-en" lang="en">Mohammad Wael Albasyouny is a Palestinian nasheed artist from Gaza. He started on YouTube with “Ya Qamari,” a travel show filmed in Algeria. Since the war began, his songs and videos have documented life in displacement and thanked the peoples who stood with Gaza. His channel, Albasyouny TV, has over 100,000 subscribers; his best-known clips include “Yahyaw Ouled Bladi,” with over two million views, “Yemen, the Best of Nations” and “The Flag of Yemen Over Gaza.”</p>
         <button class="btn btn-ghost copy-btn" type="button" data-copy="bio-en">{L.t("انسخ النبذة بالإنجليزي", "Copy English bio")}</button>
       </div>
       <div class="socials reveal" style="--d:300ms">
