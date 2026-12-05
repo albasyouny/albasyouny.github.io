@@ -216,3 +216,41 @@
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+/* Playlist sheets */
+(() => {
+  let current = null, opener = null;
+  const focusables = el => [...el.querySelectorAll('button, a[href]')].filter(n => !n.disabled);
+  const open = (sheet, from) => {
+    current = sheet; opener = from;
+    sheet.classList.add('is-open'); sheet.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sheet-open');
+    sheet.querySelector('.sheet-panel').scrollTop = 0;
+    setTimeout(() => sheet.querySelector('.sheet-close').focus(), 60);
+  };
+  const close = () => {
+    if (!current) return;
+    current.classList.remove('is-open'); current.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('sheet-open');
+    if (opener) opener.focus();
+    current = null;
+  };
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-sheet]');
+    if (t) { const s = document.getElementById(t.dataset.sheet); if (s) open(s, t); return; }
+    if (current && e.target.closest('[data-close]')) close();
+  });
+  document.addEventListener('keydown', e => {
+    if (!current) return;
+    const vm = document.querySelector('.modal.is-open');
+    if (vm) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'Tab') {
+      const f = focusables(current.querySelector('.sheet-panel'));
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+})();

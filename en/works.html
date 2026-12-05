@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=17">
+<link rel="stylesheet" href="../assets/css/style.css?v=18">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohammad Wael Albasyouny","alternateName":"محمد البسيوني","jobTitle":"Nasheed artist","homeLocation":{"@type":"Place","name":"Gaza, Palestine"},"url":"https://albasyouny.github.io/","sameAs":["https://www.youtube.com/@MALBASYOUNY","https://www.facebook.com/ALBASYOUNYM"]}</script>
 </head>
 <body class="page-dark">
@@ -62,144 +62,247 @@
 </section>
 <section class="section pl-section">
   <div class="wrap">
-    <div class="section-head reveal"><h2>Shows and playlists</h2><p>Connected works in one place, to watch in order.</p></div>
-    <div class="pls"><a class="pl reveal" style="--d:0ms" href="https://www.youtube.com/@MALBASYOUNY/playlists" target="_blank" rel="noopener">
+    <div class="section-head reveal"><h2>Shows and playlists</h2><p>Tap any list to learn about it and watch its episodes.</p></div>
+    <div class="pls"><button class="pl reveal" type="button" style="--d:0ms" data-sheet="sheet-qamari" aria-haspopup="dialog">
         <span class="pl-thumb"><img src="../assets/img/pl-qamari.webp" alt="" width="316" height="168" loading="lazy"><span class="pl-count"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h10"/><path d="M17 14.5v5l4-2.5z" fill="currentColor" stroke="none"/></svg><b>27</b> episodes</span></span>
-        <span class="pl-body"><b>The Ya Qamari show</b><small>An artistic tour of Algeria's provinces for the 60th anniversary of independence.</small><span class="pl-open">Open the playlist</span></span>
-      </a><a class="pl reveal" style="--d:110ms" href="https://www.youtube.com/@MALBASYOUNY/playlists" target="_blank" rel="noopener">
+        <span class="pl-body"><b>The Ya Qamari show</b><small>An artistic tour of Algeria's provinces for the 60th anniversary of independence.</small><span class="pl-open">Browse the list</span></span>
+      </button><button class="pl reveal" type="button" style="--d:110ms" data-sheet="sheet-algeria" aria-haspopup="dialog">
         <span class="pl-thumb"><img src="../assets/img/pl-algeria.webp" alt="" width="316" height="168" loading="lazy"><span class="pl-count"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h10"/><path d="M17 14.5v5l4-2.5z" fill="currentColor" stroke="none"/></svg><b>10</b> clips</span></span>
-        <span class="pl-body"><b>Albasyouny sings for Algeria</b><small>Clips for Algeria, its people and its national team.</small><span class="pl-open">Open the playlist</span></span>
-      </a><a class="pl reveal" style="--d:220ms" href="https://www.youtube.com/@MALBASYOUNY/playlists" target="_blank" rel="noopener">
+        <span class="pl-body"><b>Albasyouny sings for Algeria</b><small>Clips for Algeria, its people and its army.</small><span class="pl-open">Browse the list</span></span>
+      </button><button class="pl reveal" type="button" style="--d:220ms" data-sheet="sheet-qatar" aria-haspopup="dialog">
         <span class="pl-thumb"><img src="../assets/img/pl-qatar.webp" alt="" width="316" height="168" loading="lazy"><span class="pl-count"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h10"/><path d="M17 14.5v5l4-2.5z" fill="currentColor" stroke="none"/></svg><b>2</b> clips</span></span>
-        <span class="pl-body"><b>Albasyouny sings for Qatar</b><small>Two clips for the 2022 World Cup in Qatar.</small><span class="pl-open">Open the playlist</span></span>
-      </a></div>
+        <span class="pl-body"><b>Albasyouny sings for Qatar</b><small>Two clips for the 2022 World Cup in Qatar.</small><span class="pl-open">Browse the list</span></span>
+      </button></div>
   </div>
 </section>
+<div class="sheet" id="sheet-qamari" role="dialog" aria-modal="true" aria-labelledby="sheet-qamari-t" aria-hidden="true">
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel">
+    <button class="sheet-close" type="button" data-close aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="sheet-cover"><img src="https://i.ytimg.com/vi/5GUJOtwjcV8/hqdefault.jpg" alt="" width="480" height="360"><span class="sheet-band" aria-hidden="true"></span></div>
+    <div class="sheet-body">
+      <span class="sheet-kicker"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h10"/><path d="M17 14.5v5l4-2.5z" fill="currentColor" stroke="none"/></svg>27 episodes</span>
+      <h3 id="sheet-qamari-t">The Ya Qamari show</h3>
+      <p class="sheet-about">A travel show Mohammad hosted on his channel, documenting his artistic tour of Algeria for the 60th anniversary of independence in 2022. He travelled between provinces, gave concerts, and met the people and their heritage.</p>
+      <h4 class="sheet-sub">From this list</h4><ol class="eps"><li><button class="ep" type="button" data-video="5GUJOtwjcV8" data-title="The Ya Qamari show — Concert in Mostaganem" style="--i:0">
+            <span class="ep-thumb"><img src="https://i.ytimg.com/vi/5GUJOtwjcV8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="ep-play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span></span>
+            <span class="ep-text"><span class="ep-meta"><b class="ep-num">Ep. 16</b><span class="ep-place"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mostaganem</span></span><b class="ep-title">Concert in Mostaganem</b><small>A concert Mohammad gave in Mostaganem during the tour.</small></span>
+          </button></li><li><button class="ep" type="button" data-video="zuO30sVUBHI" data-title="The Ya Qamari show — Zawiya El Hamel" style="--i:1">
+            <span class="ep-thumb"><img src="https://i.ytimg.com/vi/zuO30sVUBHI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="ep-play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span></span>
+            <span class="ep-text"><span class="ep-meta"><b class="ep-num">Ep. 21</b><span class="ep-place"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>M'Sila</span></span><b class="ep-title">Zawiya El Hamel</b><small>A visit to Zawiya El Hamel in M'Sila province.</small></span>
+          </button></li><li><button class="ep" type="button" data-video="wcA-QgQj-iU" data-title="The Ya Qamari show — Annaba" style="--i:2">
+            <span class="ep-thumb"><img src="https://i.ytimg.com/vi/wcA-QgQj-iU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="ep-play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span></span>
+            <span class="ep-text"><span class="ep-meta"><b class="ep-num">Ep. 22</b><span class="ep-place"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Annaba</span></span><b class="ep-title">Annaba</b><small>A tour of Annaba province on the eastern coast.</small></span>
+          </button></li><li><button class="ep" type="button" data-video="7mmJ8jzsDzQ" data-title="The Ya Qamari show — A welcome in Seraïdi" style="--i:3">
+            <span class="ep-thumb"><img src="https://i.ytimg.com/vi/7mmJ8jzsDzQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="ep-play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span></span>
+            <span class="ep-text"><span class="ep-meta"><b class="ep-num">Ep. 24</b><span class="ep-place"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Seraïdi, Annaba</span></span><b class="ep-title">A welcome in Seraïdi</b><small>A visit to Seraïdi and the welcome its people gave him.</small></span>
+          </button></li></ol>
+      <a class="btn btn-primary sheet-yt" href="https://www.youtube.com/@MALBASYOUNY/playlists" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>The full list on YouTube</a>
+    </div>
+  </div>
+</div><div class="sheet" id="sheet-algeria" role="dialog" aria-modal="true" aria-labelledby="sheet-algeria-t" aria-hidden="true">
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel">
+    <button class="sheet-close" type="button" data-close aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="sheet-cover"><img src="https://i.ytimg.com/vi/saAKzWj0V5M/hqdefault.jpg" alt="" width="480" height="360"><span class="sheet-band" aria-hidden="true"></span></div>
+    <div class="sheet-body">
+      <span class="sheet-kicker"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h10"/><path d="M17 14.5v5l4-2.5z" fill="currentColor" stroke="none"/></svg>10 clips</span>
+      <h3 id="sheet-algeria-t">Albasyouny sings for Algeria</h3>
+      <p class="sheet-about">Clips Mohammad sang for Algeria in a Palestinian voice, including the most watched work on his channel.</p>
+      <h4 class="sheet-sub">From this list</h4><ol class="eps"><li><button class="ep" type="button" data-video="saAKzWj0V5M" data-title="Albasyouny sings for Algeria — Yahyaw Ouled Bladi" style="--i:0">
+            <span class="ep-thumb"><img src="https://i.ytimg.com/vi/saAKzWj0V5M/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="ep-play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span></span>
+            <span class="ep-text"><span class="ep-meta"><b class="ep-num">1</b><span class="ep-place"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>An Algerian song</span></span><b class="ep-title">Yahyaw Ouled Bladi</b><small>A beloved Algerian song in a Palestinian voice, his most watched clip.</small></span>
+          </button></li><li><button class="ep" type="button" data-video="WVrwzSr_N1Q" data-title="Albasyouny sings for Algeria — Jayshona Aljazaery" style="--i:1">
+            <span class="ep-thumb"><img src="https://i.ytimg.com/vi/WVrwzSr_N1Q/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="ep-play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span></span>
+            <span class="ep-text"><span class="ep-meta"><b class="ep-num">2</b><span class="ep-place"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>A salute to the army</span></span><b class="ep-title">Jayshona Aljazaery</b><small>A clip saluting Algeria's People's National Army.</small></span>
+          </button></li><li><button class="ep" type="button" data-video="bvWDpSEGDt4" data-title="Albasyouny sings for Algeria — The Flag of Algeria Over Gaza" style="--i:2">
+            <span class="ep-thumb"><img src="https://i.ytimg.com/vi/bvWDpSEGDt4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="ep-play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span></span>
+            <span class="ep-text"><span class="ep-meta"><b class="ep-num">3</b><span class="ep-place"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>From Gaza</span></span><b class="ep-title">The Flag of Algeria Over Gaza</b><small>A thank-you from Gaza to Algeria and its people.</small></span>
+          </button></li></ol>
+      <a class="btn btn-primary sheet-yt" href="https://www.youtube.com/@MALBASYOUNY/playlists" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>The full list on YouTube</a>
+    </div>
+  </div>
+</div><div class="sheet" id="sheet-qatar" role="dialog" aria-modal="true" aria-labelledby="sheet-qatar-t" aria-hidden="true">
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel">
+    <button class="sheet-close" type="button" data-close aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="sheet-cover"><img src="../assets/img/pl-qatar.webp" alt="" width="480" height="360"><span class="sheet-band" aria-hidden="true"></span></div>
+    <div class="sheet-body">
+      <span class="sheet-kicker"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h10"/><path d="M17 14.5v5l4-2.5z" fill="currentColor" stroke="none"/></svg>2 clips</span>
+      <h3 id="sheet-qatar-t">Albasyouny sings for Qatar</h3>
+      <p class="sheet-about">Two clips Mohammad sang to celebrate Qatar hosting the 2022 World Cup, including “Ya Habiba Ya Qatar.”</p>
+      <p class="sheet-empty">The clips in this list are on YouTube.</p>
+      <a class="btn btn-primary sheet-yt" href="https://www.youtube.com/@MALBASYOUNY/playlists" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>The full list on YouTube</a>
+    </div>
+  </div>
+</div>
 <section class="section">
   <div class="wrap">
     <div class="section-head reveal"><h2>All works</h2></div>
     <div class="filters tabs reveal" role="group" aria-label="Filter works"><button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="homeland" aria-pressed="false">Songs of home</button><button class="filter" type="button" data-filter="nations" aria-pressed="false">Messages to nations</button><button class="filter" type="button" data-filter="world" aria-pressed="false">World languages</button><button class="filter" type="button" data-filter="diary" aria-pressed="false">Gaza diaries</button><button class="filter" type="button" data-filter="qamari" aria-pressed="false">Ya Qamari</button></div>
     <p class="sr-only filter-status" role="status" aria-live="polite"></p>
     <div class="works">
-      <article class="work reveal" data-cat="homeland" style="--d:0ms">
+      <article class="work reveal" data-cat="nations" style="--d:0ms">
+      <button class="video" type="button" data-video="saAKzWj0V5M" data-title="Yahyaw Ouled Bladi" aria-label="Play: Yahyaw Ouled Bladi">
+        <img src="https://i.ytimg.com/vi/saAKzWj0V5M/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/saAKzWj0V5M/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+        <span class="fallback-title" aria-hidden="true">Yahyaw Ouled Bladi</span>
+        <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
+      </button>
+      <div><h3>Yahyaw Ouled Bladi</h3><span class="tag">Messages to nations</span></div>
+    </article><article class="work reveal" data-cat="nations" style="--d:110ms">
+      <button class="video" type="button" data-video="o8I-kRB8aUA" data-title="Yemen, the Best of Nations" aria-label="Play: Yemen, the Best of Nations">
+        <img src="https://i.ytimg.com/vi/o8I-kRB8aUA/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/o8I-kRB8aUA/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+        <span class="fallback-title" aria-hidden="true">Yemen, the Best of Nations</span>
+        <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
+      </button>
+      <div><h3>Yemen, the Best of Nations</h3><span class="tag">Messages to nations</span></div>
+    </article><article class="work reveal" data-cat="nations" style="--d:220ms">
+      <button class="video" type="button" data-video="WVrwzSr_N1Q" data-title="Jayshona Aljazaery" aria-label="Play: Jayshona Aljazaery">
+        <img src="https://i.ytimg.com/vi/WVrwzSr_N1Q/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/WVrwzSr_N1Q/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+        <span class="fallback-title" aria-hidden="true">Jayshona Aljazaery</span>
+        <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
+      </button>
+      <div><h3>Jayshona Aljazaery</h3><span class="tag">Messages to nations</span></div>
+    </article><article class="work reveal" data-cat="homeland" style="--d:0ms">
+      <button class="video" type="button" data-video="UNnqyDgEvlY" data-title="Mawwal: Mother, Bid Me Farewell" aria-label="Play: Mawwal: Mother, Bid Me Farewell">
+        <img src="https://i.ytimg.com/vi/UNnqyDgEvlY/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/UNnqyDgEvlY/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+        <span class="fallback-title" aria-hidden="true">Mawwal: Mother, Bid Me Farewell</span>
+        <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
+      </button>
+      <div><h3>Mawwal: Mother, Bid Me Farewell</h3><span class="tag">Songs of home</span></div>
+    </article><article class="work reveal" data-cat="nations" style="--d:110ms">
+      <button class="video" type="button" data-video="cGuALYrugpU" data-title="Proud Yemen" aria-label="Play: Proud Yemen">
+        <img src="https://i.ytimg.com/vi/cGuALYrugpU/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/cGuALYrugpU/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+        <span class="fallback-title" aria-hidden="true">Proud Yemen</span>
+        <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
+      </button>
+      <div><h3>Proud Yemen</h3><span class="tag">Messages to nations</span></div>
+    </article><article class="work reveal" data-cat="homeland" style="--d:220ms">
       <button class="video" type="button" data-video="CVwDsbOeKno" data-title="Sumud" aria-label="Play: Sumud">
         <img src="https://i.ytimg.com/vi/CVwDsbOeKno/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/CVwDsbOeKno/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">Sumud</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>Sumud</h3><span class="tag">Songs of home</span></div>
-    </article><article class="work reveal" data-cat="nations" style="--d:110ms">
+    </article><article class="work reveal" data-cat="nations" style="--d:0ms">
       <button class="video" type="button" data-video="04SxpAon_rk" data-title="The Flag of Yemen Over Gaza" aria-label="Play: The Flag of Yemen Over Gaza">
         <img src="https://i.ytimg.com/vi/04SxpAon_rk/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/04SxpAon_rk/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">The Flag of Yemen Over Gaza</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>The Flag of Yemen Over Gaza</h3><span class="tag">Messages to nations</span></div>
-    </article><article class="work reveal" data-cat="nations" style="--d:220ms">
+    </article><article class="work reveal" data-cat="nations" style="--d:110ms">
       <button class="video" type="button" data-video="uFkPhUFpXhg" data-title="A Message to Beloved Yemen" aria-label="Play: A Message to Beloved Yemen">
         <img src="https://i.ytimg.com/vi/uFkPhUFpXhg/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/uFkPhUFpXhg/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">A Message to Beloved Yemen</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>A Message to Beloved Yemen</h3><span class="tag">Messages to nations</span></div>
-    </article><article class="work reveal" data-cat="world" style="--d:0ms">
+    </article><article class="work reveal" data-cat="world" style="--d:220ms">
       <button class="video" type="button" data-video="XZURilQoD7A" data-title="Ireland&#x27;s Call" aria-label="Play: Ireland&#x27;s Call">
         <img src="https://i.ytimg.com/vi/XZURilQoD7A/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/XZURilQoD7A/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">Ireland&#x27;s Call</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>Ireland&#x27;s Call</h3><span class="tag">World languages</span></div>
-    </article><article class="work reveal" data-cat="homeland" style="--d:110ms">
+    </article><article class="work reveal" data-cat="homeland" style="--d:0ms">
       <button class="video" type="button" data-video="gzq7WMqZiDc" data-title="Jabalia, Hold On" aria-label="Play: Jabalia, Hold On">
         <img src="https://i.ytimg.com/vi/gzq7WMqZiDc/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/gzq7WMqZiDc/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">Jabalia, Hold On</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>Jabalia, Hold On</h3><span class="tag">Songs of home</span></div>
-    </article><article class="work reveal" data-cat="nations" style="--d:220ms">
+    </article><article class="work reveal" data-cat="nations" style="--d:110ms">
       <button class="video" type="button" data-video="bvWDpSEGDt4" data-title="The Flag of Algeria Over Gaza" aria-label="Play: The Flag of Algeria Over Gaza">
         <img src="https://i.ytimg.com/vi/bvWDpSEGDt4/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/bvWDpSEGDt4/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">The Flag of Algeria Over Gaza</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>The Flag of Algeria Over Gaza</h3><span class="tag">Messages to nations</span></div>
-    </article><article class="work reveal" data-cat="nations" style="--d:0ms">
+    </article><article class="work reveal" data-cat="nations" style="--d:220ms">
       <button class="video" type="button" data-video="p8JBPt8sw8M" data-title="The Flag of Oman Over Gaza" aria-label="Play: The Flag of Oman Over Gaza">
         <img src="https://i.ytimg.com/vi/p8JBPt8sw8M/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/p8JBPt8sw8M/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">The Flag of Oman Over Gaza</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>The Flag of Oman Over Gaza</h3><span class="tag">Messages to nations</span></div>
-    </article><article class="work reveal" data-cat="world" style="--d:110ms">
+    </article><article class="work reveal" data-cat="world" style="--d:0ms">
       <button class="video" type="button" data-video="L1uNAbseTtg" data-title="Shosholoza" aria-label="Play: Shosholoza">
         <img src="https://i.ytimg.com/vi/L1uNAbseTtg/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/L1uNAbseTtg/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">Shosholoza</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>Shosholoza</h3><span class="tag">World languages</span></div>
-    </article><article class="work reveal" data-cat="homeland" style="--d:220ms">
+    </article><article class="work reveal" data-cat="homeland" style="--d:110ms">
       <button class="video" type="button" data-video="e6ZRNXVrtzw" data-title="All My Memories" aria-label="Play: All My Memories">
         <img src="https://i.ytimg.com/vi/e6ZRNXVrtzw/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/e6ZRNXVrtzw/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">All My Memories</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>All My Memories</h3><span class="tag">Songs of home</span></div>
-    </article><article class="work reveal" data-cat="nations" style="--d:0ms">
+    </article><article class="work reveal" data-cat="nations" style="--d:220ms">
       <button class="video" type="button" data-video="dAPa-AEI0z8" data-title="Yemen, Once Again" aria-label="Play: Yemen, Once Again">
         <img src="https://i.ytimg.com/vi/dAPa-AEI0z8/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/dAPa-AEI0z8/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">Yemen, Once Again</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>Yemen, Once Again</h3><span class="tag">Messages to nations</span></div>
-    </article><article class="work reveal" data-cat="world" style="--d:110ms">
+    </article><article class="work reveal" data-cat="world" style="--d:0ms">
       <button class="video" type="button" data-video="wEZ4g2xC6Ak" data-title="Pakistan &amp; Afghanistan" aria-label="Play: Pakistan &amp; Afghanistan">
         <img src="https://i.ytimg.com/vi/wEZ4g2xC6Ak/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/wEZ4g2xC6Ak/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">Pakistan &amp; Afghanistan</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>Pakistan &amp; Afghanistan</h3><span class="tag">World languages</span></div>
-    </article><article class="work reveal" data-cat="homeland" style="--d:220ms">
+    </article><article class="work reveal" data-cat="homeland" style="--d:110ms">
       <button class="video" type="button" data-video="bBbKYY7op60" data-title="Forgive Me, My Friends" aria-label="Play: Forgive Me, My Friends">
         <img src="https://i.ytimg.com/vi/bBbKYY7op60/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/bBbKYY7op60/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">Forgive Me, My Friends</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>Forgive Me, My Friends</h3><span class="tag">Songs of home</span></div>
-    </article><article class="work reveal" data-cat="diary" style="--d:0ms">
+    </article><article class="work reveal" data-cat="diary" style="--d:220ms">
       <button class="video" type="button" data-video="JYf0v8ZSWKM" data-title="Did Our Tent Flood?" aria-label="Play: Did Our Tent Flood?">
         <img src="https://i.ytimg.com/vi/JYf0v8ZSWKM/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/JYf0v8ZSWKM/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">Did Our Tent Flood?</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>Did Our Tent Flood?</h3><span class="tag">Gaza diaries</span></div>
-    </article><article class="work reveal" data-cat="diary" style="--d:110ms">
+    </article><article class="work reveal" data-cat="diary" style="--d:0ms">
       <button class="video" type="button" data-video="igAeY0v1eA4" data-title="The Famine Taught Us to Farm" aria-label="Play: The Famine Taught Us to Farm">
         <img src="https://i.ytimg.com/vi/igAeY0v1eA4/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/igAeY0v1eA4/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">The Famine Taught Us to Farm</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>The Famine Taught Us to Farm</h3><span class="tag">Gaza diaries</span></div>
-    </article><article class="work reveal" data-cat="diary" style="--d:220ms">
+    </article><article class="work reveal" data-cat="diary" style="--d:110ms">
       <button class="video" type="button" data-video="27XGbll17NQ" data-title="Yemeni Basbas in Gaza" aria-label="Play: Yemeni Basbas in Gaza">
         <img src="https://i.ytimg.com/vi/27XGbll17NQ/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/27XGbll17NQ/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">Yemeni Basbas in Gaza</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>Yemeni Basbas in Gaza</h3><span class="tag">Gaza diaries</span></div>
-    </article><article class="work reveal" data-cat="qamari" style="--d:0ms">
+    </article><article class="work reveal" data-cat="qamari" style="--d:220ms">
       <button class="video" type="button" data-video="7mmJ8jzsDzQ" data-title="Ya Qamari, Ep. 24: Seraïdi" aria-label="Play: Ya Qamari, Ep. 24: Seraïdi">
         <img src="https://i.ytimg.com/vi/7mmJ8jzsDzQ/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/7mmJ8jzsDzQ/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">Ya Qamari, Ep. 24: Seraïdi</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>Ya Qamari, Ep. 24: Seraïdi</h3><span class="tag">Ya Qamari</span></div>
-    </article><article class="work reveal" data-cat="qamari" style="--d:110ms">
+    </article><article class="work reveal" data-cat="qamari" style="--d:0ms">
       <button class="video" type="button" data-video="wcA-QgQj-iU" data-title="Ya Qamari, Ep. 22: Annaba" aria-label="Play: Ya Qamari, Ep. 22: Annaba">
         <img src="https://i.ytimg.com/vi/wcA-QgQj-iU/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/wcA-QgQj-iU/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">Ya Qamari, Ep. 22: Annaba</span>
         <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
       </button>
       <div><h3>Ya Qamari, Ep. 22: Annaba</h3><span class="tag">Ya Qamari</span></div>
+    </article><article class="work reveal" data-cat="qamari" style="--d:110ms">
+      <button class="video" type="button" data-video="5GUJOtwjcV8" data-title="Ya Qamari, Ep. 16: Mostaganem" aria-label="Play: Ya Qamari, Ep. 16: Mostaganem">
+        <img src="https://i.ytimg.com/vi/5GUJOtwjcV8/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/5GUJOtwjcV8/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+        <span class="fallback-title" aria-hidden="true">Ya Qamari, Ep. 16: Mostaganem</span>
+        <span class="play"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg></span>
+      </button>
+      <div><h3>Ya Qamari, Ep. 16: Mostaganem</h3><span class="tag">Ya Qamari</span></div>
     </article><article class="work reveal" data-cat="qamari" style="--d:220ms">
       <button class="video" type="button" data-video="zuO30sVUBHI" data-title="Ya Qamari, Ep. 21: M&#x27;Sila" aria-label="Play: Ya Qamari, Ep. 21: M&#x27;Sila">
         <img src="https://i.ytimg.com/vi/zuO30sVUBHI/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/zuO30sVUBHI/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
@@ -244,6 +347,6 @@
   </div>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="../assets/js/main.js?v=17"></script>
+<script src="../assets/js/main.js?v=18"></script>
 </body>
 </html>

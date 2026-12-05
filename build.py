@@ -16,7 +16,7 @@ PHONE_TEL = "+972599853985"
 WHATSAPP = "https://wa.me/972599853985"
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "17"  # bump to make browsers fetch the new CSS/JS
+V = "18"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -29,10 +29,16 @@ ICON_MIC = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" f
 ICON_CAP = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
 ICON_HEART = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'
 ICON_LIST = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h10"/><path d="M17 14.5v5l4-2.5z" fill="currentColor" stroke="none"/></svg>'
+ICON_PIN = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
 ICON_HOME = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg>'
 
 # Real videos from the YouTube channel: (id, Arabic title, English title, category)
 WORKS = [
+    ("saAKzWj0V5M", "يحياو أولاد بلادي", "Yahyaw Ouled Bladi", "nations"),
+    ("o8I-kRB8aUA", "اليمن خير أمة", "Yemen, the Best of Nations", "nations"),
+    ("WVrwzSr_N1Q", "جيشنا الجزائري", "Jayshona Aljazaery", "nations"),
+    ("UNnqyDgEvlY", "موال يا إمي ودعيني", "Mawwal: Mother, Bid Me Farewell", "homeland"),
+    ("cGuALYrugpU", "اليمن الشامخة", "Proud Yemen", "nations"),
     ("CVwDsbOeKno", "صمود — Sumud", "Sumud", "homeland"),
     ("04SxpAon_rk", "علم اليمن يرفرف في سماء غزة", "The Flag of Yemen Over Gaza", "nations"),
     ("uFkPhUFpXhg", "رسالة لليمن الحبيب", "A Message to Beloved Yemen", "nations"),
@@ -50,9 +56,11 @@ WORKS = [
     ("27XGbll17NQ", "البسباس اليمني في غزة", "Yemeni Basbas in Gaza", "diary"),
     ("7mmJ8jzsDzQ", "ياقمري — الحلقة 24: زيارة واستقبال سرايدي", "Ya Qamari, Ep. 24: Seraïdi", "qamari"),
     ("wcA-QgQj-iU", "ياقمري — الحلقة 22: ولاية عنابة", "Ya Qamari, Ep. 22: Annaba", "qamari"),
+    ("5GUJOtwjcV8", "ياقمري — الحلقة 16: حفلة مستغانم", "Ya Qamari, Ep. 16: Mostaganem", "qamari"),
     ("zuO30sVUBHI", "ياقمري — الحلقة 21: زاوية الهامل بالمسيلة", "Ya Qamari, Ep. 21: M'Sila", "qamari"),
 ]
-SELECTED = [WORKS[i] for i in (5, 1, 6, 2, 9, 3, 0, 7, 4)]
+BY_ID = {w[0]: w for w in WORKS}
+SELECTED = [BY_ID[i] for i in ("saAKzWj0V5M", "o8I-kRB8aUA", "WVrwzSr_N1Q", "04SxpAon_rk", "UNnqyDgEvlY", "uFkPhUFpXhg", "cGuALYrugpU", "bvWDpSEGDt4", "CVwDsbOeKno")]
 CATS = {
     "ar": {"homeland": "كليبات الوطن", "nations": "رسائل للشعوب", "world": "بلغات العالم", "diary": "يوميات غزة", "qamari": "برنامج ياقمري"},
     "en": {"homeland": "Songs of home", "nations": "Messages to nations", "world": "World languages", "diary": "Gaza diaries", "qamari": "Ya Qamari"},
@@ -394,26 +402,78 @@ def works_page(L):
 
 
 PLAYLISTS = [
-    ("qamari", "برنامج ياقمري", "The Ya Qamari show", 27, "حلقة", "episodes",
-     "جولة فنية في ولايات الجزائر بمناسبة ستينية الاستقلال.", "An artistic tour of Algeria's provinces for the 60th anniversary of independence."),
-    ("algeria", "البسيوني يُنشد للجزائر", "Albasyouny sings for Algeria", 10, "كليبات", "clips",
-     "أناشيد للجزائر وشعبها ومنتخبها.", "Clips for Algeria, its people and its national team."),
-    ("qatar", "البسيوني يُنشد لقطر", "Albasyouny sings for Qatar", 2, "كليبان", "clips",
-     "كليبان بمناسبة كأس العالم قطر 2022.", "Two clips for the 2022 World Cup in Qatar."),
+    {"key": "qamari", "ar": "برنامج ياقمري", "en": "The Ya Qamari show", "n": 27, "unit": ("حلقة", "episodes"),
+     "short": ("جولة فنية في ولايات الجزائر بمناسبة ستينية الاستقلال.", "An artistic tour of Algeria's provinces for the 60th anniversary of independence."),
+     "about": ("برنامج سفر قدّمه محمد على قناته، وثّق فيه جولته الفنية في الجزائر بمناسبة الذكرى الستين للاستقلال عام 2022. تنقّل فيه بين الولايات، وأحيا حفلات، والتقى أهلها وتعرّف إلى تراثها.",
+               "A travel show Mohammad hosted on his channel, documenting his artistic tour of Algeria for the 60th anniversary of independence in 2022. He travelled between provinces, gave concerts, and met the people and their heritage."),
+     "eps": [
+        ("5GUJOtwjcV8", "16", ("حفلة مستغانم", "Concert in Mostaganem"), ("مستغانم", "Mostaganem"), ("حفلة أحياها محمد في مدينة مستغانم ضمن جولته.", "A concert Mohammad gave in Mostaganem during the tour.")),
+        ("zuO30sVUBHI", "21", ("زاوية الهامل", "Zawiya El Hamel"), ("المسيلة", "M'Sila"), ("زيارة إلى زاوية الهامل في ولاية المسيلة.", "A visit to Zawiya El Hamel in M'Sila province.")),
+        ("wcA-QgQj-iU", "22", ("ولاية عنابة", "Annaba"), ("عنابة", "Annaba"), ("جولة في ولاية عنابة على الساحل الشرقي.", "A tour of Annaba province on the eastern coast.")),
+        ("7mmJ8jzsDzQ", "24", ("زيارة واستقبال سرايدي", "A welcome in Seraïdi"), ("سرايدي، عنابة", "Seraïdi, Annaba"), ("زيارة إلى سرايدي واستقبال أهلها له.", "A visit to Seraïdi and the welcome its people gave him.")),
+     ]},
+    {"key": "algeria", "ar": "البسيوني يُنشد للجزائر", "en": "Albasyouny sings for Algeria", "n": 10, "unit": ("كليبات", "clips"),
+     "short": ("كليبات للجزائر وشعبها وجيشها.", "Clips for Algeria, its people and its army."),
+     "about": ("كليبات أنشدها محمد للجزائر بصوت فلسطيني، ومنها أكثر أعماله مشاهدة على القناة.",
+               "Clips Mohammad sang for Algeria in a Palestinian voice, including the most watched work on his channel."),
+     "eps": [
+        ("saAKzWj0V5M", "", ("يحياو أولاد بلادي", "Yahyaw Ouled Bladi"), ("أغنية جزائرية", "An Algerian song"), ("أجمل أغنية جزائرية بصوت فلسطيني، وأكثر كليباته مشاهدة.", "A beloved Algerian song in a Palestinian voice, his most watched clip.")),
+        ("WVrwzSr_N1Q", "", ("جيشنا الجزائري", "Jayshona Aljazaery"), ("تحية للجيش", "A salute to the army"), ("كليب يحيّي فيه الجيش الوطني الشعبي الجزائري.", "A clip saluting Algeria's People's National Army.")),
+        ("bvWDpSEGDt4", "", ("علم الجزائر يرفرف في سماء غزة", "The Flag of Algeria Over Gaza"), ("من غزة", "From Gaza"), ("رسالة شكر من غزة إلى الجزائر وشعبها.", "A thank-you from Gaza to Algeria and its people.")),
+     ]},
+    {"key": "qatar", "ar": "البسيوني يُنشد لقطر", "en": "Albasyouny sings for Qatar", "n": 2, "unit": ("كليبان", "clips"),
+     "short": ("كليبان بمناسبة كأس العالم قطر 2022.", "Two clips for the 2022 World Cup in Qatar."),
+     "about": ("كليبان أنشدهما محمد احتفاءً باستضافة قطر لكأس العالم 2022، ومنهما «يا حبيبة يا قطر».",
+               "Two clips Mohammad sang to celebrate Qatar hosting the 2022 World Cup, including “Ya Habiba Ya Qatar.”"),
+     "eps": []},
 ]
 
 
 def playlists(L):
-    cards = "".join(f'''<a class="pl reveal" style="--d:{i*110}ms" href="{YT}/playlists" target="_blank" rel="noopener">
-        <span class="pl-thumb"><img src="{L.prefix}assets/img/pl-{key}.webp" alt="" width="316" height="168" loading="lazy"><span class="pl-count">{ICON_LIST}<b>{n}</b> {L.t(unit_ar, unit_en)}</span></span>
-        <span class="pl-body"><b>{L.t(ar, en)}</b><small>{L.t(d_ar, d_en)}</small><span class="pl-open">{L.t("افتح قائمة التشغيل", "Open the playlist")}</span></span>
-      </a>''' for i, (key, ar, en, n, unit_ar, unit_en, d_ar, d_en) in enumerate(PLAYLISTS))
+    cards, sheets = [], []
+    for i, pl in enumerate(PLAYLISTS):
+        k = pl["key"]
+        title = L.t(pl["ar"], pl["en"])
+        unit = L.t(*pl["unit"])
+        img = f'{L.prefix}assets/img/pl-{k}.webp'
+        cover = f'https://i.ytimg.com/vi/{pl["eps"][0][0]}/hqdefault.jpg' if pl["eps"] else img
+        cards.append(f'''<button class="pl reveal" type="button" style="--d:{i*110}ms" data-sheet="sheet-{k}" aria-haspopup="dialog">
+        <span class="pl-thumb"><img src="{img}" alt="" width="316" height="168" loading="lazy"><span class="pl-count">{ICON_LIST}<b>{pl["n"]}</b> {unit}</span></span>
+        <span class="pl-body"><b>{title}</b><small>{L.t(*pl["short"])}</small><span class="pl-open">{L.t("استعرض القائمة", "Browse the list")}</span></span>
+      </button>''')
+        eps = ""
+        for j, (vid, num, t, place, blurb) in enumerate(pl["eps"]):
+            label = num if num else str(j + 1)
+            et = L.t(*t)
+            eps += f'''<li><button class="ep" type="button" data-video="{vid}" data-title="{esc(title + ' — ' + et)}" style="--i:{j}">
+            <span class="ep-thumb"><img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="ep-play">{PLAY}</span></span>
+            <span class="ep-text"><span class="ep-meta"><b class="ep-num">{(L.t("الحلقة ", "Ep. ") + label) if num else label}</b><span class="ep-place">{ICON_PIN}{L.t(*place)}</span></span><b class="ep-title">{et}</b><small>{L.t(*blurb)}</small></span>
+          </button></li>'''
+        if not eps:
+            eps_html = f'<p class="sheet-empty">{L.t("كليبات هذه القائمة متاحة على يوتيوب.", "The clips in this list are on YouTube.")}</p>'
+        else:
+            eps_html = f'<h4 class="sheet-sub">{L.t("من حلقات القائمة", "From this list") if k == "qamari" else L.t("من كليبات القائمة", "From this list")}</h4><ol class="eps">{eps}</ol>'
+        sheets.append(f'''<div class="sheet" id="sheet-{k}" role="dialog" aria-modal="true" aria-labelledby="sheet-{k}-t" aria-hidden="true">
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel">
+    <button class="sheet-close" type="button" data-close aria-label="{L.t("إغلاق", "Close")}">{CLOSE}</button>
+    <div class="sheet-cover"><img src="{cover}" alt="" width="480" height="360"><span class="sheet-band" aria-hidden="true"></span></div>
+    <div class="sheet-body">
+      <span class="sheet-kicker">{ICON_LIST}{pl["n"]} {unit}</span>
+      <h3 id="sheet-{k}-t">{title}</h3>
+      <p class="sheet-about">{L.t(*pl["about"])}</p>
+      {eps_html}
+      <a class="btn btn-primary sheet-yt" href="{YT}/playlists" target="_blank" rel="noopener">{ICON_YT}{L.t("القائمة كاملة على يوتيوب", "The full list on YouTube")}</a>
+    </div>
+  </div>
+</div>''')
     return f'''<section class="section pl-section">
   <div class="wrap">
-    <div class="section-head reveal"><h2>{L.t("البرامج وقوائم التشغيل", "Shows and playlists")}</h2><p>{L.t("أعمال متصلة في مكان واحد، لمشاهدتها بالترتيب.", "Connected works in one place, to watch in order.")}</p></div>
-    <div class="pls">{cards}</div>
+    <div class="section-head reveal"><h2>{L.t("البرامج وقوائم التشغيل", "Shows and playlists")}</h2><p>{L.t("اضغط على أي قائمة لتتعرّف إليها وتشاهد حلقاتها.", "Tap any list to learn about it and watch its episodes.")}</p></div>
+    <div class="pls">{"".join(cards)}</div>
   </div>
-</section>'''
+</section>
+{"".join(sheets)}'''
 
 
 def support(L):
