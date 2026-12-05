@@ -183,7 +183,7 @@
         }
       }
     });
-    if (status) status.textContent = isEn ? `${shown} works` : `${shown} عمل`;
+    if (status) status.textContent = isEn ? `${shown} works` : `عدد الأعمال: ${shown}`;
   }));
 
   /* Copy bio (press kit) */

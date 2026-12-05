@@ -599,3 +599,5 @@ html.is-loaded[dir="ltr"] .is-live .hero-name .line > span, html.is-loaded[dir="
 [dir="ltr"] .hero-name { letter-spacing: -.01em; }
 [dir="ltr"] body, [dir="ltr"] .hero-text, [dir="ltr"] .page-lead { line-height: 1.7; }
 [dir="ltr"] .vinyl-label b { font-size: calc(var(--sz) * .042); }
+.stat strong.stat-word { font-size: 1.55rem; }
+@media (max-width: 640px) { .stat strong.stat-word { font-size: 1.25rem; } }
