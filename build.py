@@ -14,9 +14,10 @@ EMAIL = "waelsrs@hotmail.com"
 PHONE_DISPLAY = "+972 59-985-3985"
 PHONE_TEL = "+972599853985"
 WHATSAPP = "https://wa.me/972599853985"
+JOIN = "https://www.youtube.com/channel/UCNi_lhW-pNnd6ahJK6YgCfQ/join"
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "26"  # bump to make browsers fetch the new CSS/JS
+V = "27"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -39,7 +40,7 @@ WORKS = [
     ("WVrwzSr_N1Q", "جيشنا الجزائري", "Jayshona Aljazaery", "nations"),
     ("UNnqyDgEvlY", "موال يا إمي ودعيني", "Mawwal: Mother, Bid Me Farewell", "homeland"),
     ("cGuALYrugpU", "اليمن الشامخة", "Proud Yemen", "nations"),
-    ("CVwDsbOeKno", "صمود — Sumud", "Sumud", "homeland"),
+    ("CVwDsbOeKno", "صمود — Sumud", "Sumud", "nations"),
     ("04SxpAon_rk", "علم اليمن يرفرف في سماء غزة", "The Flag of Yemen Over Gaza", "nations"),
     ("uFkPhUFpXhg", "رسالة لليمن الحبيب", "A Message to Beloved Yemen", "nations"),
     ("XZURilQoD7A", "Ireland's Call", "Ireland's Call", "world"),
@@ -50,7 +51,16 @@ WORKS = [
     ("e6ZRNXVrtzw", "كل ذكرياتي", "All My Memories", "homeland"),
     ("dAPa-AEI0z8", "اليمن.. من جديد", "Yemen, Once Again", "nations"),
     ("wEZ4g2xC6Ak", "Pakistan & Afghanistan", "Pakistan & Afghanistan", "world"),
-    ("bBbKYY7op60", "سامحوني أصدقائي", "Forgive Me, My Friends", "homeland"),
+    ("bBbKYY7op60", "سامحوني أصدقائي", "Forgive Me, My Friends", "diary"),
+    ("ZMdrh_Hm5hE", "أهوى اليمن", "I Love Yemen", "nations"),
+    ("XgaL_tqAaDs", "رانا معاك يالخضرا 2022", "Rana M'ak Ya Lakhdra 2022", "nations"),
+    ("4E38KQyj830", "الطيارة الصفراء 2022", "The Yellow Plane 2022", "nations"),
+    ("EghL_e1bZ7w", "حب الجزائر", "7ob Aljazaer", "nations"),
+    ("0j2M_FbtZfg", "جاي الجزائر", "Jay Aljazaer", "nations"),
+    ("3_2Fza7dNZ8", "إن الجزائر في أحوالها عجب", "Algeria Is a Wonder", "nations"),
+    ("sYAGLTPjP6k", "ارفع راسك لفوق — من حفلة مستغانم", "Raise Your Head High, live in Mostaganem", "nations"),
+    ("4epORCkMnuU", "يا حبيبة يا قطر 2022", "Ya Habiba Ya Qatar 2022", "nations"),
+    ("9ZV5N1ZPRTg", "أحلى قطر 2022", "Ahla Qatar 2022", "nations"),
     ("JYf0v8ZSWKM", "هل غرقت خيمتنا؟", "Did Our Tent Flood?", "diary"),
     ("igAeY0v1eA4", "بسبب المجاعة تعلّمنا الزراعة", "The Famine Taught Us to Farm", "diary"),
     ("27XGbll17NQ", "البسباس اليمني في غزة", "Yemeni Basbas in Gaza", "diary"),
@@ -185,7 +195,7 @@ def page(L, fn, title, description, body, body_class="", preload_hero=False):
 <a class="skip" href="#main">{L.t("انتقل إلى المحتوى", "Skip to content")}</a>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand brand-kashida" href="index.html" aria-label="{L.t("البسيوني، الصفحة الرئيسية", "Albasyouny, home")}" lang="ar">البسيـــــوني</a>
+    <a class="brand brand-kashida" href="index.html" aria-label="{L.t("البسيوني، الصفحة الرئيسية", "Albasyouny, home")}">{L.t("البسيـــــوني", "Albasyouny")}</a>
     <nav aria-label="{L.t('القائمة الرئيسية', 'Main menu')}"><ul class="nav-links" id="menu">
 {links}
     </ul></nav>
@@ -314,6 +324,7 @@ def home(L):
       <div class="support-band-actions">
         <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">{L.t("تبرّع الآن", "Donate now")}</a>
         <small>{L.t("التبرّع آمن عبر GoFundMe", "Secure donation through GoFundMe")}</small>
+        <a class="band-join" href="{JOIN}" target="_blank" rel="noopener">{ICON_HEART}{L.t("أو انضم إلى عضوية القناة على يوتيوب", "or become a member of the YouTube channel")}</a>
       </div>
     </div>
   </div>
@@ -325,10 +336,56 @@ STORY_COUNTRIES = [('فلسطين', 'Palestine'), ('الجزائر', 'Algeria'),
 STORY_P = [('أنا المنشد محمد وائل البسيوني. بدأت موهبتي ومسيرتي الفنية في الخامسة من عمري بكليب «على الحدود» عام 2014، الذي انتشر انتشارًا واسعًا محليًا وفي الوطن العربي والإسلامي.', "I'm the nasheed artist Mohammad Wael Albasyouny. My talent and my artistic journey began when I was five, with the clip “On the Border” in 2014, which spread widely in Palestine and across the Arab and Muslim world."), ('ومنذ تلك الفترة حتى بداية الحرب على غزة عام 2023، أنتجتُ أكثر من 75 كليبًا وطنيًا فلسطينيًا وعربيًا وإسلاميًا؛ أنشدتُ فيها لفلسطين عشرات الكليبات، وكذلك للجزائر والأردن ومصر والعراق والسعودية والكويت وقطر وعُمان واليمن وتونس والمغرب وموريتانيا والصومال وباكستان وأفغانستان وإندونيسيا وجنوب أفريقيا وإيرلندا وغيرها.', 'From then until the war on Gaza began in 2023, I produced more than 75 national clips, Palestinian, Arab and Islamic. I sang dozens of clips for Palestine, and for Algeria, Jordan, Egypt, Iraq, Saudi Arabia, Kuwait, Qatar, Oman, Yemen, Tunisia, Morocco, Mauritania, Somalia, Pakistan, Afghanistan, Indonesia, South Africa, Ireland and more.'), ('تُوِّجت مسيرتي بعدد من الجوائز المحلية، وبالمشاركة في احتفالات وفعاليات وطنية في غزة وخارجها، في قطر والجزائر ومصر. وتلقّيتُ دعوات كثيرة للمشاركة في احتفالات في الإمارات والأردن ولبنان والهند وغيرها، لكن الحصار المفروض على غزة وإغلاق المعبر حالا دون مغادرتي لها.', 'My journey has been crowned with local awards and with performances at national celebrations and events in Gaza and abroad, in Qatar, Algeria and Egypt. I received many invitations to perform in the UAE, Jordan, Lebanon, India and elsewhere, but the siege on Gaza and the closed crossing kept me from leaving.'), ('ومع بداية الحرب على غزة عام 2023 أنجزتُ آخر كليباتي: «نزحنا على الحدود» و«غزاوي» و«كل ذكرياتي» و«جباليا اصمدي»، وكليبات كثيرة تضامنًا مع الشعوب العربية. ومع بلوغي السابعة عشرة بدأت مرحلة فنية جديدة من حياتي، بعد أن ودّعتُ الطفولة وأصبحتُ شابًا.', 'When the war on Gaza began in 2023, I completed my latest clips: “We Were Displaced to the Border,” “Ghazzawi,” “All My Memories” and “Jabalia, Hold On,” along with many clips in solidarity with Arab nations. Now, at seventeen, a new artistic chapter of my life has begun, as I leave childhood behind and become a young man.'), ('يمكنكم متابعة قناتي على يوتيوب «البسيوني تي في» لمشاهدة أعمالي السابقة، والقادمة قريبًا بإذن الله.', 'Follow my YouTube channel, Albasyouny TV, to watch my earlier work, and new work coming soon, God willing.')]
 
 
+COUNTRY_CLIPS = {
+    "فلسطين": ["gzq7WMqZiDc", "e6ZRNXVrtzw", "UNnqyDgEvlY", "CVwDsbOeKno"],
+    "الجزائر": ["saAKzWj0V5M", "WVrwzSr_N1Q", "XgaL_tqAaDs", "4E38KQyj830", "EghL_e1bZ7w", "0j2M_FbtZfg", "3_2Fza7dNZ8", "sYAGLTPjP6k", "bvWDpSEGDt4"],
+    "قطر": ["4epORCkMnuU", "9ZV5N1ZPRTg"],
+    "عُمان": ["p8JBPt8sw8M"],
+    "اليمن": ["o8I-kRB8aUA", "04SxpAon_rk", "uFkPhUFpXhg", "cGuALYrugpU", "dAPa-AEI0z8", "ZMdrh_Hm5hE"],
+    "باكستان": ["wEZ4g2xC6Ak"],
+    "أفغانستان": ["wEZ4g2xC6Ak"],
+    "جنوب أفريقيا": ["L1uNAbseTtg"],
+    "إيرلندا": ["XZURilQoD7A"],
+}
+
+
+def country_sheet(L, i, name, vids):
+    items = ""
+    for j, vid in enumerate(vids):
+        w = BY_ID[vid]; t = L.t(w[1], w[2])
+        items += f'''<li><button class="ep" type="button" data-video="{vid}" data-title="{esc(t)}" style="--i:{j}">
+            <span class="ep-thumb"><img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="ep-play">{PLAY}</span></span>
+            <span class="ep-text"><b class="ep-title">{esc(t)}</b>{("<small>" + views_label(L, vid) + "</small>") if vid in VIEWS else ""}</span>
+          </button></li>'''
+    n = len(vids)
+    count = L.t((f"{n} كليبات" if n <= 10 else f"{n} كليبًا") if n > 2 else ("كليبان" if n == 2 else "كليب واحد"), f"{n} clip{'s' if n > 1 else ''}")
+    return f'''<div class="sheet sheet-country" id="country-{i}" role="dialog" aria-modal="true" aria-labelledby="country-{i}-t" aria-hidden="true">
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel">
+    <button class="sheet-close" type="button" data-close aria-label="{L.t("إغلاق", "Close")}">{CLOSE}</button>
+    <div class="sheet-body">
+      <span class="sheet-band-top" aria-hidden="true"></span>
+      <span class="sheet-kicker">{L.t("أنشدتُ لـ", "Sung for")}</span>
+      <h3 id="country-{i}-t">{name}</h3>
+      <p class="sheet-about">{count} {L.t("على القناة. اضغط على أي كليب لتشغيله.", "on the channel. Tap any clip to play it.")}</p>
+      <ol class="eps">{items}</ol>
+    </div>
+  </div>
+</div>'''
+
+
 def story_b(L):
     p1, p2, p3, p4, _ = [L.t(a, b) for a, b in STORY_P]
     p1_rest = p1.split(". ", 1)[1]
-    chips = "".join(f'<li class="chip{" chip-home" if i == 0 else ""}" style="--i:{i}">{L.t(a, b)}</li>' for i, (a, b) in enumerate(STORY_COUNTRIES))
+    chips, sheets = "", ""
+    for i, (a, b) in enumerate(STORY_COUNTRIES):
+        name = L.t(a, b); home = " chip-home" if i == 0 else ""
+        vids = COUNTRY_CLIPS.get(a)
+        if vids:
+            chips += f'<li style="--i:{i}" class="chip-li"><button class="chip chip-btn{home}" type="button" data-sheet="country-{i}" aria-haspopup="dialog">{name}<span class="chip-n">{len(vids)}</span></button></li>'
+            sheets += country_sheet(L, i, name, vids)
+        else:
+            chips += f'<li style="--i:{i}" class="chip-li"><span class="chip chip-off{home}">{name}</span></li>'
     bars = "".join(f'<span style="--h:{h};--d:{(i % 9) * 0.37:.2f}s"></span>' for i, h in enumerate([.3, .5, .8, .45, .95, .6, .35, .7, .5, .85, .4, .65, .3, .75, .55, .9, .45, .6, .35, .8, .5, .7, .4, .95, .55, .3, .65, .85, .45, .6]))
     return f'''<section class="section is-dark story-b">
   <div class="story-b-bars" aria-hidden="true">{bars}</div>
@@ -341,7 +398,7 @@ def story_b(L):
       </div>
       <div class="story-b-count">
         <div class="big-count reveal"><strong data-count="75" data-prefix="+" data-observe data-latin="1" dir="ltr">+75</strong><span>{L.t("كليبًا", "clips")}</span></div>
-        <p class="reveal" style="--d:120ms">{L.t("من 2014 حتى 2023، أنشدتُ فيها لـ:", "From 2014 to 2023, sung for:")}</p>
+        <p class="reveal" style="--d:120ms">{L.t("من 2014 حتى 2023، أنشدتُ فيها لـ: (اضغط على دولة لمشاهدة كليباتها)", "From 2014 to 2023, sung for (tap a country to watch its clips):")}</p>
         <ul class="chips reveal" style="--d:200ms" aria-label="{L.t("الدول التي أنشد لها", "Countries he has sung for")}">{chips}</ul>
       </div>
     </div>
@@ -351,7 +408,8 @@ def story_b(L):
     </div>
   </div>
   <span class="story-b-band" aria-hidden="true"></span>
-</section>'''
+</section>
+{sheets}'''
 
 
 def about(L):
@@ -373,8 +431,8 @@ def about(L):
          L.t("تجاوزت القناة ١٠٠ ألف مشترك، وأنشدتُ بلغات شعوب أخرى وتراثها، مثل Ireland's Call وShosholoza، و«صمود» لأسطول الصمود العالمي.",
              "The channel passed 100,000 subscribers, and I sang in other languages and traditions, like Ireland's Call, Shosholoza, and Sumud for the Global Sumud Flotilla.")),
         (L.t("اليوم", "Today"), L.t("مرحلة فنية جديدة", "A new chapter"),
-         L.t("مع بلوغي السابعة عشرة بدأت مرحلة فنية جديدة من حياتي بعد أن ودّعتُ الطفولة. أواصل الإنشاد، وأعمل مع عائلتي في مبادرات سُقيا الماء وتوزيع الطعام على العائلات النازحة.",
-             "At seventeen, a new artistic chapter has begun as I leave childhood behind. I keep singing, and with my family I run water and food initiatives for displaced families.")),
+         L.t("مع بلوغي السابعة عشرة بدأت مرحلة فنية جديدة من حياتي بعد أن ودّعتُ الطفولة. وأحاول أن أواصل مسيرتي الفنية رغم الصعوبات الكثيرة التي تواجهني.",
+             "At seventeen, a new artistic chapter has begun as I leave childhood behind. I try to keep going with my artistic journey despite the many difficulties I face.")),
     ]
     li = "\n".join(f'<li class="reveal"><time>{a}</time><h3>{b}</h3><p>{c}</p></li>' for a, b, c in items)
     return f'''
@@ -470,49 +528,59 @@ def top_watched(L):
 </section>'''
 
 PLAYLISTS = [
-    {"key": "qamari", "list": "PL3pIek3l5CZDy55R6wGoxfhVJJsc23x_W", "ar": "برنامج ياقمري", "en": "The Ya Qamari show", "n": 27, "unit": ("حلقة", "episodes"),
+    {"key": "qamari", "list": "PL3pIek3l5CZDy55R6wGoxfhVJJsc23x_W", "ar": "برنامج ياقمري", "en": "The Ya Qamari show", "n": 24, "unit": ("حلقة", "episodes"),
      "short": ("جولة فنية في ولايات الجزائر بمناسبة ستينية الاستقلال.", "An artistic tour of Algeria's provinces for the 60th anniversary of independence."),
-     "about": ("برنامج سفر قدّمه محمد على قناته، وثّق فيه جولته الفنية في الجزائر بمناسبة الذكرى الستين للاستقلال عام 2022. تنقّل فيه بين الولايات، وأحيا حفلات، والتقى أهلها وتعرّف إلى تراثها.",
-               "A travel show Mohammad hosted on his channel, documenting his artistic tour of Algeria for the 60th anniversary of independence in 2022. He travelled between provinces, gave concerts, and met the people and their heritage."),
+     "about": ("برنامج توثيقي قدّمه محمد على قناته، وثّق فيه جولته الفنية في الجزائر بمناسبة الذكرى الستين للاستقلال عام 2022. تنقّل فيه بين الولايات، وأحيا حفلات، والتقى أهلها وتعرّف إلى تراثها.",
+               "A documentary show Mohammad hosted on his channel, documenting his artistic tour of Algeria for the 60th anniversary of independence in 2022. He travelled between provinces, gave concerts, and met the people and their heritage."),
      "eps": [
-        ("", "1", ("إلى القاهرة", "On to Cairo"), ("القاهرة", "Cairo"), ("بداية الرحلة، والمحطة الأولى القاهرة.", "The start of the journey, with Cairo as the first stop.")),
-        ("", "2", ("إلى الجزائر", "On to Algeria"), ("الجزائر", "Algeria"), ("الوصول إلى الجزائر.", "Arriving in Algeria.")),
-        ("", "3", ("في الجزائر", "In Algeria"), ("الجزائر العاصمة", "Algiers"), ("جولة في الجزائر العاصمة.", "Around Algiers.")),
-        ("", "4", ("تكريم وزارة المجاهدين", "Honoured by the Ministry of Mujahideen"), ("قسنطينة، زيغود يوسف", "Constantine, Zighoud Youcef"), ("تكريم من وزارة المجاهدين في قسنطينة.", "An honour from the Ministry of Mujahideen in Constantine.")),
-        ("", "5", ("تكريم وزارة الثقافة والفنون", "Honoured by the Ministry of Culture and Arts"), ("الجزائر العاصمة", "Algiers"), ("تكريم من وزارة الثقافة والفنون الجزائرية.", "An honour from Algeria's Ministry of Culture and Arts.")),
-        ("", "6", ("استقبالات وتكريمات", "Receptions and honours"), ("الجزائر العاصمة", "Algiers"), ("استقبالات وتكريمات في سفارة فلسطين وجبهة التحرير الوطني.", "Receptions and honours at the Palestinian embassy and the National Liberation Front.")),
-        ("", "7", ("أول رحلة سياحية", "The first sightseeing trip"), ("الجزائر العاصمة", "Algiers"), ("أول جولة سياحية في الجزائر.", "The first sightseeing tour in Algeria.")),
-        ("", "8", ("تكريم الجزائر العاصمة", "Honoured in Algiers"), ("الجزائر العاصمة", "Algiers"), ("زيارة وتكريم في الجزائر العاصمة.", "A visit and an honour in Algiers.")),
-        ("", "9", ("حديقة الحامة", "The Hamma Garden"), ("الجزائر العاصمة", "Algiers"), ("جولة في حديقة التجارب بالحامة.", "A walk through the Hamma botanical garden.")),
-        ("", "10", ("تيبازة كما لم تروها من قبل (1)", "Tipaza as never seen before (1)"), ("تيبازة", "Tipaza"), ("الجزء الأول من الرحلة إلى تيبازة على الساحل.", "Part one of the trip to coastal Tipaza.")),
-        ("", "11", ("تيبازة كما لم تروها من قبل (2)", "Tipaza as never seen before (2)"), ("تيبازة", "Tipaza"), ("الجزء الثاني من الرحلة إلى تيبازة.", "Part two of the Tipaza trip.")),
-        ("", "12", ("رحلة شرشال", "A trip to Cherchell"), ("شرشال", "Cherchell"), ("زيارة إلى مدينة شرشال الساحلية.", "A visit to the coastal town of Cherchell.")),
-        ("", "13", ("الحلقة 13", "Episode 13"), ("الجزائر", "Algeria"), ("", "")),
-        ("", "14", ("حفل أوبرا الجزائر", "Concert at the Algiers Opera"), ("الجزائر العاصمة", "Algiers"), ("حفل في دار أوبرا الجزائر.", "A concert at the Algiers Opera House.")),
-        ("", "15", ("مستغانم", "Mostaganem"), ("مستغانم", "Mostaganem"), ("زيارة إلى مدينة مستغانم.", "A visit to Mostaganem.")),
-        ("5GUJOtwjcV8", "16", ("حفلة مستغانم", "Concert in Mostaganem"), ("مستغانم", "Mostaganem"), ("حفلة أحياها محمد في مدينة مستغانم.", "A concert Mohammad gave in Mostaganem.")),
-        ("", "17", ("غليزان", "Relizane"), ("غليزان", "Relizane"), ("زيارة إلى ولاية غليزان.", "A visit to Relizane province.")),
-        ("", "18", ("حفلة غليزان", "Concert in Relizane"), ("غليزان", "Relizane"), ("حفلة أحياها محمد في غليزان.", "A concert Mohammad gave in Relizane.")),
-        ("", "19", ("المسيلة (1)", "M'Sila (1)"), ("المسيلة", "M'Sila"), ("الجزء الأول من الرحلة إلى المسيلة.", "Part one of the trip to M'Sila.")),
-        ("", "20", ("المسيلة (2)", "M'Sila (2)"), ("المسيلة", "M'Sila"), ("رحلة مع أصدقائه في المسيلة.", "A trip with friends in M'Sila.")),
-        ("zuO30sVUBHI", "21", ("زاوية الهامل", "Zawiya El Hamel"), ("المسيلة", "M'Sila"), ("زيارة إلى زاوية الهامل في ولاية المسيلة.", "A visit to Zawiya El Hamel in M'Sila province.")),
-        ("wcA-QgQj-iU", "22", ("ولاية عنابة", "Annaba"), ("عنابة", "Annaba"), ("جولة في ولاية عنابة على الساحل الشرقي.", "A tour of Annaba province on the eastern coast.")),
-        ("7mmJ8jzsDzQ", "24", ("زيارة واستقبال سرايدي", "A welcome in Seraïdi"), ("سرايدي، عنابة", "Seraïdi, Annaba"), ("زيارة إلى سرايدي واستقبال أهلها له.", "A visit to Seraïdi and the welcome its people gave him.")),
+        ("hQuR33lyScU", "1", ("جولة الفنان الفنية في الجزائر", "The artistic tour of Algeria begins"), ("القاهرة", "Cairo"), ("بداية البرنامج والرحلة نحو الجزائر.", "The show opens and the journey to Algeria begins.")),
+        ("Ptcv6Fw5tys", "2", ("إلى الجزائر", "On to Algeria"), ("في الطريق", "On the way"), ("الطريق إلى الجزائر.", "The road to Algeria.")),
+        ("vocSd4Rls-4", "3", ("الوصول إلى الجزائر", "Arriving in Algeria"), ("الجزائر العاصمة", "Algiers"), ("لحظة الوصول إلى الجزائر واستقباله.", "Arriving in Algeria and the welcome.")),
+        ("ipGGZwL6bOI", "4", ("تكريم وزارة المجاهدين وزيارة قسنطينة", "Honoured by the Ministry of Mujahideen, and Constantine"), ("قسنطينة", "Constantine"), ("تكريم من وزارة المجاهدين، وزيارة مدينة قسنطينة.", "An honour from the Ministry of Mujahideen and a visit to Constantine.")),
+        ("UdDuxE458L8", "5", ("تكريم معالي وزيرة الثقافة والفنون", "Honoured by the Minister of Culture and Arts"), ("الجزائر العاصمة", "Algiers"), ("تكريم من وزيرة الثقافة والفنون الجزائرية.", "An honour from Algeria's Minister of Culture and Arts.")),
+        ("KkVhXSDN8f4", "6", ("تكريمات واستقبالات رسمية", "Official honours and receptions"), ("الجزائر العاصمة", "Algiers"), ("استقبالات وتكريمات رسمية.", "Official receptions and honours.")),
+        ("zlqaQlHQ0GM", "7", ("أول رحلة سياحية في الجزائر العاصمة", "First sightseeing trip in Algiers"), ("الجزائر العاصمة", "Algiers"), ("جولة سياحية أولى في العاصمة.", "A first sightseeing tour of the capital.")),
+        ("SEO60CCYiRo", "8", ("زيارات وتكريم الجزائر العاصمة", "Visits and an honour in Algiers"), ("الجزائر العاصمة", "Algiers"), ("زيارات وتكريم في العاصمة.", "Visits and an honour in the capital.")),
+        ("Zdv5APSQLS4", "9", ("حديقة التجارب العلمية الحامة", "The Hamma Botanical Garden"), ("الجزائر العاصمة", "Algiers"), ("جولة في حديقة التجارب بالحامة.", "A walk through the Hamma garden.")),
+        ("25uwloK9pzE", "10", ("تيبازة كما لم تروها من قبل (1)", "Tipaza as never seen before (1)"), ("تيبازة", "Tipaza"), ("الجزء الأول من زيارة تيبازة.", "Part one of the Tipaza visit.")),
+        ("113P-ZwP2iQ", "11", ("تيبازة كما لم تروها من قبل (2)", "Tipaza as never seen before (2)"), ("تيبازة", "Tipaza"), ("الجزء الثاني من زيارة تيبازة.", "Part two of the Tipaza visit.")),
+        ("LnT-Y1RZUbE", "12", ("زيارة شرشال", "A visit to Cherchell"), ("شرشال", "Cherchell"), ("زيارة مدينة شرشال الساحلية.", "A visit to the coastal town of Cherchell.")),
+        ("nfA4cRR0TyU", "13", ("المتحف الوطني للمجاهد", "The National Museum of the Mujahid"), ("الجزائر العاصمة", "Algiers"), ("زيارة المتحف الوطني للمجاهد.", "A visit to the National Museum of the Mujahid.")),
+        ("8vgWt_N-fsc", "14", ("حفل دار الأوبرا الجزائرية", "Concert at the Algiers Opera House"), ("الجزائر العاصمة", "Algiers"), ("حفل في دار الأوبرا الجزائرية.", "A concert at the Algiers Opera House.")),
+        ("YNqgJh1s0PU", "15", ("مستغانم", "Mostaganem"), ("مستغانم", "Mostaganem"), ("زيارة مدينة مستغانم.", "A visit to Mostaganem.")),
+        ("5GUJOtwjcV8", "16", ("حفلة مستغانم", "Concert in Mostaganem"), ("مستغانم", "Mostaganem"), ("حفلة أحياها في مستغانم.", "A concert in Mostaganem.")),
+        ("HbEOtFv-h_4", "17", ("غليزان", "Relizane"), ("غليزان", "Relizane"), ("زيارة ولاية غليزان.", "A visit to Relizane.")),
+        ("XQrskxxeU8M", "18", ("حفلة غليزان", "Concert in Relizane"), ("غليزان", "Relizane"), ("حفلة أحياها في غليزان.", "A concert in Relizane.")),
+        ("we6xLNsE-Q0", "19", ("المسيلة (1)", "M'Sila (1)"), ("المسيلة", "M'Sila"), ("الجزء الأول من زيارة المسيلة.", "Part one of the M'Sila visit.")),
+        ("RXm2M7dUfV0", "20", ("المسيلة (2): مدينة الألعاب", "M'Sila (2): the amusement park"), ("المسيلة", "M'Sila"), ("رحلة ترفيهية في مدينة الألعاب.", "A fun day at the amusement park.")),
+        ("zuO30sVUBHI", "21", ("المسيلة (3): زاوية الهامل القاسمية", "M'Sila (3): Zawiya El Hamel"), ("المسيلة", "M'Sila"), ("زيارة زاوية الهامل القاسمية.", "A visit to Zawiya El Hamel.")),
+        ("wcA-QgQj-iU", "22", ("زيارة ولاية عنابة (1)", "Annaba (1)"), ("عنابة", "Annaba"), ("الجزء الأول من زيارة عنابة.", "Part one of the Annaba visit.")),
+        ("HB2t1uevyuI", "23", ("عنابة (2): الرماية ودار الباي", "Annaba (2): archery and Dar El Bey"), ("عنابة", "Annaba"), ("الرماية ودار الباي التقليدية.", "Archery and the traditional Dar El Bey.")),
+        ("7mmJ8jzsDzQ", "24", ("زيارة واستقبال سرايدي", "A welcome in Seraïdi"), ("سرايدي، عنابة", "Seraïdi, Annaba"), ("زيارة سرايدي واستقبال أهلها له.", "A visit to Seraïdi and its people's welcome.")),
      ]},
-    {"key": "algeria", "list": "PL3pIek3l5CZC74C9yuNRNrRnC5OQQ3JbW", "ar": "البسيوني يُنشد للجزائر", "en": "Albasyouny sings for Algeria", "n": 10, "unit": ("كليبات", "clips"),
+    {"key": "algeria", "list": "PL3pIek3l5CZC74C9yuNRNrRnC5OQQ3JbW", "ar": "البسيوني يُنشد للجزائر", "en": "Albasyouny sings for Algeria", "n": 9, "unit": ("كليبات", "clips"),
      "short": ("كليبات للجزائر وشعبها وجيشها.", "Clips for Algeria, its people and its army."),
      "about": ("كليبات أنشدها محمد للجزائر بصوت فلسطيني، ومنها أكثر أعماله مشاهدة على القناة.",
                "Clips Mohammad sang for Algeria in a Palestinian voice, including the most watched work on his channel."),
      "eps": [
+        ("XgaL_tqAaDs", "", ("رانا معاك يالخضرا 2022", "Rana M'ak Ya Lakhdra 2022"), ("تشجيع المنتخب", "Cheering the team"), ("كليب تشجيعي للمنتخب الجزائري.", "A clip cheering on Algeria's national team.")),
+        ("4E38KQyj830", "", ("الطيارة الصفراء 2022", "The Yellow Plane 2022"), ("أغنية جزائرية", "An Algerian song"), ("أداؤه للأغنية الجزائرية «الطيارة الصفراء».", "His take on the Algerian song “The Yellow Plane.”")),
         ("saAKzWj0V5M", "", ("يحياو أولاد بلادي", "Yahyaw Ouled Bladi"), ("أغنية جزائرية", "An Algerian song"), ("أجمل أغنية جزائرية بصوت فلسطيني، وأكثر كليباته مشاهدة.", "A beloved Algerian song in a Palestinian voice, his most watched clip.")),
-        ("WVrwzSr_N1Q", "", ("جيشنا الجزائري", "Jayshona Aljazaery"), ("تحية للجيش", "A salute to the army"), ("كليب يحيّي فيه الجيش الوطني الشعبي الجزائري.", "A clip saluting Algeria's People's National Army.")),
-        ("bvWDpSEGDt4", "", ("علم الجزائر يرفرف في سماء غزة", "The Flag of Algeria Over Gaza"), ("من غزة", "From Gaza"), ("رسالة شكر من غزة إلى الجزائر وشعبها.", "A thank-you from Gaza to Algeria and its people.")),
+        ("G5l-Tvrlwpc", "", ("محمد أبكى الحاجّة في تيبازة", "An elderly woman moved to tears in Tipaza"), ("تيبازة", "Tipaza"), ("مقطع قصير من تيبازة.", "A short from Tipaza.")),
+        ("WVrwzSr_N1Q", "", ("جيشنا الجزائري", "Jayshona Aljazaery"), ("تحية للجيش", "A salute to the army"), ("كليب يحيّي الجيش الوطني الشعبي.", "A clip saluting the People's National Army.")),
+        ("EghL_e1bZ7w", "", ("حب الجزائر", "7ob Aljazaer"), ("الجزائر", "Algeria"), ("كليب «حب الجزائر».", "The clip “Love of Algeria.”")),
+        ("0j2M_FbtZfg", "", ("جاي الجزائر", "Jay Aljazaer"), ("الجزائر", "Algeria"), ("كليب «جاي الجزائر».", "The clip “Coming to Algeria.”")),
+        ("2o7ICwMrZVc", "", ("الطريق إلى تيبازة", "The road to Tipaza"), ("تيبازة", "Tipaza"), ("جمال الجزائر على الطريق إلى تيبازة.", "Algeria's beauty on the road to Tipaza.")),
+        ("3_2Fza7dNZ8", "", ("إن الجزائر في أحوالها عجب", "Algeria Is a Wonder"), ("5 جويلية 2023", "5 July 2023"), ("بمناسبة عيد الاستقلال 2023.", "For Independence Day 2023.")),
      ]},
     {"key": "qatar", "list": "PL3pIek3l5CZC9QJrTnTPXiRbmqqmhR9qn", "ar": "البسيوني يُنشد لقطر", "en": "Albasyouny sings for Qatar", "n": 2, "unit": ("كليبان", "clips"),
      "short": ("كليبان بمناسبة كأس العالم قطر 2022.", "Two clips for the 2022 World Cup in Qatar."),
      "about": ("كليبان أنشدهما محمد احتفاءً باستضافة قطر لكأس العالم 2022، ومنهما «يا حبيبة يا قطر».",
                "Two clips Mohammad sang to celebrate Qatar hosting the 2022 World Cup, including “Ya Habiba Ya Qatar.”"),
-     "eps": []},
+     "eps": [
+        ("4epORCkMnuU", "", ("يا حبيبة يا قطر 2022", "Ya Habiba Ya Qatar 2022"), ("كأس العالم", "World Cup"), ("احتفاءً باستضافة قطر لكأس العالم.", "Celebrating Qatar hosting the World Cup.")),
+        ("9ZV5N1ZPRTg", "", ("أحلى قطر 2022", "Ahla Qatar 2022"), ("كأس العالم", "World Cup"), ("كليب ثانٍ بمناسبة كأس العالم 2022.", "A second clip for the 2022 World Cup.")),
+     ]},
 ]
 
 
@@ -585,7 +653,7 @@ def support(L):
     {crumb(L, L.t("ادعم محمد", "Support Mohammad"))}
     <h1 class="page-title"><span class="line"><span>{L.t("ادعم محمد", "Support Mohammad")}</span></span></h1>
     {wave(18)}
-    <p class="page-lead">{L.t("دمّرت الحرب بيت محمد والاستوديو الذي كان يسجّل فيه. يساعده تبرّعك على بناء حياة جديدة له ولعائلته، وعلى مواصلة طريقه في الموسيقى.", "The war destroyed Mohammad's home and the studio where he recorded. Your donation helps him and his family build a new life, and keep going with music.")}</p>
+    <p class="page-lead">{L.t("دمّرت الحرب بيت محمد والاستوديو الذي كان يسجّل فيه. يساعده تبرّعك على بناء حياة جديدة له ولعائلته، وعلى مواصلة رسالته الفنية.", "The war destroyed Mohammad's home and the studio where he recorded. Your donation helps him and his family build a new life, and carry on with his artistic message.")}</p>
   </div>
 </section>
 <section class="section">
@@ -604,6 +672,7 @@ def support(L):
       <div class="support-band-actions">
         <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">{L.t("تبرّع الآن", "Donate now")}</a>
         <small>{L.t("التبرّع آمن عبر GoFundMe", "Secure donation through GoFundMe")}</small>
+        <a class="band-join" href="{JOIN}" target="_blank" rel="noopener">{ICON_HEART}{L.t("أو انضم إلى عضوية القناة على يوتيوب", "or become a member of the YouTube channel")}</a>
       </div>
     </div>
   </div>
@@ -622,7 +691,7 @@ def support(L):
     <div class="free-ways">
       <a href="{YT}?sub_confirmation=1" target="_blank" rel="noopener">{ICON_YT}<span><b>{L.t("اشترك في القناة", "Subscribe to the channel")}</b><small>{L.t("يوتيوب،", "YouTube,")} Albasyouny TV</small></span></a>
       <a href="{FB}" target="_blank" rel="noopener">{ICON_FB}<span><b>{L.t("تابع الصفحة", "Follow the page")}</b><small>{L.t("فيسبوك", "Facebook")}</small></span></a>
-      <a href="{YT}/join" target="_blank" rel="noopener">{ICON_HEART}<span><b>{L.t("انضم إلى عضوية القناة", "Become a channel member")}</b><small>{L.t("عضوية يوتيوب، Albasyouny TV", "YouTube membership, Albasyouny TV")}</small></span></a>
+      <a href="{JOIN}" target="_blank" rel="noopener">{ICON_HEART}<span><b>{L.t("انضم إلى عضوية القناة", "Become a channel member")}</b><small>{L.t("عضوية يوتيوب، Albasyouny TV", "YouTube membership, Albasyouny TV")}</small></span></a>
     </div>
   </div>
 </section>
@@ -648,7 +717,7 @@ def contact(L):
   <div class="wrap ph-copy">
     {crumb(L, L.t("تواصل", "Contact"))}
     <h1 class="page-title"><span class="line"><span>{L.t("تواصل", "Contact")}</span></span></h1>
-    <p class="page-lead">{L.t("للمقابلات الصحفية والتعاون الفني والفعاليات. تصل الرسائل إلى عائلة محمد مباشرة.", "For interviews, artistic collaborations and events. Messages go straight to Mohammad's family.")}</p>
+    <p class="page-lead">{L.t("للمقابلات الصحفية والتعاون الفني والفعاليات. تصل الرسائل إلى مدير أعمال الفنان محمد البسيوني، والده م. وائل البسيوني.", "For interviews, artistic collaborations and events. Messages go to Mohammad Albasyouny's manager, his father, Eng. Wael Albasyouny.")}</p>
   </div>
 </section>
 <section class="section">
