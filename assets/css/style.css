@@ -867,3 +867,8 @@ body.sheet-open { overflow: hidden; }
 @media (max-width: 640px) { .wall::after { background: radial-gradient(ellipse 60% 40% at 50% 54%, #1A1611 0, #1A1611 50%, rgba(26,22,17,0) 100%); } }
 @media (prefers-reduced-motion: reduce) { .wall-track { animation: none; } }
 .ph-wall .page-title { font-size: clamp(4rem, 9vw, 7.4rem); line-height: 1.1; }
+/* About: the wall melts into the +75 panel with no line between them */
+.ph-joined + .story-b::before { display: none; }
+.ph-wall .wall { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 58%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 58%, transparent 100%); }
+.page-hero.ph-wall { padding-bottom: 3rem; }
+.ph-joined + .story-b { padding-top: clamp(1rem, 2vw, 2rem); }
