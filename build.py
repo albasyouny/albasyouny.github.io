@@ -17,7 +17,7 @@ WHATSAPP = "https://wa.me/972599853985"
 JOIN = "https://www.youtube.com/channel/UCNi_lhW-pNnd6ahJK6YgCfQ/join"
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "28"  # bump to make browsers fetch the new CSS/JS
+V = "29"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -305,7 +305,13 @@ def home(L):
   <div class="wrap">
     <div class="section-head reveal">
       <h2>{L.t("الأكثر مشاهدة", "Most watched")}</h2>
-      <a class="link-more" href="works.html">{L.t("كل الأعمال", "All works")}</a>
+      <div class="mq-head-end">
+        <a class="link-more" href="works.html">{L.t("كل الأعمال", "All works")}</a>
+        <div class="mq-nav" dir="ltr">
+          <button class="mq-btn" type="button" data-mq="left" aria-label="{L.t("تحريك لليسار", "Scroll left")}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="mq-btn" type="button" data-mq="right" aria-label="{L.t("تحريك لليمين", "Scroll right")}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
     </div>
     <div class="marquee reveal" aria-label="{L.t('الأكثر مشاهدة', 'Most watched')}">
       <div class="marquee-track">

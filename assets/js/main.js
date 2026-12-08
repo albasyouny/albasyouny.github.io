@@ -280,3 +280,70 @@
     }
   }, true);
 })();
+
+/* Most watched strip: slow auto-scroll, plus drag, swipe, wheel and arrow buttons */
+(() => {
+  const mq = document.querySelector('.marquee');
+  if (!mq) return;
+  const track = mq.querySelector('.marquee-track');
+  const rtl = document.documentElement.dir === 'rtl';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Scroll in plain LTR coordinates; in Arabic the track is laid out right-to-left with row-reverse.
+  mq.setAttribute('dir', 'ltr');
+  mq.classList.add('is-js');
+  if (rtl) { mq.classList.add('is-rtl'); track.setAttribute('dir', 'rtl'); }
+  // The hidden duplicate set becomes reachable by scrolling, but stays out of the tab order and screen readers.
+  let half = 0, max = 0, visible = false, hover = false, dragging = false, holdUntil = 0, smoothUntil = 0, last = 0;
+  const measure = () => { half = track.scrollWidth / 2; max = mq.scrollWidth - mq.clientWidth; };
+  const wrap = () => {
+    if (half <= 0) return;
+    if (mq.scrollLeft <= 1) mq.scrollLeft += half;
+    else if (mq.scrollLeft >= max - 1) mq.scrollLeft -= half;
+  };
+  const start = () => { measure(); mq.scrollLeft = rtl ? max - 1 : 1; wrap(); };
+  window.addEventListener('load', start);
+  setTimeout(start, 60);
+  window.addEventListener('resize', () => { const r = half ? mq.scrollLeft / (half * 2) : 0; measure(); mq.scrollLeft = r * half * 2; });
+  const hold = ms => { holdUntil = performance.now() + ms; };
+  mq.addEventListener('mouseenter', () => { hover = true; });
+  mq.addEventListener('mouseleave', () => { hover = false; });
+  mq.addEventListener('focusin', () => hold(6000));
+  mq.addEventListener('wheel', () => hold(2500), { passive: true });
+  mq.addEventListener('touchstart', () => hold(4000), { passive: true });
+  // Mouse drag
+  let downX = 0, startLeft = 0, moved = 0;
+  mq.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    dragging = true; moved = 0; downX = e.clientX; startLeft = mq.scrollLeft;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - downX; moved = Math.max(moved, Math.abs(dx));
+    if (moved > 4) mq.classList.add('is-dragging');
+    mq.scrollLeft = startLeft - dx; wrap(); startLeft = mq.scrollLeft + dx;
+  });
+  window.addEventListener('pointerup', () => { if (!dragging) return; dragging = false; hold(2500); setTimeout(() => mq.classList.remove('is-dragging'), 0); });
+  mq.addEventListener('click', e => { if (moved > 4) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+  // Arrow buttons
+  document.querySelectorAll('[data-mq]').forEach(b => b.addEventListener('click', () => {
+    const card = mq.querySelector('.work');
+    const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(card).marginInlineEnd || 0) : 320;
+    wrap(); hold(5000); smoothUntil = performance.now() + 700;
+    mq.scrollBy({ left: b.dataset.mq === 'left' ? -step : step, behavior: 'smooth' });
+  }));
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 }).observe(mq);
+  else visible = true;
+  // Auto-scroll: one full set every ~90 seconds, the same pace as before
+  let acc = 0;
+  const tick = t => {
+    const dt = last ? Math.min(64, t - last) : 16; last = t;
+    if (!reduce && visible && !hover && !dragging && t > holdUntil && half > 0) {
+      acc += (half / 90000) * dt;
+      const whole = Math.trunc(acc);
+      if (whole) { mq.scrollLeft += rtl ? -whole : whole; acc -= whole; }
+    }
+    if (!dragging && t > smoothUntil) wrap();
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();

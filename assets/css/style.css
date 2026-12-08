@@ -831,3 +831,17 @@ body.sheet-open { overflow: hidden; }
 .band-join:hover { color: #A8432D; }
 .sheet-panel { color: #F6F1E9; }
 .sheet-panel h3 { color: #F6F1E9; }
+
+/* Most watched strip: auto-moves, and visitors can drag or scroll it */
+.mq-head-end { display: flex; align-items: center; gap: 1.25rem; }
+.mq-nav { display: flex; gap: .5rem; }
+.mq-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease); }
+.mq-btn:hover { border-color: var(--caramel-ink, #8A5E33); transform: translateY(-2px); }
+.mq-btn:focus-visible { outline: 2px solid var(--caramel-ink, #8A5E33); outline-offset: 2px; }
+.marquee.is-js { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; overscroll-behavior-x: contain; }
+.marquee.is-js::-webkit-scrollbar { display: none; }
+.marquee.is-js .marquee-track { animation: none !important; transform: none !important; }
+.marquee.is-js.is-rtl .marquee-track { flex-direction: row-reverse; }
+.marquee.is-dragging { cursor: grabbing; user-select: none; }
+.marquee.is-dragging .work { pointer-events: none; }
+@media (max-width: 640px) { .mq-nav { display: none; } }
