@@ -17,7 +17,7 @@ WHATSAPP = "https://wa.me/972599853985"
 JOIN = "https://www.youtube.com/channel/UCNi_lhW-pNnd6ahJK6YgCfQ/join"
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "29"  # bump to make browsers fetch the new CSS/JS
+V = "30"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -382,6 +382,19 @@ def country_sheet(L, i, name, vids):
 </div>'''
 
 
+def country_wall(L):
+    names = [L.t(a, b) for a, b in STORY_COUNTRIES]
+    home = names[0]
+    rows = ""
+    for r in range(7):
+        k = (r * 4) % len(names)
+        seq = names[k:] + names[:k]
+        sep = '<i aria-hidden="true">✕</i>'
+        words = sep.join(f'<b>{n}</b>' if (r == 3 and n == home) else f'<span>{n}</span>' for n in seq) + sep
+        rows += f'<div class="wall-row{" wall-rev" if r % 2 else ""}" style="--dur:{90 + r * 8}s"><div class="wall-track"><span class="wall-set">{words}</span><span class="wall-set">{words}</span></div></div>'
+    return f'<div class="wall" dir="ltr" aria-hidden="true">{rows}</div>'
+
+
 def story_b(L):
     p1, p2, p3, p4, _ = [L.t(a, b) for a, b in STORY_P]
     p1_rest = p1.split(". ", 1)[1]
@@ -444,12 +457,11 @@ def about(L):
     ]
     li = "\n".join(f'<li class="reveal"><time>{a}</time><h3>{b}</h3><p>{c}</p></li>' for a, b, c in items)
     return f'''
-<section class="page-hero is-dark ph-joined">
+<section class="page-hero is-dark ph-joined ph-wall">
+  {country_wall(L)}
   <div class="wrap">
-    {crumb(L, L.t("قصتي", "My story"))}
     <h1 class="page-title"><span class="line"><span>{L.t("قصتي", "My story")}</span></span></h1>
-    {wave(18)}
-    <p class="page-lead">{L.t("من كليب «على الحدود» في الخامسة من عمري، إلى صوتٍ يروي حكاية غزة للعالم.", "From the clip “On the Border” at age five to a voice telling the world about Gaza.")}</p>
+    <p class="page-lead">{L.t("أنشدتُ لفلسطين، ولأكثر من 18 شعبًا وقف معها.", "I've sung for Palestine, and for more than 18 nations that stood with it.")}</p>
   </div>
 </section>
 {story_b(L)}

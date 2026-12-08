@@ -845,3 +845,25 @@ body.sheet-open { overflow: hidden; }
 .marquee.is-dragging { cursor: grabbing; user-select: none; }
 .marquee.is-dragging .work { pointer-events: none; }
 @media (max-width: 640px) { .mq-nav { display: none; } }
+
+/* About hero: wall of the countries he has sung for */
+.page-hero.ph-wall { min-height: clamp(460px, 62vh, 620px); display: flex; align-items: center; padding-block: 8.5rem 5rem; text-align: center; }
+.ph-wall::after { display: none; }
+.ph-wall .wrap { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.ph-wall .page-title { margin: 0; }
+.ph-wall .page-lead { margin: 1.9rem auto 0; color: #C9A27A; font-size: clamp(1.05rem, 1.6vw, 1.3rem); max-width: 34em; }
+.wall { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; overflow: hidden; pointer-events: none; }
+.wall::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 34% 46% at 50% 54%, #1A1611 0, #1A1611 55%, rgba(26,22,17,0) 100%); }
+.wall-row { overflow: hidden; font-family: var(--font-display); font-size: clamp(2.4rem, 4.4vw, 3.9rem); line-height: 1.32; white-space: nowrap; color: rgba(246,241,233,.065); }
+.wall-row:nth-child(even) { color: rgba(246,241,233,.045); }
+.wall-track { display: inline-flex; animation: wall-left var(--dur, 90s) linear infinite; }
+.wall-rev .wall-track { animation-name: wall-right; }
+.wall-set { display: inline-flex; align-items: center; }
+.wall-set span, .wall-set b { font-weight: 400; padding-inline: .35em; }
+.wall-set b { color: rgba(168,67,45,.9); }
+.wall-set i { font-style: normal; font-size: .55em; opacity: .55; }
+@keyframes wall-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes wall-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (max-width: 640px) { .wall::after { background: radial-gradient(ellipse 60% 40% at 50% 54%, #1A1611 0, #1A1611 50%, rgba(26,22,17,0) 100%); } }
+@media (prefers-reduced-motion: reduce) { .wall-track { animation: none; } }
+.ph-wall .page-title { font-size: clamp(4rem, 9vw, 7.4rem); line-height: 1.1; }
