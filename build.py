@@ -17,7 +17,7 @@ WHATSAPP = "https://wa.me/972599853985"
 JOIN = "https://www.youtube.com/channel/UCNi_lhW-pNnd6ahJK6YgCfQ/join"
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "31"  # bump to make browsers fetch the new CSS/JS
+V = "32"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -100,9 +100,11 @@ class Lang:
         return base + ("" if fn == "index.html" else fn)
 
 
-def video_button(L, vid, title):
+def video_button(L, vid, title, big=False):
+    # Grid cards use the 640px still (a fraction of the 1280px one); only the large featured clip needs maxres
+    still = "maxresdefault" if big else "sddefault"
     return f'''<button class="video" type="button" data-video="{vid}" data-title="{esc(title)}" aria-label="{L.t('شغّل', 'Play')}: {esc(title)}">
-        <img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+        <img src="https://i.ytimg.com/vi/{vid}/{still}.jpg" data-fallback="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
         <span class="fallback-title" aria-hidden="true">{esc(title)}</span>
         <span class="play">{PLAY}</span>
       </button>'''
@@ -188,7 +190,8 @@ def page(L, fn, title, description, body, body_class="", preload_hero=False):
 <link rel="apple-touch-icon" href="{P}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
 {preload}<link rel="stylesheet" href="{P}assets/css/style.css?v={V}">
 <script type="application/ld+json">{person}</script>
 <script data-goatcounter="https://albasyouny.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -292,7 +295,7 @@ def home(L):
 
 <section class="section is-dark">
   <div class="wrap featured">
-    <div class="reveal-img">{video_button(L, "OHZc86pmZgs", sumud)}</div>
+    <div class="reveal-img">{video_button(L, "OHZc86pmZgs", sumud, big=True)}</div>
     <div class="featured-copy reveal">
       <h2>{L.t("أحدث كليباتي: رجال الفجر", "Latest clip: Men of the Dawn")}</h2>
       <p>{L.t("كليبي الجديد من غزة، صدر الآن على قناتي في يوتيوب.", "My new clip from Gaza, out now on my YouTube channel.")}</p>
@@ -362,7 +365,7 @@ def country_sheet(L, i, name, vids):
     for j, vid in enumerate(vids):
         w = BY_ID[vid]; t = L.t(w[1], w[2])
         items += f'''<li><button class="ep" type="button" data-video="{vid}" data-title="{esc(t)}" style="--i:{j}">
-            <span class="ep-thumb"><img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="ep-play">{PLAY}</span></span>
+            <span class="ep-thumb"><img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="ep-play">{PLAY}</span></span>
             <span class="ep-text"><b class="ep-title">{esc(t)}</b>{("<small>" + views_label(L, vid) + "</small>") if vid in VIEWS else ""}</span>
           </button></li>'''
     n = len(vids)
@@ -467,7 +470,7 @@ def about(L):
 {story_b(L)}
 <section class="section story-tl">
   <div class="wrap">
-    <figure class="tl-photo reveal-img"><img src="{P}assets/img/mohammad-albasyouny.jpg" alt="{L.t('محمد البسيوني', 'Mohammad Albasyouny')}" width="858" height="980" loading="lazy"><span class="story-photo-band" aria-hidden="true"></span></figure>
+    <figure class="tl-photo reveal-img"><img src="{P}assets/img/mohammad-albasyouny.webp" alt="{L.t('محمد البسيوني', 'Mohammad Albasyouny')}" width="858" height="980" loading="lazy" decoding="async"><span class="story-photo-band" aria-hidden="true"></span></figure>
     <div class="timeline tl-center"><span class="line-fill" aria-hidden="true"></span><ol>
         {li}
     </ol></div>
@@ -489,7 +492,7 @@ def works_page(L):
 <section class="page-hero is-dark ph-vinyl">
   <div class="ph-object" aria-hidden="true">
     <div class="vinyl"><div class="vinyl-label"><b>{L.t("البسيوني", "Albasyouny")}</b><span>{L.t("صوتٌ من غزة", "A voice from Gaza")}</span></div></div>
-    <div class="sleeve"><img src="{P}assets/img/hero-mobile.webp" alt="" width="858" height="980"><span>{L.t("كل الكليبات", "Every clip")}</span></div>
+    <div class="sleeve"><img src="{P}assets/img/hero-mobile.webp" alt="" width="858" height="980" loading="lazy" decoding="async"><span>{L.t("كل الكليبات", "Every clip")}</span></div>
   </div>
   <div class="wrap ph-copy">
     {crumb(L, L.t("أعمالي", "My work"))}
@@ -532,12 +535,12 @@ def top_watched(L):
     first, rest = ranked[0], ranked[1:]
     w = BY_ID[first]; t = L.t(w[1], w[2])
     feat = f'''<button class="top-feat reveal" type="button" data-video="{first}" data-title="{esc(t)}">
-      <span class="top-feat-img"><img src="https://i.ytimg.com/vi/{first}/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/{first}/hqdefault.jpg" alt="" width="1280" height="720" loading="lazy"><span class="top-play">{PLAY}</span></span>
+      <span class="top-feat-img"><img src="https://i.ytimg.com/vi/{first}/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/{first}/hqdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="top-play">{PLAY}</span></span>
       <span class="top-feat-text"><span class="top-rank">1</span><span><b>{esc(t)}</b><small>{views_label(L, first)}</small></span></span>
     </button>'''
     rows = "".join(f'''<li><button class="top-row reveal" type="button" style="--d:{i*60}ms" data-video="{vid}" data-title="{esc(L.t(BY_ID[vid][1], BY_ID[vid][2]))}">
         <span class="top-rank">{i+2}</span>
-        <span class="top-thumb"><img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"></span>
+        <span class="top-thumb"><img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"></span>
         <span class="top-row-text"><b>{esc(L.t(BY_ID[vid][1], BY_ID[vid][2]))}</b><small>{views_label(L, vid)}</small></span>
       </button></li>''' for i, vid in enumerate(rest))
     return f'''<section class="section top-section">
@@ -613,7 +616,7 @@ def playlists(L):
         img = f'{L.prefix}assets/img/pl-{k}.webp'
         cover = f'https://i.ytimg.com/vi/{pl["eps"][0][0]}/hqdefault.jpg' if pl["eps"] else img
         cards.append(f'''<button class="pl reveal" type="button" style="--d:{i*110}ms" data-sheet="sheet-{k}" aria-haspopup="dialog">
-        <span class="pl-thumb"><img src="{img}" alt="" width="316" height="168" loading="lazy"><span class="pl-count">{ICON_LIST}<b>{pl["n"]}</b> {unit}</span></span>
+        <span class="pl-thumb"><img src="{img}" alt="" width="316" height="168" loading="lazy" decoding="async"><span class="pl-count">{ICON_LIST}<b>{pl["n"]}</b> {unit}</span></span>
         <span class="pl-body"><b>{title}</b><small>{L.t(*pl["short"])}</small><span class="pl-open">{L.t("استعرض القائمة", "Browse the list")}</span></span>
       </button>''')
         eps = ""
@@ -623,7 +626,7 @@ def playlists(L):
             et = L.t(*t)
             if vid:
                 attrs = f'data-video="{vid}"'
-                thumb = f'<img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">'
+                thumb = f'<img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">'
             else:
                 attrs = f'data-video="" data-list="{pl["list"]}" data-index="{idx}"'
                 thumb = f'<span class="ep-tile" aria-hidden="true"><b>{label}</b></span>'
@@ -640,7 +643,7 @@ def playlists(L):
   <div class="sheet-backdrop" data-close></div>
   <div class="sheet-panel">
     <button class="sheet-close" type="button" data-close aria-label="{L.t("إغلاق", "Close")}">{CLOSE}</button>
-    <div class="sheet-cover"><img src="{cover}" alt="" width="480" height="360"><span class="sheet-band" aria-hidden="true"></span></div>
+    <div class="sheet-cover"><img src="{cover}" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="sheet-band" aria-hidden="true"></span></div>
     <div class="sheet-body">
       <span class="sheet-kicker">{ICON_LIST}{pl["n"]} {unit}</span>
       <h3 id="sheet-{k}-t">{title}</h3>

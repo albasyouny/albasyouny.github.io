@@ -347,3 +347,34 @@
   };
   requestAnimationFrame(tick);
 })();
+
+/* Analytics: count key clicks as GoatCounter events (they show up in the dashboard next to the pages) */
+(() => {
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'ar';
+  const send = (name, title) => {
+    const gc = window.goatcounter;
+    if (gc && gc.count) gc.count({ path: name + '-' + lang, title: title || name, event: true });
+  };
+  const rules = [
+    [/youtube\.com\/channel\/[^/]+\/join/, 'click-membership'],
+    [/gofundme\.com/, 'click-donate'],
+    [/youtube\.com\/(@|channel)/, 'click-youtube'],
+    [/youtube\.com\/playlist/, 'click-playlist-youtube'],
+    [/facebook\.com/, 'click-facebook'],
+    [/mail\.google\.com|^mailto:/, 'click-email'],
+  ];
+  document.addEventListener('click', e => {
+    const video = e.target.closest('[data-video], [data-list]');
+    if (video) {
+      const t = video.dataset.title || '';
+      send(video.dataset.list && !video.dataset.video ? 'play-playlist' : 'play-video', t);
+      return;
+    }
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    const hit = rules.find(([re]) => re.test(href));
+    if (hit) send(hit[1], (a.textContent || '').trim().slice(0, 60));
+  }, true);
+  document.addEventListener('submit', e => { if (e.target.closest('form')) send('send-message', 'Contact form'); }, true);
+})();
