@@ -17,7 +17,7 @@ WHATSAPP = "https://wa.me/972599853985"
 JOIN = "https://www.youtube.com/channel/UCNi_lhW-pNnd6ahJK6YgCfQ/join"
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "32"  # bump to make browsers fetch the new CSS/JS
+V = "33"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -160,6 +160,10 @@ def page(L, fn, title, description, body, body_class="", preload_hero=False):
     switch = (f'<a class="lang" href="{switch_href}" hreflang="en" lang="en">EN</a>' if L.ar
               else f'<a class="lang" href="{switch_href}" hreflang="ar" lang="ar">عربي</a>')
     preload = f'<link rel="preload" as="image" href="{P}assets/img/hero-desktop.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" href="{P}assets/img/hero-mobile.webp" media="(max-width: 860px)">\n' if preload_hero else ""
+    # A share image per page (WhatsApp, Facebook, X); other pages keep the photo
+    og_key = {"index.html": "home", "about.html": "about", "works.html": "works", "support.html": "support", "contact.html": "contact"}.get(fn)
+    og_img = f"og-{og_key}{L.t('', '-en')}.jpg" if og_key else "og.jpg"
+    og_h = "630" if og_key else "675"
     person = (f'{{"@context":"https://schema.org","@type":"Person","name":"{L.t("محمد وائل البسيوني", "Mohammad Wael Albasyouny")}",'
               f'"alternateName":"{L.t("Mohammad Albasyouny", "محمد البسيوني")}","jobTitle":"{L.t("منشد", "Nasheed artist")}",'
               f'"homeLocation":{{"@type":"Place","name":"{L.t("غزة، فلسطين", "Gaza, Palestine")}"}},"url":"{SITE}","sameAs":["{YT}","{FB}"]}}')
@@ -177,9 +181,11 @@ def page(L, fn, title, description, body, body_class="", preload_hero=False):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{L.url(fn)}">
-<meta property="og:image" content="{SITE}assets/img/og.jpg">
+<meta property="og:image" content="{SITE}assets/img/{og_img}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
+<meta property="og:image:height" content="{og_h}">
+<meta property="og:image:alt" content="{esc(title)}">
+<meta name="twitter:image" content="{SITE}assets/img/{og_img}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{L.t('ar_AR', 'en_US')}">
 <meta property="og:locale:alternate" content="{other.t('ar_AR', 'en_US')}">
