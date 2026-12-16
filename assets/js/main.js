@@ -378,3 +378,30 @@
   }, true);
   document.addEventListener('submit', e => { if (e.target.closest('form')) send('send-message', 'Contact form'); }, true);
 })();
+
+/* Latest clips switcher: rotates every 6s, pauses on hover/focus, no auto-rotate with reduced motion */
+(() => {
+  document.querySelectorAll('[data-switcher]').forEach(root => {
+    const slides = [...root.querySelectorAll('.nc-slide')];
+    const tabs = [...root.querySelectorAll('.nc-tab')];
+    const copies = [...root.querySelectorAll('.nc-copy')];
+    const auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, timer = null, paused = false;
+    const show = n => {
+      i = n;
+      slides.forEach((s, k) => { const on = k === n; s.classList.toggle('is-on', on); s.toggleAttribute('inert', !on); on ? s.removeAttribute('aria-hidden') : s.setAttribute('aria-hidden', 'true'); });
+      tabs.forEach((t, k) => { t.classList.toggle('is-on', k === n); t.setAttribute('aria-pressed', String(k === n)); const bar = t.querySelector('.nc-bar'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; });
+      copies.forEach((c, k) => { c.hidden = k !== n; c.classList.toggle('is-on', k === n); });
+      schedule();
+    };
+    const schedule = () => { clearTimeout(timer); if (auto && !paused) timer = setTimeout(() => show((i + 1) % slides.length), 6000); };
+    const pause = v => { paused = v; root.classList.toggle('is-paused', v); if (v) clearTimeout(timer); else schedule(); };
+    if (auto) root.setAttribute('data-auto', '');
+    tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+    root.addEventListener('mouseenter', () => pause(true));
+    root.addEventListener('mouseleave', () => pause(false));
+    root.addEventListener('focusin', () => pause(true));
+    root.addEventListener('focusout', e => { if (!root.contains(e.relatedTarget)) pause(false); });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) show(i); else clearTimeout(timer); }).observe(root);
+  });
+})();
