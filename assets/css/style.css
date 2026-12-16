@@ -884,12 +884,14 @@ body.sheet-open { overflow: hidden; }
 .nc-tabs { display: flex; gap: .9rem; margin-top: 1rem; }
 .nc-tab { position: relative; flex: 0 1 11rem; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: pointer; background: #2B2219; aspect-ratio: 16 / 9; opacity: .5; transition: opacity .3s; }
 .nc-tab img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.nc-tab:hover, .nc-tab.is-on { opacity: 1; }
-.nc-tab.is-on { box-shadow: 0 0 0 2px #C9A27A; }
+/* Only the next clip shows as a small square; the one playing above is hidden */
+.nc-tab { opacity: .85; box-shadow: 0 0 0 2px rgba(201, 162, 122, .55); }
+.nc-tab:hover { opacity: 1; }
+.nc-tab.is-on { display: none; }
 .nc-tab:focus-visible { outline: 2px solid #C9A27A; outline-offset: 3px; }
 .nc-bar { position: absolute; inset-inline-start: 0; bottom: 0; height: 4px; width: 0; background: #C9A27A; }
-.nc[data-auto] .nc-tab.is-on .nc-bar { animation: nc-bar 10s linear forwards; }
-.nc.is-paused .nc-tab.is-on .nc-bar { animation-play-state: paused; }
+.nc[data-auto] .nc-tab:not(.is-on) .nc-bar { animation: nc-bar 10s linear forwards; }
+.nc.is-paused .nc-tab .nc-bar { animation-play-state: paused; }
 @keyframes nc-bar { to { width: 100%; } }
 .nc-copy h3 { font-family: var(--font-display); font-size: var(--step-4); line-height: 1.15; margin: 0; }
 .nc-copy[hidden] { display: none; }

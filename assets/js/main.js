@@ -397,7 +397,7 @@
     const schedule = () => { clearTimeout(timer); if (auto && !paused) timer = setTimeout(() => show((i + 1) % slides.length), 10000); };
     const pause = v => { paused = v; root.classList.toggle('is-paused', v); if (v) clearTimeout(timer); else schedule(); };
     if (auto) root.setAttribute('data-auto', '');
-    tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+    tabs.forEach((t, k) => t.addEventListener('click', () => { show(k); const next = tabs.find(x => !x.classList.contains('is-on')); if (next) next.focus({ preventScroll: true }); }));
     root.addEventListener('mouseenter', () => pause(true));
     root.addEventListener('mouseleave', () => pause(false));
     root.addEventListener('focusin', () => pause(true));
