@@ -379,7 +379,7 @@
   document.addEventListener('submit', e => { if (e.target.closest('form')) send('send-message', 'Contact form'); }, true);
 })();
 
-/* Latest clips switcher: rotates every 6s, pauses on hover/focus, no auto-rotate with reduced motion */
+/* Latest clips switcher: rotates every 10s, pauses on hover/focus, no auto-rotate with reduced motion */
 (() => {
   document.querySelectorAll('[data-switcher]').forEach(root => {
     const slides = [...root.querySelectorAll('.nc-slide')];
@@ -394,7 +394,7 @@
       copies.forEach((c, k) => { c.hidden = k !== n; c.classList.toggle('is-on', k === n); });
       schedule();
     };
-    const schedule = () => { clearTimeout(timer); if (auto && !paused) timer = setTimeout(() => show((i + 1) % slides.length), 6000); };
+    const schedule = () => { clearTimeout(timer); if (auto && !paused) timer = setTimeout(() => show((i + 1) % slides.length), 10000); };
     const pause = v => { paused = v; root.classList.toggle('is-paused', v); if (v) clearTimeout(timer); else schedule(); };
     if (auto) root.setAttribute('data-auto', '');
     tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
