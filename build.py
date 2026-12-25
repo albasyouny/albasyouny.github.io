@@ -17,7 +17,7 @@ WHATSAPP = "https://wa.me/972599853985"
 JOIN = "https://www.youtube.com/channel/UCNi_lhW-pNnd6ahJK6YgCfQ/join"
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
 DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "36"  # bump to make browsers fetch the new CSS/JS
+V = "37"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -35,6 +35,7 @@ ICON_HOME = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" 
 
 # Real videos from the YouTube channel: (id, Arabic title, English title, category)
 WORKS = [
+    ("5OoaoQVI4DM", "رسول السلام", "Messenger of Peace", "homeland"),
     ("JESUb_mcH9E", "تفاءلوا", "Be Hopeful", "homeland"),
     ("OHZc86pmZgs", "رجال الفجر", "Men of the Dawn", "homeland"),
     ("saAKzWj0V5M", "يحياو أولاد بلادي", "Yahyaw Ouled Bladi", "nations"),
@@ -262,6 +263,16 @@ def home(L):
     P = L.prefix
     sumud = L.t("رجال الفجر", "Men of the Dawn")
     hope = L.t("تفاءلوا", "Be Hopeful")
+    peace = L.t("رسول السلام", "Messenger of Peace")
+    latest = [("5OoaoQVI4DM", peace), ("JESUb_mcH9E", hope), ("OHZc86pmZgs", sumud)]  # newest first
+    nc_slides = "\n          ".join(f'<div class="nc-slide{" is-on" if k == 0 else ""}"{"" if k == 0 else " aria-hidden=\"true\" inert"}>{video_button(L, v, t, big=True)}</div>' for k, (v, t) in enumerate(latest))
+    nc_tabs = "\n          ".join(f'<button class="nc-tab{" is-on" if k == 0 else ""}{" is-next" if k == 1 else ""}" type="button" aria-label="{L.t("اعرض كليب", "Show the clip")} {esc(t)}"><img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="nc-bar"></span></button>' for k, (v, t) in enumerate(latest))
+    nc_copies = "\n        ".join(f'''<div class="featured-copy nc-copy{" is-on" if k == 0 else ""}"{"" if k == 0 else " hidden"}>
+          <span class="nc-badge{"" if k == 0 else " is-prev"}">{L.t("جديد", "New") if k == 0 else L.t("صدر قبله", "Released before")}</span>
+          <h3>{t}</h3>
+          <p>{L.t("كليبي الجديد", "My new clip")}</p>
+          <div><button class="btn btn-primary" type="button" data-video="{v}" data-title="{esc(t)}">{PLAY}{L.t("شاهد الكليب", "Watch the clip")}</button></div>
+        </div>''' for k, (v, t) in enumerate(latest))
     k = L.t(" ألف", "K")
     return f'''
 <section class="hero is-dark" aria-labelledby="hero-name">
@@ -279,14 +290,14 @@ def home(L):
       {wave(22)}
       <p class="hero-text">{L.t("أُنشد للأرض والناس والأمل، ولكل شعبٍ وقف مع غزة.", "I sing for the land, its people and hope, and for every nation that stood with Gaza.")}</p>
       <div class="hero-actions">
-        <button class="btn btn-primary" type="button" data-video="JESUb_mcH9E" data-title="{esc(hope)}">{PLAY}{L.t("شاهد أحدث كليب", "Watch the latest clip")}</button>
+        <button class="btn btn-primary" type="button" data-video="5OoaoQVI4DM" data-title="{esc(peace)}">{PLAY}{L.t("شاهد أحدث كليب", "Watch the latest clip")}</button>
         <a class="btn btn-ghost" href="{YT}?sub_confirmation=1" target="_blank" rel="noopener">{L.t("اشترك في قناتي على يوتيوب", "Subscribe to my YouTube channel")}</a>
       </div>
     </div>
   </div>
-  <button class="now-playing" type="button" data-video="JESUb_mcH9E" data-title="{esc(hope)}">
+  <button class="now-playing" type="button" data-video="5OoaoQVI4DM" data-title="{esc(peace)}">
     <span class="disc">{PLAY}</span>
-    <span><small>{L.t("أحدث كليب", "Latest clip")}</small><b>{hope}</b></span>
+    <span><small>{L.t("أحدث كليب", "Latest clip")}</small><b>{peace}</b></span>
   </button>
 </section>
 
@@ -307,27 +318,14 @@ def home(L):
     <div class="featured nc" data-switcher>
       <div class="nc-media reveal-img">
         <div class="nc-stage">
-          <div class="nc-slide is-on">{video_button(L, "JESUb_mcH9E", hope, big=True)}</div>
-          <div class="nc-slide" aria-hidden="true" inert>{video_button(L, "OHZc86pmZgs", sumud, big=True)}</div>
+          {nc_slides}
         </div>
         <div class="nc-tabs">
-          <button class="nc-tab is-on" type="button" aria-pressed="true" aria-label="{L.t('اعرض كليب', 'Show the clip')} {esc(hope)}"><img src="https://i.ytimg.com/vi/JESUb_mcH9E/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="nc-bar"></span></button>
-          <button class="nc-tab" type="button" aria-pressed="false" aria-label="{L.t('اعرض كليب', 'Show the clip')} {esc(sumud)}"><img src="https://i.ytimg.com/vi/OHZc86pmZgs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="nc-bar"></span></button>
+          {nc_tabs}
         </div>
       </div>
       <div class="nc-copies reveal">
-        <div class="featured-copy nc-copy is-on">
-          <span class="nc-badge">{L.t("جديد", "New")}</span>
-          <h3>{hope}</h3>
-          <p>{L.t("كليبي الجديد", "My new clip")}</p>
-          <div><button class="btn btn-primary" type="button" data-video="JESUb_mcH9E" data-title="{esc(hope)}">{PLAY}{L.t("شاهد الكليب", "Watch the clip")}</button></div>
-        </div>
-        <div class="featured-copy nc-copy" hidden>
-          <span class="nc-badge is-prev">{L.t("صدر قبله", "Released before")}</span>
-          <h3>{sumud}</h3>
-          <p>{L.t("كليبي الجديد", "My new clip")}</p>
-          <div><button class="btn btn-primary" type="button" data-video="OHZc86pmZgs" data-title="{esc(sumud)}">{PLAY}{L.t("شاهد الكليب", "Watch the clip")}</button></div>
-        </div>
+        {nc_copies}
       </div>
     </div>
   </div>
@@ -377,7 +375,7 @@ STORY_P = [('أنا المنشد محمد وائل البسيوني. بدأت م
 
 
 COUNTRY_CLIPS = {
-    "فلسطين": ["JESUb_mcH9E", "OHZc86pmZgs", "gzq7WMqZiDc", "e6ZRNXVrtzw", "UNnqyDgEvlY", "CVwDsbOeKno"],
+    "فلسطين": ["5OoaoQVI4DM", "JESUb_mcH9E", "OHZc86pmZgs", "gzq7WMqZiDc", "e6ZRNXVrtzw", "UNnqyDgEvlY", "CVwDsbOeKno"],
     "الجزائر": ["saAKzWj0V5M", "WVrwzSr_N1Q", "XgaL_tqAaDs", "4E38KQyj830", "EghL_e1bZ7w", "0j2M_FbtZfg", "3_2Fza7dNZ8", "sYAGLTPjP6k", "bvWDpSEGDt4"],
     "قطر": ["4epORCkMnuU", "9ZV5N1ZPRTg"],
     "عُمان": ["p8JBPt8sw8M"],
