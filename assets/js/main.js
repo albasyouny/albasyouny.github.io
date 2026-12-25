@@ -390,7 +390,7 @@
     const show = n => {
       i = n;
       slides.forEach((s, k) => { const on = k === n; s.classList.toggle('is-on', on); s.toggleAttribute('inert', !on); on ? s.removeAttribute('aria-hidden') : s.setAttribute('aria-hidden', 'true'); });
-      tabs.forEach((t, k) => { t.classList.toggle('is-on', k === n); t.classList.toggle('is-next', k === (n + 1) % tabs.length); const bar = t.querySelector('.nc-bar'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; });
+      tabs.forEach((t, k) => { t.classList.toggle('is-on', k === n); t.classList.toggle('is-next', k === (n + 1) % tabs.length); t.style.order = (k - n + tabs.length) % tabs.length; const bar = t.querySelector('.nc-bar'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; });
       copies.forEach((c, k) => { c.hidden = k !== n; c.classList.toggle('is-on', k === n); });
       schedule();
     };

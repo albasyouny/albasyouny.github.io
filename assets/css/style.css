@@ -887,8 +887,7 @@ body.sheet-open { overflow: hidden; }
 /* Only the next clip shows as a small square; the one playing above is hidden */
 .nc-tab { opacity: .85; box-shadow: 0 0 0 2px rgba(201, 162, 122, .55); }
 .nc-tab:hover { opacity: 1; }
-.nc-tab { display: none; }
-.nc-tab.is-next { display: block; }
+.nc-tab.is-on { display: none; }
 .nc-tab:focus-visible { outline: 2px solid #C9A27A; outline-offset: 3px; }
 .nc-bar { position: absolute; inset-inline-start: 0; bottom: 0; height: 4px; width: 0; background: #C9A27A; }
 .nc[data-auto] .nc-tab.is-next .nc-bar { animation: nc-bar 10s linear forwards; }
