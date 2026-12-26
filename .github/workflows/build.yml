@@ -1,0 +1,42 @@
+# Rebuilds the site when data/content.json (edited from /admin) or the generator changes,
+# commits the new pages, then asks GitHub Pages to publish them.
+name: Build site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/content.json"
+      - "build.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build pages
+        run: python3 build.py
+      - name: Commit changes
+        run: |
+          git config user.name "albasyouny-admin"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "Rebuild site from data/content.json"
+          git push
+      - name: Publish to GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will publish on its own"

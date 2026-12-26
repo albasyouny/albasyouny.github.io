@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الإدارة | محمد البسيوني</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--esp:#1A1611;--paper:#F6F1E9;--ink:#2B2219;--car:#C9A27A;--cink:#8A5E33;--brick:#A8432D;--green:#3B6D11;--line:rgba(43,34,25,.12);--mut:rgba(43,34,25,.62);--card:#FFFDF8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Readex Pro',system-ui,sans-serif;font-size:15px;line-height:1.6}
+h1,h2,.brand{font-family:'Reem Kufi',sans-serif;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--cink)}
+.app{display:flex;min-height:100vh}
+aside{width:240px;flex:none;background:var(--esp);padding:28px 18px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{font-size:28px;color:var(--paper);margin:0 8px}
+.brand-sub{font-size:13px;color:var(--car);margin:0 8px 22px}
+.nav{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;color:rgba(246,241,233,.62);background:none;border:0;text-align:start;width:100%}
+.nav svg{width:20px;height:20px;flex:none}
+.nav:hover{color:var(--paper)}
+.nav[aria-current="page"]{background:rgba(201,162,122,.16);color:var(--paper)}
+.side-foot{margin-top:auto;font-size:13px;color:rgba(246,241,233,.5);padding:0 8px;line-height:1.8}
+.side-foot a{color:var(--car)}
+main{flex:1;padding:34px 40px 60px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.head h1{font-size:38px;margin:0;line-height:1.2}
+.head p{margin:4px 0 0;color:var(--mut)}
+.card{background:var(--card);border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:22px}
+.card h2{font-size:18px;margin:0 0 14px;font-family:'Readex Pro',sans-serif;font-weight:600}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kpi .l{color:var(--mut);font-size:14px}
+.kpi .v{font-family:'Reem Kufi',sans-serif;font-size:40px;font-weight:700;line-height:1.2;direction:ltr;text-align:right}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:7px 15px;border-radius:999px;border:0;background:none;box-shadow:inset 0 0 0 1px var(--line);font-size:14px}
+.chip[aria-pressed="true"]{background:var(--esp);color:var(--paper);box-shadow:none}
+.btn{padding:11px 20px;border-radius:999px;border:0;font-weight:600;background:var(--brick);color:var(--paper)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.small{padding:7px 14px;font-size:14px}
+:focus-visible{outline:2px solid var(--cink);outline-offset:2px}
+.bar-row{margin:0 0 12px}
+.bar-row .t{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:5px}
+.bar-row .t span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-row .n{color:var(--mut);direction:ltr}
+.track{height:8px;border-radius:9px;background:rgba(43,34,25,.06)}
+.fill{height:100%;border-radius:9px;background:var(--car)}
+.empty{color:var(--mut);font-size:14px;padding:6px 0}
+.clip-top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.clip-top img{width:84px;height:47px;object-fit:cover;border-radius:8px;background:#e6dccb;flex:none}
+.clip-top b{display:block;font-size:15px}
+.clip-top small{color:var(--mut)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 14px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:#fff}
+.field input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--car)}
+.field .hint{font-size:12px;color:var(--mut);margin-top:5px}
+.ltr{direction:ltr;text-align:left}
+.row{display:flex;align-items:center;gap:14px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.row img{width:96px;height:54px;object-fit:cover;border-radius:10px;background:#e6dccb;flex:none}
+.row .meta{flex:1;min-width:0}
+.row .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .meta small{color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .cat{width:110px;font-size:13px;color:var(--mut)}
+.badge{font-size:12px;background:var(--brick);color:var(--paper);border-radius:99px;padding:1px 8px;margin-inline-start:6px;font-weight:600}
+.switch{display:flex;align-items:center;gap:8px;font-size:13px;background:none;border:0;padding:0;white-space:nowrap}
+.switch .k{width:44px;height:26px;border-radius:99px;background:rgba(43,34,25,.15);position:relative;flex:none;transition:background .2s}
+.switch .k::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:right .2s}
+.switch[aria-checked="true"] .k{background:var(--green)}
+.switch[aria-checked="true"] .k::after{right:21px}
+.icon-btn{width:34px;height:34px;border-radius:10px;border:0;background:none;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;flex:none}
+.icon-btn:disabled{opacity:.3}
+.latest-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.latest-row img{width:96px;height:54px;object-fit:cover;border-radius:10px;flex:none;background:#e6dccb}
+.latest-row .pos{width:26px;height:26px;border-radius:50%;background:var(--esp);color:var(--paper);display:grid;place-items:center;font-size:13px;flex:none}
+.split{display:flex;gap:18px;align-items:flex-start}
+.split>.card:first-child{flex:1;min-width:0}
+.form-card{width:380px;flex:none}
+.preview{display:flex;gap:12px;align-items:center;margin-bottom:14px;padding:10px;border-radius:12px;background:rgba(201,162,122,.12);font-size:13px;color:var(--mut)}
+.preview img{width:96px;height:54px;border-radius:8px;object-fit:cover;flex:none}
+.check{display:flex;gap:10px;align-items:center;font-size:14px;margin:0 0 16px}
+.check input{width:18px;height:18px;accent-color:var(--esp)}
+.status{display:flex;gap:12px;align-items:center;font-size:15px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--green);flex:none}
+.dot.busy{background:var(--car);animation:pulse 1.2s ease-in-out infinite}
+.dot.bad{background:var(--brick)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(201,162,122,.3)}}
+.log div{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.log span:last-child{color:var(--mut);white-space:nowrap}
+.note{background:rgba(168,67,45,.08);color:var(--brick);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+.note.ok{background:rgba(59,109,17,.1);color:var(--green)}
+.login{min-height:100vh;display:grid;place-items:center;background:var(--esp);padding:20px}
+.login .card{width:min(560px,100%);padding:36px}
+.login h1{font-size:32px;margin:0}
+.save-bar{position:sticky;bottom:16px;margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--esp);color:var(--paper);border-radius:16px;padding:12px 14px 12px 18px;box-shadow:0 12px 30px -12px rgba(26,22,17,.6)}
+.save-bar[hidden]{display:none}
+svg.chart{width:100%;height:auto;display:block}
+.toast{position:fixed;inset-inline:0;bottom:96px;margin:auto;width:max-content;max-width:90vw;background:var(--esp);color:var(--paper);padding:12px 18px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:none}
+[hidden]{display:none !important}
+@media (max-width:1100px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.split{flex-direction:column}.form-card{width:100%}}
+@media (max-width:760px){
+ .app{flex-direction:column}
+ aside{width:auto;height:auto;position:sticky;top:0;z-index:5;flex-direction:row;align-items:center;padding:10px 12px;gap:4px;overflow-x:auto}
+ .brand,.brand-sub,.side-foot{display:none}
+ .nav{width:auto;padding:9px 12px;white-space:nowrap}
+ main{padding:20px 16px 50px}
+ .head h1{font-size:30px}
+ .kpi .v{font-size:32px}
+ .row{flex-wrap:wrap}.row .cat{width:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+
+<!-- First visit: keys, saved only in this browser -->
+<div class="login" id="login" hidden>
+  <div class="card">
+    <h1>أهلًا بلوحة الإدارة</h1>
+    <p style="color:var(--mut);margin:8px 0 22px">مرة وحدة بس: حطي المفتاحين. بينحفظوا على هاد الجهاز بس، وما بينحطوا جوا السايت.</p>
+    <form id="login-form">
+      <div class="field">
+        <label for="k-gc">مفتاح GoatCounter (للإحصائيات)</label>
+        <input id="k-gc" class="ltr" autocomplete="off" spellcheck="false">
+        <div class="hint">من GoatCounter: ‏Settings ← API ← New API token، وفعّلي «Read statistics» بس.</div>
+      </div>
+      <div class="field">
+        <label for="k-gh">مفتاح GitHub (لتعديل الكليبات والروابط)</label>
+        <input id="k-gh" class="ltr" autocomplete="off" spellcheck="false">
+        <div class="hint">من حساب محمد على GitHub: ‏Settings ← Developer settings ← Fine-grained tokens. اختاري مستودع السايت بس، وأعطيه Contents: Read and write وActions: Read.</div>
+      </div>
+      <div id="login-err" class="note" hidden></div>
+      <button class="btn" type="submit">دخول</button>
+    </form>
+  </div>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside>
+    <div class="brand">البسيـــــوني</div>
+    <div class="brand-sub">لوحة الإدارة</div>
+    <button class="nav" data-tab="stats" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9m6 10V5m6 14v-7"/></svg>الإحصائيات</button>
+    <button class="nav" data-tab="clips"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>الكليبات</button>
+    <button class="nav" data-tab="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>الروابط</button>
+    <button class="nav" data-tab="keys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7a4 4 0 1 1-3.9 5H3v3h3v3h3v-3h2.1A4 4 0 0 1 15 7z"/></svg>المفاتيح</button>
+    <div class="side-foot">albasyouny.github.io<br><a href="../" target="_blank" rel="noopener">فتح السايت ↗</a></div>
+  </aside>
+
+  <main>
+    <!-- Stats -->
+    <section data-panel="stats">
+      <div class="head">
+        <div><h1>الإحصائيات</h1><p id="stats-sub">عم نجيب الأرقام…</p></div>
+        <div class="chips" role="group" aria-label="الفترة">
+          <button class="chip" data-range="7" aria-pressed="false">أسبوع</button>
+          <button class="chip" data-range="30" aria-pressed="true">شهر</button>
+          <button class="chip" data-range="365" aria-pressed="false">سنة</button>
+        </div>
+      </div>
+      <div id="stats-err" class="note" hidden></div>
+      <div class="grid4">
+        <div class="card kpi"><div class="l">الزيارات</div><div class="v" id="k-visits">–</div></div>
+        <div class="card kpi"><div class="l">زيارات اليوم</div><div class="v" id="k-today">–</div></div>
+        <div class="card kpi"><div class="l">كبسات الاشتراك</div><div class="v" id="k-sub">–</div></div>
+        <div class="card kpi"><div class="l">كبسات التبرّع</div><div class="v" id="k-donate">–</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>الزيارات</h2><div id="chart"></div></div>
+        <div class="card"><h2>أكتر الكليبات تشغيلًا</h2><div id="top-clips"></div></div>
+      </div>
+      <div class="grid3" style="margin-bottom:16px">
+        <div class="card"><h2>الصفحات</h2><div id="pages"></div></div>
+        <div class="card"><h2>من وين إجوا</h2><div id="refs"></div></div>
+        <div class="card"><h2>الكبسات</h2><div id="clicks"></div></div>
+      </div>
+      <div class="grid3">
+        <div class="card"><h2>الدول</h2><div id="countries"></div></div>
+        <div class="card"><h2>الأجهزة</h2><div id="sizes"></div></div>
+        <div class="card"><h2>اللغة</h2><div id="langs"></div></div>
+      </div>
+      <p style="margin-top:18px;font-size:13px;color:var(--mut)">الأرقام من GoatCounter. <a href="https://albasyouny.goatcounter.com" target="_blank" rel="noopener">فتح GoatCounter ↗</a></p>
+    </section>
+
+    <!-- Clips -->
+    <section data-panel="clips" hidden>
+      <div class="head"><div><h1>الكليبات</h1><p>أضيفي كليب، أو اختاري شو بيطلع بقسم «أحدث كليباتي».</p></div></div>
+      <div class="needs-gh note" hidden>لتعديل الكليبات بدك مفتاح GitHub. حطيه من «المفاتيح».</div>
+      <div class="card" style="margin-bottom:18px">
+        <h2>أحدث كليباتي (بالترتيب اللي بيبيّن فيه بالسايت)</h2>
+        <div id="latest-list"></div>
+        <div class="empty" style="margin-top:8px">أول واحد بيطلع كبير وعليه «جديد»، وهو اللي بيفتحه زر «شاهد أحدث كليب».</div>
+      </div>
+      <div class="split">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+            <h2 style="margin:0">كل الكليبات <span id="clip-count" style="color:var(--mut);font-weight:400"></span></h2>
+            <div class="chips" id="cat-filter"></div>
+          </div>
+          <div id="clip-list"></div>
+        </div>
+        <div class="card form-card">
+          <h2 id="form-title">إضافة كليب جديد</h2>
+          <form id="clip-form">
+            <div class="field"><label for="f-url">رابط يوتيوب</label><input id="f-url" class="ltr" placeholder="https://youtu.be/…" required></div>
+            <div class="preview" id="f-prev" hidden><img alt=""><span id="f-prev-t"></span></div>
+            <div class="field"><label for="f-ar">الاسم بالعربي</label><input id="f-ar" required></div>
+            <div class="field"><label for="f-en">الاسم بالإنجليزي</label><input id="f-en" class="ltr" required></div>
+            <div class="field"><label>القسم</label><div class="chips" id="f-cat"></div></div>
+            <label class="check" id="f-first-wrap"><input type="checkbox" id="f-first" checked> حطّه أول واحد بأحدث كليباتي</label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn" type="submit" id="f-submit">إضافة الكليب</button>
+              <button class="btn ghost" type="button" id="f-cancel" hidden>إلغاء</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Links -->
+    <section data-panel="links" hidden>
+      <div class="head"><div><h1>الروابط</h1><p>أي رابط بتغيّريه هون بيتغيّر بكل صفحات السايت.</p></div></div>
+      <div class="needs-gh note" hidden>لتعديل الروابط بدك مفتاح GitHub. حطيه من «المفاتيح».</div>
+      <div class="grid2" style="align-items:start">
+        <div class="card" id="link-fields"></div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card"><h2>حالة النشر</h2><div class="status" id="deploy"><span class="dot"></span><span>—</span></div><div id="deploy-sub" style="font-size:13px;color:var(--mut);margin-top:8px"></div></div>
+          <div class="card"><h2>آخر التعديلات</h2><div class="log" id="log"><div class="empty">—</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keys -->
+    <section data-panel="keys" hidden>
+      <div class="head"><div><h1>المفاتيح</h1><p>محفوظة على هاد الجهاز بس.</p></div></div>
+      <div class="card" style="max-width:620px">
+        <form id="keys-form">
+          <div class="field"><label for="k2-gc">مفتاح GoatCounter</label><input id="k2-gc" class="ltr" autocomplete="off" spellcheck="false"></div>
+          <div class="field"><label for="k2-gh">مفتاح GitHub</label><input id="k2-gh" class="ltr" autocomplete="off" spellcheck="false"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" type="submit">حفظ المفاتيح</button>
+            <button class="btn ghost" type="button" id="logout">مسح المفاتيح من هاد الجهاز</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="save-bar" id="save-bar" hidden>
+      <span id="save-msg">في تعديلات ما انحفظت</span>
+      <span style="display:flex;gap:8px"><button class="btn ghost small" id="discard" style="color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(246,241,233,.3)">تراجع</button><button class="btn small" id="save">حفظ ونشر</button></span>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const REPO = 'albasyouny/albasyouny.github.io';
+  const FILE = 'data/content.json';
+  const GC = 'https://albasyouny.goatcounter.com/api/v0';
+  const CATS = { homeland: 'كليبات الوطن', nations: 'رسائل للشعوب', diary: 'يوميات غزة', world: 'بلغات العالم', qamari: 'برنامج ياقمري' };
+  const LINKS = [
+    ['facebook', 'فيسبوك'], ['youtube', 'يوتيوب'], ['join', 'عضوية القناة'], ['donate', 'صفحة التبرّع (GoFundMe)'],
+    ['email', 'الإيميل'], ['whatsapp', 'واتساب'], ['phone_display', 'رقم الهاتف كما يظهر'], ['phone_tel', 'رقم الهاتف للاتصال'],
+    ['instagram', 'إنستغرام'], ['x', 'X (تويتر)'], ['soundcloud', 'SoundCloud'],
+  ];
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = n => new Intl.NumberFormat('en').format(Math.round(n || 0));
+  const thumb = id => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+
+  // Keys live in this browser only
+  const store = {
+    get: k => { try { return localStorage.getItem('alb-' + k) || ''; } catch { return ''; } },
+    set: (k, v) => { try { v ? localStorage.setItem('alb-' + k, v) : localStorage.removeItem('alb-' + k); } catch {} },
+  };
+  let keys = { gc: store.get('gc'), gh: store.get('gh') };
+
+  const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 3200); };
+
+  // ---------- Shell ----------
+  function showApp() {
+    $('#login').hidden = true; $('#app').hidden = false;
+    $$('.needs-gh').forEach(n => n.hidden = !!keys.gh);
+    $('#k2-gc').value = keys.gc; $('#k2-gh').value = keys.gh;
+    loadStats(); loadContent(); refreshDeploy();
+  }
+  $$('.nav').forEach(b => b.addEventListener('click', () => {
+    $$('.nav').forEach(x => x.removeAttribute('aria-current'));
+    b.setAttribute('aria-current', 'page');
+    $$('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== b.dataset.tab);
+    if (b.dataset.tab === 'links') refreshDeploy();
+    scrollTo(0, 0);
+  }));
+  $('#login-form').addEventListener('submit', e => {
+    e.preventDefault();
+    keys = { gc: $('#k-gc').value.trim(), gh: $('#k-gh').value.trim() };
+    if (!keys.gc && !keys.gh) { const n = $('#login-err'); n.textContent = 'حطي مفتاح واحد على الأقل.'; n.hidden = false; return; }
+    store.set('gc', keys.gc); store.set('gh', keys.gh); showApp();
+  });
+  $('#keys-form').addEventListener('submit', e => {
+    e.preventDefault();
+    keys = { gc: $('#k2-gc').value.trim(), gh: $('#k2-gh').value.trim() };
+    store.set('gc', keys.gc); store.set('gh', keys.gh); toast('انحفظت المفاتيح'); showApp();
+  });
+  $('#logout').addEventListener('click', () => { store.set('gc', ''); store.set('gh', ''); keys = { gc: '', gh: '' }; location.reload(); });
+
+  // ---------- Stats (GoatCounter API) ----------
+  let range = 30;
+  $$('[data-range]').forEach(b => b.addEventListener('click', () => {
+    range = +b.dataset.range; $$('[data-range]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); loadStats();
+  }));
+  const day = d => d.toISOString().slice(0, 10);
+  async function gc(path, params = {}) {
+    const u = new URL(GC + path); Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, v));
+    const r = await fetch(u, { headers: { Authorization: 'Bearer ' + keys.gc, 'Content-Type': 'application/json' } });
+    if (r.status === 401 || r.status === 403) throw new Error('auth');
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }
+  function bars(el, rows, color, empty = 'لسا ما في بيانات') {
+    if (!rows.length) { el.innerHTML = `<div class="empty">${empty}</div>`; return; }
+    const m = Math.max(...rows.map(r => r[1]), 1);
+    el.innerHTML = rows.map(([n, v]) => `<div class="bar-row"><div class="t"><span>${esc(n)}</span><span class="n">${fmt(v)}</span></div><div class="track"><div class="fill" style="width:${Math.max(3, v / m * 100)}%;background:${color}"></div></div></div>`).join('');
+  }
+  function drawChart(days) {
+    const el = $('#chart');
+    if (!days.length) { el.innerHTML = '<div class="empty">لسا ما في زيارات بهاي الفترة</div>'; return; }
+    const W = 760, H = 200, max = Math.max(...days.map(d => d[1]), 1);
+    const x = i => days.length === 1 ? W / 2 : W - i * (W / (days.length - 1)); // RTL: today on the left
+    const y = v => H - v / max * (H - 24);
+    const pts = days.map((d, i) => `${x(i).toFixed(1)},${y(d[1]).toFixed(1)}`).join(' ');
+    const grid = [0, .5, 1].map(f => `<line x1="0" x2="${W}" y1="${y(max * f)}" y2="${y(max * f)}" stroke="rgba(43,34,25,.1)"/><text x="${W}" y="${y(max * f) - 4}" font-size="12" fill="rgba(43,34,25,.5)" text-anchor="end">${fmt(max * f)}</text>`).join('');
+    el.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H + 24}" role="img" aria-label="الزيارات حسب اليوم">${grid}
+      <polygon points="${x(0)},${H} ${pts} ${x(days.length - 1)},${H}" fill="rgba(201,162,122,.25)"/>
+      <polyline points="${pts}" fill="none" stroke="#8A5E33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="${W}" y="${H + 20}" font-size="12" fill="rgba(43,34,25,.6)" text-anchor="end">${esc(days[0][0])}</text>
+      <text x="0" y="${H + 20}" font-size="12" fill="rgba(43,34,25,.6)">${esc(days[days.length - 1][0])}</text></svg>`;
+  }
+  const PAGE_NAMES = { '/': 'الرئيسية', '/index.html': 'الرئيسية', '/about.html': 'قصتي', '/works.html': 'أعمالي', '/support.html': 'ادعم محمد', '/contact.html': 'تواصل', '/en/': 'الرئيسية (EN)', '/en/index.html': 'الرئيسية (EN)', '/en/about.html': 'قصتي (EN)', '/en/works.html': 'أعمالي (EN)', '/en/support.html': 'ادعم محمد (EN)', '/en/contact.html': 'تواصل (EN)' };
+  const CLICK_NAMES = { 'click-youtube': 'اشترك في قناتي / يوتيوب', 'click-membership': 'العضوية', 'click-donate': 'التبرّع', 'click-facebook': 'فيسبوك', 'click-email': 'الإيميل', 'click-playlist-youtube': 'فتح قائمة على يوتيوب', 'send-message': 'إرسال رسالة', 'play-playlist': 'تشغيل قائمة كاملة' };
+  async function loadStats() {
+    const err = $('#stats-err');
+    if (!keys.gc) { err.textContent = 'للإحصائيات بدك مفتاح GoatCounter. حطيه من «المفاتيح».'; err.hidden = false; $('#stats-sub').textContent = ''; return; }
+    err.hidden = true; $('#stats-sub').textContent = 'عم نجيب الأرقام…';
+    const end = new Date(), start = new Date(Date.now() - (range - 1) * 864e5);
+    const p = { start: day(start), end: day(end) };
+    try {
+      const [total, hits, refs, locs, sizes, langs] = await Promise.all([
+        gc('/stats/total', p), gc('/stats/hits', { ...p, limit: 100 }), gc('/stats/toprefs', { ...p, limit: 8 }),
+        gc('/stats/locations', { ...p, limit: 8 }), gc('/stats/sizes', { ...p, limit: 6 }).catch(() => null), gc('/stats/languages', { ...p, limit: 6 }).catch(() => null),
+      ]);
+      const daysArr = (total.stats || []).map(s => [s.day, s.daily || 0]).reverse(); // newest first
+      $('#k-visits').textContent = fmt(total.total);
+      $('#k-today').textContent = fmt((total.stats || []).find(s => s.day === day(end))?.daily || 0);
+      drawChart(daysArr);
+      const all = hits.hits || [];
+      const pages = {}, clicks = {}, plays = {};
+      for (const h of all) {
+        const path = h.path || '', n = h.count || 0;
+        if (h.event) {
+          const base = path.replace(/-(ar|en)$/, '');
+          if (base.startsWith('play-list-')) clicks['play-playlist'] = (clicks['play-playlist'] || 0) + n;
+          else if (base.startsWith('play-') && base !== 'play-video' && base !== 'play-playlist') { const id = base.slice(5); plays[id] = (plays[id] || 0) + n; }
+          else if (base === 'play-video') plays['?' + (h.title || '')] = (plays['?' + (h.title || '')] || 0) + n;
+          else clicks[base] = (clicks[base] || 0) + n;
+        } else {
+          const name = PAGE_NAMES[path] || path; pages[name] = (pages[name] || 0) + n;
+        }
+      }
+      $('#k-sub').textContent = fmt(clicks['click-youtube'] || 0);
+      $('#k-donate').textContent = fmt(clicks['click-donate'] || 0);
+      bars($('#pages'), Object.entries(pages).sort((a, b) => b[1] - a[1]).slice(0, 8), '#C9A27A');
+      bars($('#clicks'), Object.entries(clicks).sort((a, b) => b[1] - a[1]).map(([k, v]) => [CLICK_NAMES[k] || k, v]), '#A8432D', 'لسا ما حدا كبس');
+      bars($('#refs'), (refs.stats || []).map(r => [r.name || 'مباشر / واتساب', r.count]), '#8A5E33');
+      bars($('#countries'), (locs.stats || []).map(r => [r.name || r.id || 'غير معروف', r.count]), '#C9A27A');
+      bars($('#sizes'), ((sizes && sizes.stats) || []).map(r => [({ phone: 'موبايل', largephone: 'موبايل كبير', tablet: 'تابلت', desktop: 'كمبيوتر', desktophd: 'شاشة كبيرة' })[r.id] || r.name || r.id, r.count]), '#8A5E33');
+      bars($('#langs'), ((langs && langs.stats) || []).map(r => [r.name || r.id, r.count]), '#A8432D');
+      const byId = Object.fromEntries((content?.clips || []).map(c => [c.id, c.ar]));
+      const top = Object.entries(plays).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      $('#top-clips').innerHTML = top.length ? top.map(([id, n]) => {
+        const known = !id.startsWith('?');
+        return `<div class="clip-top">${known ? `<img src="${thumb(id)}" alt="" loading="lazy">` : '<img alt="">'}<div><b>${esc(known ? (byId[id] || id) : id.slice(1))}</b><small>${fmt(n)} تشغيل</small></div></div>`;
+      }).join('') : '<div class="empty">لسا ما حدا شغّل كليب بهاي الفترة</div>';
+      $('#stats-sub').textContent = `من ${p.start} لـ ${p.end} · آخر تحديث ${new Date().toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' })}`;
+    } catch (e) {
+      err.textContent = e.message === 'auth' ? 'مفتاح GoatCounter مش صحيح أو ما إله صلاحية قراءة الإحصائيات.' : 'ما قدرنا نجيب الأرقام من GoatCounter هلأ. جرّبي بعد شوي، أو افتحي GoatCounter مباشرة من الرابط تحت.';
+      err.hidden = false; $('#stats-sub').textContent = '';
+    }
+  }
+
+  // ---------- Content (GitHub API) ----------
+  let content = null, saved = '', sha = '';
+  const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+  const b64e = s => { const b = new TextEncoder().encode(s); let out = ''; for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(out); };
+  async function gh(path, opts = {}) {
+    const r = await fetch('https://api.github.com/repos/' + REPO + path, { ...opts, headers: { Accept: 'application/vnd.github+json', ...(keys.gh ? { Authorization: 'Bearer ' + keys.gh } : {}), ...(opts.headers || {}) } });
+    if (!r.ok) { const e = new Error('gh ' + r.status); e.status = r.status; throw e; }
+    return r.status === 204 ? null : r.json();
+  }
+  async function loadContent() {
+    try {
+      if (keys.gh) { const f = await gh('/contents/' + FILE + '?ref=main'); sha = f.sha; content = JSON.parse(b64d(f.content)); }
+      else content = await (await fetch('../data/content.json?x=' + Date.now(), { cache: 'no-store' })).json();
+      saved = JSON.stringify(content); renderContent(); loadStats();
+    } catch (e) {
+      toast(e.status === 401 ? 'مفتاح GitHub مش صحيح' : 'ما قدرنا نجيب بيانات السايت');
+      try { content = await (await fetch('../data/content.json', { cache: 'no-store' })).json(); saved = JSON.stringify(content); renderContent(); } catch {}
+    }
+  }
+  const dirty = () => content && JSON.stringify(content) !== saved;
+  function markDirty() { $('#save-bar').hidden = !dirty(); }
+  let filter = 'all';
+  function renderContent() {
+    if (!content) return;
+    const byId = Object.fromEntries(content.clips.map(c => [c.id, c]));
+    content.latest = content.latest.filter(id => byId[id]);
+    // Latest list
+    $('#latest-list').innerHTML = content.latest.length ? content.latest.map((id, i) => `
+      <div class="latest-row"><span class="pos">${i + 1}</span><img src="${thumb(id)}" alt="" loading="lazy">
+        <div style="flex:1;min-width:0"><b>${esc(byId[id].ar)}</b>${i === 0 ? '<span class="badge">جديد</span>' : ''}<div style="font-size:13px;color:var(--mut)" dir="auto">${esc(byId[id].en)}</div></div>
+        <button class="icon-btn" data-move="${i}" data-dir="-1" ${i === 0 ? 'disabled' : ''} aria-label="لفوق">▲</button>
+        <button class="icon-btn" data-move="${i}" data-dir="1" ${i === content.latest.length - 1 ? 'disabled' : ''} aria-label="لتحت">▼</button>
+        <button class="icon-btn" data-unlatest="${esc(id)}" aria-label="شيله من أحدث كليباتي">✕</button></div>`).join('')
+      : '<div class="empty">ما في كليبات بالقسم. فعّلي «بالتبديل» لكليب من تحت.</div>';
+    // Category filter
+    const counts = content.clips.reduce((a, c) => (a[c.cat] = (a[c.cat] || 0) + 1, a), {});
+    $('#cat-filter').innerHTML = [['all', `الكل (${content.clips.length})`], ...Object.keys(CATS).filter(k => counts[k]).map(k => [k, `${CATS[k]} (${counts[k]})`])]
+      .map(([k, t]) => `<button class="chip" data-filter="${k}" aria-pressed="${k === filter}">${t}</button>`).join('');
+    $('#clip-count').textContent = '';
+    const list = content.clips.filter(c => filter === 'all' || c.cat === filter);
+    $('#clip-list').innerHTML = list.map(c => {
+      const on = content.latest.includes(c.id);
+      return `<div class="row"><img src="${thumb(c.id)}" alt="" loading="lazy">
+        <div class="meta"><b>${esc(c.ar)}</b><small dir="auto">${esc(c.en)}</small></div>
+        <span class="cat">${esc(CATS[c.cat] || c.cat)}</span>
+        <button class="switch" role="switch" aria-checked="${on}" data-toggle="${esc(c.id)}"><span class="k"></span>بأحدث كليباتي</button>
+        <button class="btn ghost small" data-edit="${esc(c.id)}">تعديل</button>
+        <button class="icon-btn" data-del="${esc(c.id)}" aria-label="حذف ${esc(c.ar)}">🗑</button></div>`;
+    }).join('') || '<div class="empty">ما في كليبات بهاد القسم</div>';
+    // Category chips in form
+    if (!$('#f-cat').children.length) $('#f-cat').innerHTML = Object.entries(CATS).map(([k, t], i) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${i === 0}">${t}</button>`).join('');
+    // Links
+    $('#link-fields').innerHTML = LINKS.map(([k, t]) => `<div class="field"><label for="l-${k}">${t}</label><input id="l-${k}" data-link="${k}" class="ltr" value="${esc(content.links[k] || '')}" ${keys.gh ? '' : 'readonly'}></div>`).join('')
+      + '<div class="empty">إنستغرام وX وSoundCloud بينضافوا لتعريف جوجل بمحمد. اتركي الخانة فاضية إذا ما في حساب.</div>';
+    markDirty();
+  }
+  const needGh = () => { if (!keys.gh) { toast('بدك مفتاح GitHub للتعديل'); return true; } return false; };
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t || !content) return;
+    if (t.dataset.filter) { filter = t.dataset.filter; renderContent(); return; }
+    if (t.dataset.cat) { $$('#f-cat .chip').forEach(c => c.setAttribute('aria-pressed', String(c === t))); return; }
+    if (t.dataset.move !== undefined) { if (needGh()) return; const i = +t.dataset.move, j = i + +t.dataset.dir; [content.latest[i], content.latest[j]] = [content.latest[j], content.latest[i]]; renderContent(); return; }
+    if (t.dataset.unlatest) { if (needGh()) return; content.latest = content.latest.filter(x => x !== t.dataset.unlatest); renderContent(); return; }
+    if (t.dataset.toggle) { if (needGh()) return; const id = t.dataset.toggle; content.latest = content.latest.includes(id) ? content.latest.filter(x => x !== id) : [...content.latest, id]; renderContent(); return; }
+    if (t.dataset.edit) { startEdit(t.dataset.edit); return; }
+    if (t.dataset.del) {
+      if (needGh()) return; const c = content.clips.find(x => x.id === t.dataset.del);
+      if (c && confirmDelete(c)) { content.clips = content.clips.filter(x => x.id !== c.id); content.latest = content.latest.filter(x => x !== c.id); renderContent(); toast('انشال الكليب. اكبسي «حفظ ونشر» لتثبيت التغيير'); }
+    }
+  });
+  // Inline confirmation instead of a browser dialog: second click within 4s deletes
+  function confirmDelete(c) {
+    if (confirmDelete.id === c.id && Date.now() - confirmDelete.at < 4000) { confirmDelete.id = null; return true; }
+    confirmDelete.id = c.id; confirmDelete.at = Date.now(); toast(`اكبسي مرة كمان لتحذفي «${c.ar}»`); return false;
+  }
+  document.addEventListener('input', e => {
+    const k = e.target.dataset.link; if (!k || !content) return;
+    content.links[k] = e.target.value.trim(); markDirty();
+  });
+
+  // Add / edit clip
+  const ytId = s => { const m = String(s).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || String(s).match(/^([\w-]{11})$/); return m ? m[1] : ''; };
+  let editing = null;
+  $('#f-url').addEventListener('input', async () => {
+    const id = ytId($('#f-url').value); const pv = $('#f-prev');
+    if (!id) { pv.hidden = true; return; }
+    pv.hidden = false; pv.querySelector('img').src = thumb(id); $('#f-prev-t').textContent = 'عم نجيب الاسم من يوتيوب…';
+    try {
+      const r = await (await fetch('https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))).json();
+      $('#f-prev-t').textContent = r.title ? 'اسمه على يوتيوب: ' + r.title : 'ما لقينا الاسم، اكتبيه إنتِ';
+      if (r.title && !$('#f-en').value) $('#f-en').value = r.title.replace(/^Mohammad Albasyouny\s*[-–|]\s*/i, '').replace(/\s*[-–|]\s*Mohammad Albasyouny$/i, '');
+    } catch { $('#f-prev-t').textContent = 'ما قدرنا نجيب الاسم، اكتبيه إنتِ'; }
+  });
+  function startEdit(id) {
+    const c = content.clips.find(x => x.id === id); if (!c) return;
+    editing = id; $('#form-title').textContent = 'تعديل كليب'; $('#f-submit').textContent = 'حفظ التعديل'; $('#f-cancel').hidden = false; $('#f-first-wrap').hidden = true;
+    $('#f-url').value = 'https://youtu.be/' + id; $('#f-url').readOnly = true; $('#f-ar').value = c.ar; $('#f-en').value = c.en;
+    $$('#f-cat .chip').forEach(ch => ch.setAttribute('aria-pressed', String(ch.dataset.cat === c.cat)));
+    $('#f-prev').hidden = false; $('#f-prev img').src = thumb(id); $('#f-prev-t').textContent = '';
+    $('#clip-form').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#f-ar').focus({ preventScroll: true });
+  }
+  function resetForm() {
+    editing = null; $('#clip-form').reset(); $('#f-url').readOnly = false; $('#f-prev').hidden = true;
+    $('#form-title').textContent = 'إضافة كليب جديد'; $('#f-submit').textContent = 'إضافة الكليب'; $('#f-cancel').hidden = true; $('#f-first-wrap').hidden = false;
+    $$('#f-cat .chip').forEach((ch, i) => ch.setAttribute('aria-pressed', String(i === 0)));
+  }
+  $('#f-cancel').addEventListener('click', resetForm);
+  $('#clip-form').addEventListener('submit', e => {
+    e.preventDefault(); if (needGh()) return;
+    const id = ytId($('#f-url').value);
+    if (!id) { toast('الرابط مش رابط يوتيوب صحيح'); $('#f-url').focus(); return; }
+    const cat = $('#f-cat .chip[aria-pressed="true"]')?.dataset.cat || 'homeland';
+    const item = { id, ar: $('#f-ar').value.trim(), en: $('#f-en').value.trim(), cat };
+    if (editing) { Object.assign(content.clips.find(x => x.id === editing), item); toast('انعدّل الكليب. اكبسي «حفظ ونشر»'); }
+    else {
+      if (content.clips.some(x => x.id === id)) { toast('هاد الكليب موجود أصلًا'); return; }
+      content.clips.unshift(item);
+      if ($('#f-first').checked) content.latest = [id, ...content.latest.filter(x => x !== id)];
+      toast('انضاف الكليب. اكبسي «حفظ ونشر» ليطلع على السايت');
+    }
+    resetForm(); renderContent();
+  });
+
+  // Save & publish
+  $('#discard').addEventListener('click', () => { content = JSON.parse(saved); renderContent(); });
+  $('#save').addEventListener('click', async () => {
+    if (needGh() || !dirty()) return;
+    const btn = $('#save'); btn.disabled = true; $('#save-msg').textContent = 'عم نحفظ…';
+    try {
+      const msg = describeChange(JSON.parse(saved), content);
+      const body = JSON.stringify(content, null, 1) + '\n';
+      const r = await gh('/contents/' + FILE, { method: 'PUT', body: JSON.stringify({ message: msg, content: b64e(body), sha, branch: 'main' }) });
+      sha = r.content.sha; saved = JSON.stringify(content); markDirty();
+      toast('انحفظ. السايت بيتحدّث خلال دقيقتين تقريبًا'); setTimeout(refreshDeploy, 4000);
+    } catch (e) {
+      toast(e.status === 409 || e.status === 422 ? 'في تعديل أحدث على السايت. حدّثي الصفحة وجرّبي مرة تانية' : e.status === 401 || e.status === 403 ? 'مفتاح GitHub ما إله صلاحية الكتابة' : 'ما انحفظ، جرّبي مرة تانية');
+      $('#save-msg').textContent = 'في تعديلات ما انحفظت';
+    } finally { btn.disabled = false; }
+  });
+  function describeChange(a, b) {
+    const ids = new Set(a.clips.map(c => c.id)), added = b.clips.filter(c => !ids.has(c.id));
+    if (added.length) return 'أضيف كليب: ' + added.map(c => c.ar).join('، ');
+    const bids = new Set(b.clips.map(c => c.id)), removed = a.clips.filter(c => !bids.has(c.id));
+    if (removed.length) return 'انحذف كليب: ' + removed.map(c => c.ar).join('، ');
+    if (JSON.stringify(a.links) !== JSON.stringify(b.links)) return 'تعديل الروابط';
+    if (JSON.stringify(a.latest) !== JSON.stringify(b.latest)) return 'ترتيب أحدث كليباتي';
+    return 'تعديل الكليبات';
+  }
+  addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+  // Deploy status + recent changes
+  async function refreshDeploy() {
+    const d = $('#deploy'), sub = $('#deploy-sub');
+    if (!keys.gh) { d.innerHTML = '<span class="dot"></span><span>بدك مفتاح GitHub لتشوفي الحالة</span>'; return; }
+    try {
+      const [runs, commits] = await Promise.all([gh('/actions/runs?per_page=1'), gh('/commits?path=' + FILE + '&per_page=6')]);
+      const run = runs.workflow_runs && runs.workflow_runs[0];
+      if (!run) d.innerHTML = '<span class="dot"></span><span>السايت محدّث</span>';
+      else if (run.status !== 'completed') { d.innerHTML = '<span class="dot busy"></span><span>عم ينشر… بياخد دقيقتين</span>'; clearTimeout(refreshDeploy.t); refreshDeploy.t = setTimeout(refreshDeploy, 8000); }
+      else if (run.conclusion === 'success') d.innerHTML = '<span class="dot"></span><span>السايت محدّث</span>';
+      else d.innerHTML = `<span class="dot bad"></span><span>صار خطأ بآخر نشر. <a href="${run.html_url}" target="_blank" rel="noopener">التفاصيل</a></span>`;
+      sub.textContent = run ? 'آخر نشر: ' + new Date(run.updated_at).toLocaleString('ar', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+      $('#log').innerHTML = (commits || []).map(c => `<div><span>${esc(c.commit.message.split('\n')[0])}</span><span>${new Date(c.commit.author.date).toLocaleDateString('ar', { day: 'numeric', month: 'short' })}</span></div>`).join('') || '<div class="empty">—</div>';
+    } catch (e) { d.innerHTML = '<span class="dot bad"></span><span>ما قدرنا نجيب حالة النشر</span>'; }
+  }
+
+  if (keys.gc || keys.gh) showApp(); else $('#login').hidden = false;
+})();
+</script>
+</body>
+</html>

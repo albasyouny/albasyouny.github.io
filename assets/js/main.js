@@ -367,7 +367,9 @@
     const video = e.target.closest('[data-video], [data-list]');
     if (video) {
       const t = video.dataset.title || '';
-      send(video.dataset.list && !video.dataset.video ? 'play-playlist' : 'play-video', t);
+      // Path carries the video or playlist id so the admin page can count plays per clip
+      if (video.dataset.video) send('play-' + video.dataset.video, t);
+      else send('play-list-' + video.dataset.list, t);
       return;
     }
     const a = e.target.closest('a[href]');

@@ -5,19 +5,24 @@ Edit the text or the WORKS list here, then run:  python3 build.py
 from pathlib import Path
 import html
 import math
+import json
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://albasyouny.github.io/"
-YT = "https://www.youtube.com/@MALBASYOUNY"
-FB = "https://www.facebook.com/share/1D7JeyQdHn/"
-EMAIL = "waelsrs@hotmail.com"
-PHONE_DISPLAY = "+972 59-985-3985"
-PHONE_TEL = "+972599853985"
-WHATSAPP = "https://wa.me/972599853985"
-JOIN = "https://www.youtube.com/channel/UCNi_lhW-pNnd6ahJK6YgCfQ/join"
+# Links, clips and the "latest clips" list live in data/content.json (edited from /admin)
+CONTENT = json.loads((ROOT / "data" / "content.json").read_text(encoding="utf-8"))
+_L = CONTENT["links"]
+YT = _L["youtube"]
+FB = _L["facebook"]
+EMAIL = _L["email"]
+PHONE_DISPLAY = _L["phone_display"]
+PHONE_TEL = _L["phone_tel"]
+WHATSAPP = _L["whatsapp"]
+JOIN = _L["join"]
 GMAIL = f"https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}"
-DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
-V = "40"  # bump to make browsers fetch the new CSS/JS
+DONATE = _L["donate"]
+SOCIAL_EXTRA = [u for u in (_L.get("instagram"), _L.get("x"), _L.get("soundcloud")) if u]
+V = "41"  # bump to make browsers fetch the new CSS/JS
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -33,45 +38,8 @@ ICON_LIST = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" 
 ICON_PIN = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
 ICON_HOME = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg>'
 
-# Real videos from the YouTube channel: (id, Arabic title, English title, category)
-WORKS = [
-    ("5OoaoQVI4DM", "رسول السلام", "Rasoul Alsalam", "homeland"),
-    ("JESUb_mcH9E", "تفاءلوا", "Be Hopeful", "homeland"),
-    ("OHZc86pmZgs", "رجال الفجر", "Men of the Dawn", "homeland"),
-    ("saAKzWj0V5M", "يحياو أولاد بلادي", "Yahyaw Ouled Bladi", "nations"),
-    ("o8I-kRB8aUA", "اليمن خير أمة", "Yemen, the Best of Nations", "nations"),
-    ("WVrwzSr_N1Q", "جيشنا الجزائري", "Jayshona Aljazaery", "nations"),
-    ("UNnqyDgEvlY", "موال يا إمي ودعيني", "Mawwal: Mother, Bid Me Farewell", "homeland"),
-    ("cGuALYrugpU", "اليمن الشامخة", "Proud Yemen", "nations"),
-    ("CVwDsbOeKno", "صمود — Sumud", "Sumud", "nations"),
-    ("04SxpAon_rk", "علم اليمن يرفرف في سماء غزة", "The Flag of Yemen Over Gaza", "nations"),
-    ("uFkPhUFpXhg", "رسالة لليمن الحبيب", "A Message to Beloved Yemen", "nations"),
-    ("XZURilQoD7A", "Ireland's Call", "Ireland's Call", "world"),
-    ("gzq7WMqZiDc", "جباليا.. أصمدي", "Jabalia, Hold On", "homeland"),
-    ("bvWDpSEGDt4", "علم الجزائر يرفرف في سماء غزة", "The Flag of Algeria Over Gaza", "nations"),
-    ("p8JBPt8sw8M", "علم سلطنة عمان يرفرف في سماء غزة", "The Flag of Oman Over Gaza", "nations"),
-    ("L1uNAbseTtg", "Shosholoza", "Shosholoza", "world"),
-    ("e6ZRNXVrtzw", "كل ذكرياتي", "All My Memories", "homeland"),
-    ("dAPa-AEI0z8", "اليمن.. من جديد", "Yemen, Once Again", "nations"),
-    ("wEZ4g2xC6Ak", "Pakistan & Afghanistan", "Pakistan & Afghanistan", "world"),
-    ("bBbKYY7op60", "سامحوني أصدقائي", "Forgive Me, My Friends", "diary"),
-    ("ZMdrh_Hm5hE", "أهوى اليمن", "I Love Yemen", "nations"),
-    ("XgaL_tqAaDs", "رانا معاك يالخضرا 2022", "Rana M'ak Ya Lakhdra 2022", "nations"),
-    ("4E38KQyj830", "الطيارة الصفراء 2022", "The Yellow Plane 2022", "nations"),
-    ("EghL_e1bZ7w", "حب الجزائر", "7ob Aljazaer", "nations"),
-    ("0j2M_FbtZfg", "جاي الجزائر", "Jay Aljazaer", "nations"),
-    ("3_2Fza7dNZ8", "إن الجزائر في أحوالها عجب", "Algeria Is a Wonder", "nations"),
-    ("sYAGLTPjP6k", "ارفع راسك لفوق — من حفلة مستغانم", "Raise Your Head High, live in Mostaganem", "nations"),
-    ("4epORCkMnuU", "يا حبيبة يا قطر 2022", "Ya Habiba Ya Qatar 2022", "nations"),
-    ("9ZV5N1ZPRTg", "أحلى قطر 2022", "Ahla Qatar 2022", "nations"),
-    ("JYf0v8ZSWKM", "هل غرقت خيمتنا؟", "Did Our Tent Flood?", "diary"),
-    ("igAeY0v1eA4", "بسبب المجاعة تعلّمنا الزراعة", "The Famine Taught Us to Farm", "diary"),
-    ("27XGbll17NQ", "البسباس اليمني في غزة", "Yemeni Basbas in Gaza", "diary"),
-    ("7mmJ8jzsDzQ", "ياقمري — الحلقة 24: زيارة واستقبال سرايدي", "Ya Qamari, Ep. 24: Seraïdi", "qamari"),
-    ("wcA-QgQj-iU", "ياقمري — الحلقة 22: ولاية عنابة", "Ya Qamari, Ep. 22: Annaba", "qamari"),
-    ("5GUJOtwjcV8", "ياقمري — الحلقة 16: حفلة مستغانم", "Ya Qamari, Ep. 16: Mostaganem", "qamari"),
-    ("zuO30sVUBHI", "ياقمري — الحلقة 21: زاوية الهامل بالمسيلة", "Ya Qamari, Ep. 21: M'Sila", "qamari"),
-]
+# Real videos from the YouTube channel: (id, Arabic title, English title, category), newest first
+WORKS = [(c["id"], c["ar"], c["en"], c["cat"]) for c in CONTENT["clips"]]
 BY_ID = {w[0]: w for w in WORKS}
 SELECTED = [BY_ID[i] for i in ("saAKzWj0V5M", "o8I-kRB8aUA", "WVrwzSr_N1Q", "04SxpAon_rk", "UNnqyDgEvlY", "uFkPhUFpXhg", "cGuALYrugpU", "bvWDpSEGDt4", "OHZc86pmZgs")]
 CATS = {
@@ -168,7 +136,7 @@ def page(L, fn, title, description, body, body_class="", preload_hero=False):
     og_h = "630" if og_key else "675"
     person = (f'{{"@context":"https://schema.org","@type":"Person","name":"{L.t("محمد وائل البسيوني", "Mohammad Wael Albasyouny")}",'
               f'"alternateName":"{L.t("Mohammad Albasyouny", "محمد البسيوني")}","jobTitle":"{L.t("منشد", "Nasheed artist")}",'
-              f'"homeLocation":{{"@type":"Place","name":"{L.t("غزة، فلسطين", "Gaza, Palestine")}"}},"url":"{SITE}","sameAs":["{YT}","{FB}"]}}')
+              f'"homeLocation":{{"@type":"Place","name":"{L.t("غزة، فلسطين", "Gaza, Palestine")}"}},"url":"{SITE}","sameAs":{json.dumps([YT, FB] + SOCIAL_EXTRA, separators=(",", ":"))}}}')
     return f'''<!doctype html>
 <html lang="{L.code}" dir="{L.dir}">
 <head>
@@ -261,10 +229,8 @@ def page(L, fn, title, description, body, body_class="", preload_hero=False):
 # ---------------- Pages ----------------
 def home(L):
     P = L.prefix
-    sumud = L.t("رجال الفجر", "Men of the Dawn")
-    hope = L.t("تفاءلوا", "Be Hopeful")
-    peace = L.t("رسول السلام", "Rasoul Alsalam")
-    latest = [("5OoaoQVI4DM", peace), ("JESUb_mcH9E", hope), ("OHZc86pmZgs", sumud)]  # newest first
+    latest = [(v, L.t(BY_ID[v][1], BY_ID[v][2])) for v in CONTENT["latest"] if v in BY_ID]  # newest first
+    top_id, top_title = latest[0]
     nc_slides = "\n          ".join(f'<div class="nc-slide{" is-on" if k == 0 else ""}"{"" if k == 0 else " aria-hidden=\"true\" inert"}>{video_button(L, v, t, big=True)}</div>' for k, (v, t) in enumerate(latest))
     nc_tabs = "\n          ".join(f'<button class="nc-tab{" is-on" if k == 0 else ""}{" is-next" if k == 1 else ""}" type="button" aria-label="{L.t("اعرض كليب", "Show the clip")} {esc(t)}"><img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="nc-bar"></span></button>' for k, (v, t) in enumerate(latest))
     nc_copies = "\n        ".join(f'''<div class="featured-copy nc-copy{" is-on" if k == 0 else ""}"{"" if k == 0 else " hidden"}>
@@ -290,14 +256,14 @@ def home(L):
       {wave(22)}
       <p class="hero-text">{L.t("أُنشد للأرض والناس والأمل، ولكل شعبٍ وقف مع غزة.", "I sing for the land, its people and hope, and for every nation that stood with Gaza.")}</p>
       <div class="hero-actions">
-        <button class="btn btn-primary" type="button" data-video="5OoaoQVI4DM" data-title="{esc(peace)}">{PLAY}{L.t("شاهد أحدث كليب", "Watch the latest clip")}</button>
+        <button class="btn btn-primary" type="button" data-video="{top_id}" data-title="{esc(top_title)}">{PLAY}{L.t("شاهد أحدث كليب", "Watch the latest clip")}</button>
         <a class="btn btn-ghost" href="{YT}?sub_confirmation=1" target="_blank" rel="noopener">{L.t("اشترك في قناتي على يوتيوب", "Subscribe to my YouTube channel")}</a>
       </div>
     </div>
   </div>
-  <button class="now-playing" type="button" data-video="5OoaoQVI4DM" data-title="{esc(peace)}">
+  <button class="now-playing" type="button" data-video="{top_id}" data-title="{esc(top_title)}">
     <span class="disc">{PLAY}</span>
-    <span><small>{L.t("أحدث كليب", "Latest clip")}</small><b>{peace}</b></span>
+    <span><small>{L.t("أحدث كليب", "Latest clip")}</small><b>{top_title}</b></span>
   </button>
 </section>
 
@@ -875,7 +841,7 @@ def build():
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n", encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
     print("wrote 404.html, sitemap.xml, robots.txt")
 
 
