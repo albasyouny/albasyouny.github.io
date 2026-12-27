@@ -319,10 +319,19 @@ svg.chart{width:100%;height:auto;display:block}
     range = +b.dataset.range; $$('[data-range]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); loadStats();
   }));
   const day = d => d.toISOString().slice(0, 10);
-  async function gc(path, params = {}) {
+  // GoatCounter allows 4 requests per second: send them one by one, and retry on 429
+  let gcQueue = Promise.resolve();
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  function gc(path, params = {}) {
+    const run = gcQueue.then(() => gcFetch(path, params));
+    gcQueue = run.catch(() => {}).then(() => wait(300));
+    return run;
+  }
+  async function gcFetch(path, params, tries = 3) {
     const u = new URL(GC + path); Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, v));
     const r = await fetch(u, { headers: { Authorization: 'Bearer ' + keys.gc, 'Content-Type': 'application/json' } });
     if (r.status === 401 || r.status === 403) throw new Error('auth');
+    if (r.status === 429 && tries > 1) { await wait(1500); return gcFetch(path, params, tries - 1); }
     if (!r.ok) throw new Error('http ' + r.status);
     return r.json();
   }
